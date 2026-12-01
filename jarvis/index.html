@@ -197,6 +197,7 @@ async function cargar() {
     const [est, log, ag, jv, runsT, runsP, cfg] = await Promise.all([archivo("registro/estadisticas.json"), archivo("registro/cola.log"), archivo("control/agenda.json"),
       archivo("control/jarvis.json").catch(() => ({texto: '{"eventos":[]}', sha: null})), gh("/actions/workflows/imperium.yml/runs?per_page=6"),
       gh("/actions/workflows/publicar.yml/runs?per_page=4"), archivo("canal/publicacion.toml")]);
+    let colaTorre = []; try { colaTorre = JSON.parse((await archivo("control/cola_torre.json")).texto).pendientes || []; } catch (e) {}
     agenda = JSON.parse(ag.texto); agendaSha = ag.sha; jarvis = JSON.parse(jv.texto); jarvisSha = jv.sha;
     if (Array.isArray(jarvis.ocultos)) { ocultosUsr = new Set(jarvis.ocultos); try { localStorage.setItem("jarvis_ocultos", JSON.stringify(jarvis.ocultos)); } catch (e) {} }
     const yt = (cfg.texto.split(/^\[youtube\]/m)[1] || "").split(/^\[/m)[0];
@@ -205,7 +206,7 @@ async function cargar() {
     canales2d = new Set([...c2d, "modo-realidad"]);
     const colas = {};
     await Promise.all(c2d.map(async c => { try { colas[c] = (await gh("/contents/stories/cola/" + c)).filter(x => x.type === "file" && x.name.endsWith(".json")).length; } catch (e) { colas[c] = null; } }));
-    ultimo = {stats: JSON.parse(est.texto), lineas: log.texto.trim().split("\n"), runsT: runsT.workflow_runs, runsP: runsP.workflow_runs, colas};
+    ultimo = {stats: JSON.parse(est.texto), lineas: log.texto.trim().split("\n"), runsT: runsT.workflow_runs, runsP: runsP.workflow_runs, colas, colaTorre};
     pintar(ultimo);
     $("#sub").textContent = "Actualizado a las " + new Date().toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"});
   } catch (e) {
@@ -214,7 +215,7 @@ async function cargar() {
   }
 }
 
-function pintar({stats, lineas, runsT, runsP, colas}) {
+function pintar({stats, lineas, runsT, runsP, colas, colaTorre = []}) {
   const canales = Object.entries(stats.canales || {}).filter(([c]) => !oculto(c));
   colas = Object.fromEntries(Object.entries(colas).filter(([c]) => !oculto(c)));
   const tot = canales.reduce((a, [, d]) => ({v: a.v + (d.youtube?.vistas_total || 0), s: a.s + (d.youtube?.suscriptores || 0)}), {v: 0, s: 0});
@@ -273,6 +274,9 @@ function pintar({stats, lineas, runsT, runsP, colas}) {
     <div class="dos" style="margin-top:8px"><button class="sec" data-aplazar="3">Aplazar 3 h</button><button class="sec" data-aplazar="12">Aplazar 12 h</button><button class="sec" data-aplazar="24">Aplazar 1 día</button>
     <button ${aplazada ? "" : "disabled style='opacity:.4'"} data-aplazar="0">Quitar aplazamiento</button></div>
     <p class="suave">Aplazar no corta lo que ya está en marcha: la torre espera antes del siguiente trozo.</p></div>
+    <h2>En cola para la torre</h2><div class="card">${(() => { const esp = runsT.filter(r => r.status === "queued" || r.status === "pending" || r.status === "waiting").map(r => r.display_title.replace("Render ", "") + " · esperando turno");
+      const todos = [...esp, ...colaTorre.map(x => x.guion + " · " + (x.modo || "todo"))];
+      return todos.length ? todos.map((t, i) => `<div class="linea"><span class="hora">${i + 1}.</span><span style="flex:1">${esc(t.replace(/_/g, " "))}</span></div>`).join("") : `<p class="vacio">Nada en cola. Cuando acabe lo actual, la torre queda libre.</p>`; })()}</div>
     <h2>Últimos renders</h2><div class="card">${runsT.map(r => `<div class="linea"><span class="hora">${esc(new Date(r.created_at).toLocaleDateString("es-ES", {day: "numeric", month: "short"}))}</span><span style="flex:1">${esc(r.display_title.replace("Render ", ""))}</span><span class="suave">${r.status !== "completed" ? "en marcha" : r.conclusion === "success" ? "✓" : esc(r.conclusion)}</span></div>`).join("")}</div>`;
 }
 
