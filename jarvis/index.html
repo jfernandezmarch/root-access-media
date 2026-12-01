@@ -71,7 +71,7 @@ button.sec{background:rgba(255,255,255,.07);color:var(--ink);font-weight:600}
 button.mini-b{min-height:36px;padding:6px 12px;font-size:14px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 .form{display:grid;gap:10px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:rgba(13,20,48,.82);border:1px solid var(--borde);border-radius:22px;backdrop-filter:blur(14px);max-width:560px;margin:auto;z-index:5}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:rgba(13,20,48,.82);border:1px solid var(--borde);border-radius:22px;backdrop-filter:blur(14px);max-width:560px;margin:auto;z-index:5}
 nav a{color:var(--suave);text-decoration:none;display:grid;place-items:center;gap:2px;padding:9px 2px 8px;font-size:12px;font-weight:600}
 nav a svg{width:22px;height:22px}nav a.on{color:var(--cian)}
 #pop{position:fixed;left:14px;right:14px;top:calc(14px + env(safe-area-inset-top));z-index:9;display:none;max-width:560px;margin:auto}
@@ -80,6 +80,14 @@ nav a svg{width:22px;height:22px}nav a.on{color:var(--cian)}
 @keyframes bota{50%{transform:translateY(-5px) rotate(-3deg)}}
 #bocadillo{position:fixed;right:20px;bottom:calc(160px + env(safe-area-inset-bottom));max-width:240px;background:#fff;color:#16203d;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:14.5px;font-weight:600;z-index:7;display:none;box-shadow:0 10px 30px #0008}
 .vacio{color:var(--suave);padding:6px 0;margin:0}
+.pasos{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.pasos span{font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:9px;background:rgba(255,255,255,.06);color:var(--suave)}
+.pasos span.ok{background:rgba(61,220,151,.15);color:var(--ok)}.pasos span.ahora{background:rgba(69,224,255,.15);color:var(--cian)}
+.pasos span.tu{background:rgba(255,182,72,.18);color:var(--amb)}.pasos span.mal{background:rgba(255,90,110,.16);color:#ff8a9a}
+.acciones{display:flex;gap:8px;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:12px;font-weight:800;text-decoration:none;font-size:14.5px;background:linear-gradient(180deg,#5fe7ff,#2bc4e8);color:#04121a}
+.ep h3{margin:0;font-size:16.5px;line-height:1.3}.ep .num{font-size:12.5px;color:var(--suave);font-weight:700;letter-spacing:.3px}
+.grupo{display:flex;align-items:center;gap:8px;margin:22px 4px 6px;color:var(--suave);font-weight:700;font-size:15px}.grupo i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
 .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.3px;padding:2px 7px;border-radius:7px;margin-right:6px;vertical-align:1px}
 .tag.short{background:rgba(255,90,110,.18);color:#ff8a9a}.tag.largo{background:rgba(69,224,255,.16);color:var(--cian)}
 .vid a{color:inherit;text-decoration:none;flex:1}.vid>span{flex:none}
@@ -110,8 +118,13 @@ nav a svg{width:22px;height:22px}nav a.on{color:var(--cian)}
  </header>
  <div class="kpis"><div class="kpi"><b id="k-vistas">—</b><span>visitas totales</span></div><div class="kpi"><b id="k-subs">—</b><span>suscriptores</span></div><div class="kpi"><b id="k-cola">—</b><span>Shorts en cola</span></div></div>
 
- <section id="hoy" class="on"><h2>Lo que importa hoy</h2><div class="card" id="avisos"><p class="vacio">Cargando…</p></div>
+ <section id="hoy" class="on"><h2>Ahora mismo</h2><div class="card" id="ahora"><p class="vacio">Cargando…</p></div>
+  <h2>Te toca a ti</h2><div class="card" id="tareas-hoy"><p class="vacio">Cargando…</p></div>
+  <h2>Avisos</h2><div class="card" id="avisos"><p class="vacio">Cargando…</p></div>
   <h2>Publicaciones en Buffer</h2><div class="card" id="proximas"></div></section>
+ <section id="videos"><h2>Te toca a ti</h2><div class="card" id="tareas"><p class="vacio">Cargando…</p></div>
+  <div id="lista-videos"><p class="vacio">Cargando vídeos…</p></div>
+  <p class="suave">Los vídeos largos se descargan desde GitHub (mejor desde el ordenador: es un .zip con el .mp4 dentro). Caducan a los 14 días.</p></section>
  <section id="canales"><h2>Tus canales</h2>
   <div class="filtros" id="filtros"><button class="on" data-f="todos">Todos</button><button data-f="short">Shorts</button><button data-f="largo">Vídeos largos</button></div>
   <div id="lista-canales"></div><div id="ocultos-box"></div><p class="suave" id="act"></p></section>
@@ -148,6 +161,7 @@ nav a svg{width:22px;height:22px}nav a.on{color:var(--cian)}
 
 <nav>
  <a href="#hoy" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Hoy</a>
+ <a href="#videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Vídeos</a>
  <a href="#canales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Canales</a>
  <a href="#agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
  <a href="#torre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 11h6M12 17h.01"/></svg>Torre</a>
@@ -189,6 +203,104 @@ function pop(t, x) { $("#pop").innerHTML = `<div class="card"><b style="font-siz
   $("#pop").style.display = "block"; $("#pop-ok").onclick = () => $("#pop").style.display = "none"; }
 function saludo() { const h = new Date().getHours(); return h < 7 ? "Buenas noches" : h < 14 ? "Buenos días" : h < 21 ? "Buenas tardes" : "Buenas noches"; }
 
+const MEDIA = "https://api.github.com/repos/jfernandezmarch/root-access-media/contents/imperium/";
+let EPIS = [];
+const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+const dias = iso => Math.ceil((new Date(iso) - Date.now()) / 864e5);
+async function guionDe(dir) {   // guion.json cacheado por la huella de la carpeta
+  const k = "jarvis_g_" + dir.name;
+  try { const c = JSON.parse(localStorage.getItem(k) || "null"); if (c && c.sha === dir.sha) return c.d; } catch (e) {}
+  const g = JSON.parse((await archivo("motor3d/proyectos/" + dir.name + "/guion.json")).texto);
+  const d = {canal: g.canal || "imperium", titulo: g.youtube?.titulo || g.titulo, descripcion: g.youtube?.descripcion || "",
+    comentario: g.youtube?.comentario || "", shorts: Object.keys(g.shorts || {}), minutos: Math.round((g.capitulos || []).reduce((a, c) => a + c.escenas.reduce((b, e) => b + e.voz.length, 0), 0) / 770)};
+  try { localStorage.setItem(k, JSON.stringify({sha: dir.sha, d})); } catch (e) {}
+  return d;
+}
+async function cargarVideos(stats, colaTorre) {
+  const dirs = (await gh("/contents/motor3d/proyectos")).filter(d => d.type === "dir" && /^(imperium|ysi)_\d+/.test(d.name));
+  const runs = (await gh("/actions/workflows/imperium.yml/runs?per_page=60")).workflow_runs;
+  const pubs = {};
+  for (const c of ["imperium", "ysi"]) { try { pubs[c] = (await gh("/contents/stories/publicados/" + c)).map(x => x.name); } catch (e) { pubs[c] = []; } }
+  EPIS = await Promise.all(dirs.map(async dir => {
+    const slug = dir.name, g = await guionDe(dir);
+    const mis = runs.filter(r => r.display_title.startsWith("Render " + slug + " · ") && !/· (prueba|muestra)/.test(r.display_title));
+    const ult = mis[0];
+    let art = null;
+    const hecho = mis.find(r => r.status === "completed" && r.conclusion === "success" && /· (todo|largo)/.test(r.display_title));
+    if (hecho) { try { art = (await gh(`/actions/runs/${hecho.id}/artifacts`)).artifacts.find(a => a.name.startsWith("imperium-" + slug + "-")); } catch (e) {} }
+    let enMedia = [];
+    try { const r = await fetch(MEDIA + slug, {headers: {Authorization: "Bearer " + token}}); if (r.ok) enMedia = (await r.json()).map(x => x.name).filter(n => /^short_[A-Z]\.mp4$/.test(n)); } catch (e) {}
+    const publicados = (pubs[g.canal] || []).filter(n => n.startsWith(slug + "_short_")).length;
+    const vids = stats.canales?.[g.canal]?.youtube?.videos || [];
+    const enYT = vids.some(v => formato(v, g.canal) === "largo" && norm(v.titulo).includes(norm(g.titulo).slice(0, 22)));
+    const subido = enYT || !!(jarvis.subidos || {})[slug];
+    const posCola = colaTorre.findIndex(x => x.guion === slug);
+    return {slug, n: +(slug.match(/_(\d+)_/) || [, 0])[1], ...g, ult, hecho, art, enMedia, publicados, enYT, subido, posCola};
+  }));
+  EPIS.sort((a, b) => a.canal.localeCompare(b.canal) || b.n - a.n);
+}
+function tareas() {
+  const t = [];
+  for (const e of EPIS) {
+    if (e.art && !e.subido) {
+      const d = e.art.expired ? -1 : dias(e.art.expires_at);
+      t.push([e.art.expired ? "rojo" : d <= 4 ? "rojo" : "amb", `Sube a YouTube «${e.titulo}»`,
+        e.art.expired ? "El vídeo largo ha caducado en GitHub: hay que volver a renderizarlo" : `${CANALES[e.canal]?.[0] || e.canal} · el vídeo caduca en ${d} día${d === 1 ? "" : "s"}`, e.slug]);
+    }
+  }
+  for (const c of ["imperium", "ysi"]) {
+    if (oculto(c)) continue;
+    const listos = EPIS.filter(e => e.canal === c).reduce((a, e) => a + e.enMedia.length, 0);
+    const pub = EPIS.filter(e => e.canal === c).reduce((a, e) => a + e.publicados, 0);
+    if (listos && !pub) t.push(["amb", `Pon el secreto BUFFER_API_KEY_${c.toUpperCase()} en GitHub`, `${CANALES[c][0]} tiene ${listos} Shorts listos y ninguno sale todavía`, null]);
+  }
+  return t;
+}
+function pintarTareas() {
+  const t = tareas();
+  const html = t.length ? t.map(a => `<div class="aviso"><span class="luz ${a[0]}"></span><div style="flex:1"><b>${esc(a[1])}</b><div class="suave">${esc(a[2])}</div></div>${a[3] ? `<button class="sec mini-b" data-ir="${esc(a[3])}">Ver</button>` : ""}</div>`).join("")
+    : `<div class="aviso"><span class="luz"></span><div><b>Nada pendiente</b><div class="suave">No tienes vídeos por subir. Huga está orgulloso.</div></div></div>`;
+  $("#tareas").innerHTML = html; $("#tareas-hoy").innerHTML = html;
+}
+function pintarVideos(runsT) {
+  const enMarcha = runsT.find(r => r.status === "in_progress");
+  let html = "", grupo = "";
+  for (const e of EPIS) {
+    if (oculto(e.canal)) continue;
+    if (e.canal !== grupo) { grupo = e.canal; html += `<div class="grupo" style="--cc:${CANALES[grupo]?.[1]}"><i></i>${esc(CANALES[grupo]?.[0] || grupo)}</div>`; }
+    const u = e.ult, ahora = u && u.status !== "completed";
+    const pasoRender = ahora ? (u.status === "in_progress" && enMarcha && u.id === enMarcha.id ? ["ahora", "Renderizando…"] : ["ahora", "Esperando a la torre"])
+      : e.posCola >= 0 ? ["ahora", `En cola (n.º ${e.posCola + 1})`]
+      : e.enYT && !e.hecho ? ["ok", "Renderizado"]
+      : e.hecho ? ["ok", "Renderizado " + new Date(e.hecho.updated_at).toLocaleDateString("es-ES", {day: "numeric", month: "short"})]
+      : u && u.conclusion === "failure" ? ["mal", "El render falló"] : ["", "Sin renderizar"];
+    const d = e.art && !e.art.expired ? dias(e.art.expires_at) : null;
+    const pasoLargo = !e.art ? (e.enYT ? ["ok", "Vídeo largo"] : e.hecho ? ["mal", "Vídeo largo no encontrado"] : ["", "Vídeo largo"]) : e.art.expired ? ["mal", "Vídeo largo caducado"]
+      : e.subido ? ["ok", "Vídeo largo descargado"] : [d <= 4 ? "mal" : "tu", `Descárgalo · caduca en ${d} d`];
+    const pasoYT = e.subido ? ["ok", e.enYT ? "En YouTube" : "Subido (marcado)"] : e.art ? ["tu", "Falta subirlo"] : ["", "YouTube"];
+    const nS = e.shorts.length, pasoS = e.publicados >= nS && nS ? ["ok", `Shorts ${e.publicados}/${nS} enviados`]
+      : e.enMedia.length ? ["ahora", `Shorts ${e.publicados}/${nS} enviados (salen 1 al día)`] : ["", `${nS} Shorts`];
+    const pasos = [["ok", "Guion"], pasoRender, pasoLargo, pasoYT, pasoS].map(p => `<span class="${p[0]}">${p[0] === "ok" ? "✓ " : ""}${esc(p[1])}</span>`).join("");
+    const acc = [];
+    if (e.art && !e.art.expired) acc.push(`<a class="btn" href="https://github.com/${REPO}/actions/runs/${e.hecho.id}/artifacts/${e.art.id}" target="_blank" rel="noopener">Descargar vídeo largo</a>`);
+    if (e.art && !e.enYT) acc.push(`<button class="sec mini-b" data-copiar="${e.slug}|titulo">Copiar título</button><button class="sec mini-b" data-copiar="${e.slug}|descripcion">Copiar descripción</button><button class="sec mini-b" data-copiar="${e.slug}|comentario">Copiar comentario</button>`);
+    if (e.art && !e.enYT) acc.push(`<button class="sec mini-b" data-subido="${e.slug}">${e.subido ? "Desmarcar subido" : "Ya lo he subido ✓"}</button>`);
+    if (!e.hecho && !e.enYT && !ahora && e.posCola < 0) acc.push(`<button class="mini-b" data-encolar="${e.slug}">Renderizar en la torre</button>`);
+    html += `<div class="card canal ep" id="ep-${e.slug}" style="--cc:${CANALES[e.canal]?.[1]}"><div class="num">EPISODIO ${e.n} · ~${e.minutos} MIN</div><h3>${esc(e.titulo)}</h3>
+      <div class="pasos">${pasos}</div>${acc.length ? `<div class="acciones">${acc.join("")}</div>` : ""}</div>`;
+  }
+  $("#lista-videos").innerHTML = html || `<p class="vacio">Todavía no hay vídeos 3D.</p>`;
+}
+function pintarAhora(runsT, colaTorre) {
+  const r = runsT.find(x => x.status === "in_progress"), esp = runsT.filter(x => ["queued", "pending", "waiting"].includes(x.status));
+  const nombre = t => { const s = t.replace("Render ", "").split(" · ")[0]; return EPIS.find(e => e.slug === s)?.titulo || s.replace(/_/g, " "); };
+  const sig = [...esp.map(x => nombre(x.display_title)), ...colaTorre.map(x => EPIS.find(e => e.slug === x.guion)?.titulo || x.guion)];
+  const p = agenda?.torre?.pausa_hasta, aplaz = p && horasHasta(p) > 0;
+  $("#ahora").innerHTML = `<div class="aviso"><span class="luz ${r ? (aplaz ? "amb" : "cian") : ""}"></span><div style="flex:1"><b>${r ? (aplaz ? "Torre en pausa: " : "La torre está haciendo: ") + esc(nombre(r.display_title)) : "La torre está libre"}</b>
+    <div class="suave">${r ? "Empezó " + esc(fecha(r.run_started_at || r.created_at)) + (aplaz ? " · aplazada hasta " + esc(fecha(p)) : "") : "No hay nada renderizando ahora mismo"}</div></div></div>
+    <div class="aviso"><span class="luz cian"></span><div><b>Después</b><div class="suave">${sig.length ? sig.map((x, i) => `${i + 1}. ${esc(x)}`).join("<br>") : "Nada en espera"}</div></div></div>`;
+}
+
 async function cargar() {
   $("#saludo").textContent = saludo() + ", Jordi";
   if (!token) { ver("ajustes"); $("#sub").textContent = "Conecta tu GitHub para empezar"; return; }
@@ -208,6 +320,8 @@ async function cargar() {
     await Promise.all(c2d.map(async c => { try { colas[c] = (await gh("/contents/stories/cola/" + c)).filter(x => x.type === "file" && x.name.endsWith(".json")).length; } catch (e) { colas[c] = null; } }));
     ultimo = {stats: JSON.parse(est.texto), lineas: log.texto.trim().split("\n"), runsT: runsT.workflow_runs, runsP: runsP.workflow_runs, colas, colaTorre};
     pintar(ultimo);
+    try { await cargarVideos(ultimo.stats, colaTorre); pintarVideos(ultimo.runsT); pintarTareas(); } catch (e) { $("#lista-videos").innerHTML = `<p class="vacio">No he podido cargar los vídeos: ${esc(e.message)}</p>`; }
+    pintarAhora(ultimo.runsT, colaTorre);
     $("#sub").textContent = "Actualizado a las " + new Date().toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"});
   } catch (e) {
     if (e.message === "token") { pop("Token no válido", "Vuelve a pegar tu token de GitHub."); ver("ajustes"); }
@@ -323,6 +437,21 @@ document.addEventListener("click", async ev => {
     if (ultimo) pintar(ultimo);
     try { await guardarJarvis("Jarvis: " + (t.dataset.ocultar ? "ocultar " : "mostrar ") + c); } catch (e) {}
     return; }
+  if (t.dataset.ir) { ver("videos"); setTimeout(() => document.getElementById("ep-" + t.dataset.ir)?.scrollIntoView({behavior: "smooth", block: "center"}), 60); return; }
+  if (t.dataset.copiar) { const [sl, campo] = t.dataset.copiar.split("|"), e = EPIS.find(x => x.slug === sl);
+    try { await navigator.clipboard.writeText(e[campo]); const o = t.textContent; t.textContent = "¡Copiado!"; setTimeout(() => t.textContent = o, 1500); } catch (er) { pop("No se ha podido copiar", e[campo]); } return; }
+  if (t.dataset.subido) { jarvis.subidos = jarvis.subidos || {}; const sl = t.dataset.subido; jarvis.subidos[sl] = !jarvis.subidos[sl];
+    const e = EPIS.find(x => x.slug === sl); if (e) e.subido = e.enYT || jarvis.subidos[sl];
+    pintarVideos(ultimo.runsT); pintarTareas(); try { await guardarJarvis("Jarvis: " + sl + (jarvis.subidos[sl] ? " subido" : " pendiente")); } catch (er) { pop("No se ha podido guardar", er.message); } return; }
+  if (t.dataset.encolar) { const sl = t.dataset.encolar, e = EPIS.find(x => x.slug === sl);
+    if (!confirm(`¿Renderizar «${e.titulo}» en la torre?\n\nGasta voz de ElevenLabs (unos ${Math.round(e.minutos * 300)} créditos) y unas horas de torre.`)) return;
+    try {
+      const libre = !ultimo.runsT.some(r => r.status !== "completed");
+      if (libre) await gh("/actions/workflows/imperium.yml/dispatches", {method: "POST", body: JSON.stringify({ref: "main", inputs: {guion: sl, modo: "todo", muestras: "24", sin_voz: "false"}})});
+      else { const c = await archivo("control/cola_torre.json"); const j = JSON.parse(c.texto); j.pendientes = [...(j.pendientes || []), {guion: sl, modo: "todo"}];
+        await guardar("control/cola_torre.json", j, c.sha, "Jarvis: a la cola de la torre " + sl); }
+      pop(libre ? "¡En marcha!" : "Añadido a la cola", libre ? "La torre empieza en un minuto." : "Se renderizará cuando la torre acabe lo que tiene delante."); setTimeout(cargar, 4000);
+    } catch (er) { pop("No se ha podido lanzar", er.message); } return; }
   if (!(t.dataset.hecho || t.dataset.borrar || t.dataset.aplazar)) return;
   try {
     if (t.dataset.hecho) { const e = jarvis.eventos.find(x => x.id === t.dataset.hecho); if (e) { e.hecho = !e.hecho; await guardarJarvis("Jarvis: " + (e.hecho ? "hecho " : "pendiente ") + e.titulo); } }
