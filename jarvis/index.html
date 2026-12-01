@@ -273,7 +273,7 @@ function pintar({stats, lineas, runsT, runsP, colas, colaTorre = []}) {
     <div class="suave">${enMarcha ? esc(enMarcha.display_title.replace("Render ", "")) + " · desde " + esc(fecha(enMarcha.created_at)) : aplazada ? "hasta " + esc(fecha(p)) : "Lista para el siguiente render"}</div></div></div>
     <div class="dos" style="margin-top:8px"><button class="sec" data-aplazar="3">Aplazar 3 h</button><button class="sec" data-aplazar="12">Aplazar 12 h</button><button class="sec" data-aplazar="24">Aplazar 1 día</button>
     <button ${aplazada ? "" : "disabled style='opacity:.4'"} data-aplazar="0">Quitar aplazamiento</button></div>
-    <p class="suave">Aplazar no corta lo que ya está en marcha: la torre espera antes del siguiente trozo.</p></div>
+    <p class="suave">Aplazar congela Blender en menos de un minuto (sin perder nada) y lo reanuda solo al acabar el plazo. Si un render empezó antes del 1 de diciembre por la tarde, congélalo a mano: Monitor de recursos → blender.exe → Suspender proceso.</p></div>
     <h2>En cola para la torre</h2><div class="card">${(() => { const esp = runsT.filter(r => r.status === "queued" || r.status === "pending" || r.status === "waiting").map(r => r.display_title.replace("Render ", "") + " · esperando turno");
       const todos = [...esp, ...colaTorre.map(x => x.guion + " · " + (x.modo || "todo"))];
       return todos.length ? todos.map((t, i) => `<div class="linea"><span class="hora">${i + 1}.</span><span style="flex:1">${esc(t.replace(/_/g, " "))}</span></div>`).join("") : `<p class="vacio">Nada en cola. Cuando acabe lo actual, la torre queda libre.</p>`; })()}</div>
