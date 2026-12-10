@@ -124,7 +124,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:4
   <h2>Publicaciones en Buffer</h2><div class="card" id="proximas"></div></section>
  <section id="videos"><h2>Te toca a ti</h2><div class="card" id="tareas"><p class="vacio">Cargando…</p></div>
   <div id="lista-videos"><p class="vacio">Cargando vídeos…</p></div>
-  <p class="suave">Los vídeos largos se descargan desde GitHub (mejor desde el ordenador: es un .zip con el .mp4 dentro). Caducan a los 14 días.</p></section>
+  <p class="suave">Los vídeos largos se descargan desde GitHub → Releases: es el .mp4 directo y no caduca. Mejor desde el ordenador.</p></section>
  <section id="canales"><h2>Tus canales</h2>
   <div class="filtros" id="filtros"><button class="on" data-f="todos">Todos</button><button data-f="short">Shorts</button><button data-f="largo">Vídeos largos</button></div>
   <div id="lista-canales"></div><div id="ocultos-box"></div><p class="suave" id="act"></p></section>
@@ -228,6 +228,9 @@ async function cargarVideos(stats, colaTorre) {
     let art = null;
     const hecho = mis.find(r => r.status === "completed" && r.conclusion === "success" && /· (todo|largo)/.test(r.display_title));
     if (hecho) { try { art = (await gh(`/actions/runs/${hecho.id}/artifacts`)).artifacts.find(a => a.name.startsWith("imperium-" + slug + "-")); } catch (e) {} }
+    let rel = null;   // vídeo largo guardado en Releases (no caduca)
+    try { const r = await gh(`/releases/tags/video-${slug}`); const as = r.assets.find(x => x.name.endsWith(".mp4")); if (as) rel = {url: r.html_url, mb: Math.round(as.size / 1048576)}; } catch (e) {}
+    if (rel) art = null;
     let enMedia = [];
     try { const r = await fetch(MEDIA + slug, {headers: {Authorization: "Bearer " + token}}); if (r.ok) enMedia = (await r.json()).map(x => x.name).filter(n => /^short_[A-Z]\.mp4$/.test(n)); } catch (e) {}
     const publicados = (pubs[g.canal] || []).filter(n => n.startsWith(slug + "_short_")).length;
@@ -235,13 +238,14 @@ async function cargarVideos(stats, colaTorre) {
     const enYT = vids.some(v => formato(v, g.canal) === "largo" && norm(v.titulo).includes(norm(g.titulo).slice(0, 22)));
     const subido = enYT || !!(jarvis.subidos || {})[slug];
     const posCola = colaTorre.findIndex(x => x.guion === slug);
-    return {slug, n: +(slug.match(/_(\d+)_/) || [, 0])[1], ...g, ult, hecho, art, enMedia, publicados, enYT, subido, posCola};
+    return {slug, n: +(slug.match(/_(\d+)_/) || [, 0])[1], ...g, ult, hecho, art, rel, enMedia, publicados, enYT, subido, posCola};
   }));
   EPIS.sort((a, b) => a.canal.localeCompare(b.canal) || b.n - a.n);
 }
 function tareas() {
   const t = [];
   for (const e of EPIS) {
+    if (e.rel && !e.subido) t.push(["amb", `Sube a YouTube «${e.titulo}»`, `${CANALES[e.canal]?.[0] || e.canal} · vídeo listo (no caduca)`, e.slug]);
     if (e.art && !e.subido) {
       const d = e.art.expired ? -1 : dias(e.art.expires_at);
       t.push([e.art.expired ? "rojo" : d <= 4 ? "rojo" : "amb", `Sube a YouTube «${e.titulo}»`,
@@ -275,17 +279,18 @@ function pintarVideos(runsT) {
       : e.hecho ? ["ok", "Renderizado " + new Date(e.hecho.updated_at).toLocaleDateString("es-ES", {day: "numeric", month: "short"})]
       : u && u.conclusion === "failure" ? ["mal", "El render falló"] : ["", "Sin renderizar"];
     const d = e.art && !e.art.expired ? dias(e.art.expires_at) : null;
-    const pasoLargo = !e.art ? (e.enYT ? ["ok", "Vídeo largo"] : e.hecho ? ["mal", "Vídeo largo no encontrado"] : ["", "Vídeo largo"]) : e.art.expired ? ["mal", "Vídeo largo caducado"]
+    const pasoLargo = e.rel ? (e.subido ? ["ok", "Vídeo largo descargado"] : ["tu", "Vídeo listo para descargar"]) : !e.art ? (e.enYT ? ["ok", "Vídeo largo"] : e.hecho ? ["mal", "Vídeo largo no encontrado"] : ["", "Vídeo largo"]) : e.art.expired ? ["mal", "Vídeo largo caducado"]
       : e.subido ? ["ok", "Vídeo largo descargado"] : [d <= 4 ? "mal" : "tu", `Descárgalo · caduca en ${d} d`];
-    const pasoYT = e.subido ? ["ok", e.enYT ? "En YouTube" : "Subido (marcado)"] : e.art ? ["tu", "Falta subirlo"] : ["", "YouTube"];
+    const pasoYT = e.subido ? ["ok", e.enYT ? "En YouTube" : "Subido (marcado)"] : (e.art || e.rel) ? ["tu", "Falta subirlo"] : ["", "YouTube"];
     const nS = e.shorts.length, pasoS = e.publicados >= nS && nS ? ["ok", `Shorts ${e.publicados}/${nS} enviados`]
       : e.enMedia.length ? ["ahora", `Shorts ${e.publicados}/${nS} enviados (salen 1 al día)`] : ["", `${nS} Shorts`];
     const pasos = [["ok", "Guion"], pasoRender, pasoLargo, pasoYT, pasoS].map(p => `<span class="${p[0]}">${p[0] === "ok" ? "✓ " : ""}${esc(p[1])}</span>`).join("");
     const acc = [];
-    if (e.art && !e.art.expired) acc.push(`<a class="btn" href="https://github.com/${REPO}/actions/runs/${e.hecho.id}/artifacts/${e.art.id}" target="_blank" rel="noopener">Descargar vídeo largo</a>`);
-    if (e.art && !e.enYT) acc.push(`<button class="sec mini-b" data-copiar="${e.slug}|titulo">Copiar título</button><button class="sec mini-b" data-copiar="${e.slug}|descripcion">Copiar descripción</button><button class="sec mini-b" data-copiar="${e.slug}|comentario">Copiar comentario</button>`);
-    if (e.art && !e.enYT) acc.push(`<button class="sec mini-b" data-subido="${e.slug}">${e.subido ? "Desmarcar subido" : "Ya lo he subido ✓"}</button>`);
-    if (!e.hecho && !e.enYT && !ahora && e.posCola < 0) acc.push(`<button class="mini-b" data-encolar="${e.slug}">Renderizar en la torre</button>`);
+    if (e.rel) acc.push(`<a class="btn" href="${e.rel.url}" target="_blank" rel="noopener">Descargar vídeo largo (${e.rel.mb} MB)</a>`);
+    else if (e.art && !e.art.expired) acc.push(`<a class="btn" href="https://github.com/${REPO}/actions/runs/${e.hecho.id}/artifacts/${e.art.id}" target="_blank" rel="noopener">Descargar vídeo largo</a>`);
+    if ((e.art || e.rel) && !e.enYT) acc.push(`<button class="sec mini-b" data-copiar="${e.slug}|titulo">Copiar título</button><button class="sec mini-b" data-copiar="${e.slug}|descripcion">Copiar descripción</button><button class="sec mini-b" data-copiar="${e.slug}|comentario">Copiar comentario</button>`);
+    if ((e.art || e.rel) && !e.enYT) acc.push(`<button class="sec mini-b" data-subido="${e.slug}">${e.subido ? "Desmarcar subido" : "Ya lo he subido ✓"}</button>`);
+    if (!e.hecho && !e.rel && !e.enYT && !ahora && e.posCola < 0) acc.push(`<button class="mini-b" data-encolar="${e.slug}">Renderizar en la torre</button>`);
     html += `<div class="card canal ep" id="ep-${e.slug}" style="--cc:${CANALES[e.canal]?.[1]}"><div class="num">EPISODIO ${e.n} · ~${e.minutos} MIN</div><h3>${esc(e.titulo)}</h3>
       <div class="pasos">${pasos}</div>${acc.length ? `<div class="acciones">${acc.join("")}</div>` : ""}</div>`;
   }
