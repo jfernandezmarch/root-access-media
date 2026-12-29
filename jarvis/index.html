@@ -3,142 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b18">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101219" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Jarvis">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="icon" href="icono-192.png">
 <title>Jarvis</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: asistente de cabina, sereno y preciso: lo importante arriba, sin ruido
-   IDEA: el panel de instrumentos de una nave: un núcleo de estado que respira y esferas por canal
-   PICTURE: el núcleo luminoso con el estado del día y las tarjetas de canal con su barra de visitas
-   COLOUR and TYPE: noche #070b18, cristal azul, cian #45e0ff; cada canal su color; Figtree
-   LAYOUT: una columna para el iPhone; barra inferior con iconos; Huga asomando sobre la barra */
-:root{--bg:#070b18;--vidrio:rgba(255,255,255,.045);--borde:rgba(255,255,255,.09);--ink:#eef3ff;--suave:#8d9cc0;--cian:#45e0ff;--ok:#3ddc97;--amb:#ffb648;--rojo:#ff5a6e}
+/* Jarvis 2: una pregunta por pantalla. Inicio = ¿tengo que hacer algo? · Shorts = ¿qué sale? · Canales = ¿cómo va? */
+:root{--bg:#eef1f6;--card:#fff;--ink:#12141c;--suave:#626a7d;--linea:#e3e7ef;--accion:#ff4b33;--accion-ink:#fff;--ok:#0b8f5a;--okf:#dff5ea;--aviso:#ffe9e4;--gris:#e8ebf2;--sombra:0 1px 2px rgba(20,25,45,.05),0 8px 24px rgba(20,25,45,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#101219;--card:#1b1e29;--ink:#f3f5fa;--suave:#9aa3b8;--linea:#2a2f3e;--ok:#4fd79c;--okf:#17352a;--aviso:#3a201c;--gris:#272b39;--sombra:none}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;min-height:100vh;overflow-x:clip;
- background:radial-gradient(900px 520px at 85% -10%,rgba(69,224,255,.16),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(124,92,255,.13),transparent 60%),var(--bg);
- padding:calc(env(safe-area-inset-top) + 8px) 0 calc(96px + env(safe-area-inset-bottom))}
-main{max-width:720px;margin:auto;padding:0 16px}
-header{display:flex;align-items:center;gap:14px;padding:10px 2px 6px}
-.nucleo{width:58px;height:58px;flex:none;position:relative}
-.nucleo i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--c,var(--cian));box-shadow:0 0 22px var(--c,var(--cian)),inset 0 0 16px var(--c,var(--cian));animation:respira 3.2s ease-in-out infinite}
-.nucleo b{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle,#fff,var(--c,var(--cian)) 55%,transparent 72%)}
-@keyframes respira{50%{transform:scale(1.06);opacity:.85}}
-@media(prefers-reduced-motion:reduce){.nucleo i,#huga{animation:none!important}}
-header h1{font-size:30px;line-height:1.05;margin:0;font-weight:800;letter-spacing:.3px}
-header p{margin:2px 0 0;color:var(--suave);font-size:14px}
-.iconos{margin-left:auto;display:flex;gap:8px}
-.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--borde);background:var(--vidrio);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
-.ib svg{width:20px;height:20px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 4px}
-.kpi{background:var(--vidrio);border:1px solid var(--borde);border-radius:18px;padding:12px 12px 10px}
-.kpi b{display:block;font-size:clamp(20px,6vw,26px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
-.kpi span{color:var(--suave);font-size:13px}
-section{display:none;animation:entra .25s ease}section.on{display:block}
-@keyframes entra{from{opacity:0;transform:translateY(6px)}}
-h2{font-size:15px;font-weight:700;color:var(--suave);margin:22px 4px 8px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--borde);border-radius:20px;padding:14px 16px;margin:10px 0;backdrop-filter:blur(10px)}
-.aviso{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--borde)}
-.aviso:first-child{border-top:0}
-.luz{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none;background:var(--ok);box-shadow:0 0 10px currentColor;color:var(--ok)}
-.luz.amb{background:var(--amb);color:var(--amb)}.luz.rojo{background:var(--rojo);color:var(--rojo)}.luz.cian{background:var(--cian);color:var(--cian)}
-.aviso b{display:block}.suave{color:var(--suave);font-size:14px}
-.canal{position:relative;overflow:hidden}
-.canal::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--cc)}
-.canal .cab{display:flex;align-items:center;gap:10px}
-.canal .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#06101c;background:var(--cc);flex:none}
-.canal h3{margin:0;font-size:18px}
-.pill{margin-left:auto;font-size:12.5px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--suave);white-space:nowrap}
-.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
-.mini div{background:rgba(0,0,0,.22);border-radius:12px;padding:8px 10px}
-.mini b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.mini span{font-size:12.5px;color:var(--suave)}
-.barras{display:flex;align-items:flex-end;gap:4px;height:54px;margin:6px 0 4px}
-.barras i{flex:1;border-radius:4px 4px 2px 2px;background:var(--cc);opacity:.85;min-height:3px}
-.vid{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--borde);font-size:14.5px}
-.vid span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--suave)}
-.vid b{color:var(--ink)}
-.linea{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--borde)}.linea:first-child{border-top:0}
-.hora{min-width:74px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--cian)}
-button,input,select{font:inherit;font-size:16px;min-height:46px;border-radius:14px;border:1px solid var(--borde);background:rgba(0,0,0,.25);color:var(--ink);padding:10px 14px}
-button{background:linear-gradient(180deg,#5fe7ff,#2bc4e8);color:#04121a;border:0;font-weight:800;cursor:pointer}
-button.sec{background:rgba(255,255,255,.07);color:var(--ink);font-weight:600}
-button.mini-b{min-height:36px;padding:6px 12px;font-size:14px}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
-.form{display:grid;gap:10px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:rgba(13,20,48,.82);border:1px solid var(--borde);border-radius:22px;backdrop-filter:blur(14px);max-width:560px;margin:auto;z-index:5}
-nav a{color:var(--suave);text-decoration:none;display:grid;place-items:center;gap:2px;padding:9px 2px 8px;font-size:12px;font-weight:600}
-nav a svg{width:22px;height:22px}nav a.on{color:var(--cian)}
-#pop{position:fixed;left:14px;right:14px;top:calc(14px + env(safe-area-inset-top));z-index:9;display:none;max-width:560px;margin:auto}
-#pop .card{border-color:rgba(255,182,72,.5);box-shadow:0 20px 60px #000c;background:#141c3a}
-#huga{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));width:84px;z-index:6;cursor:pointer;animation:bota 4s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
-@keyframes bota{50%{transform:translateY(-5px) rotate(-3deg)}}
-#bocadillo{position:fixed;right:20px;bottom:calc(160px + env(safe-area-inset-bottom));max-width:240px;background:#fff;color:#16203d;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:14.5px;font-weight:600;z-index:7;display:none;box-shadow:0 10px 30px #0008}
-.vacio{color:var(--suave);padding:6px 0;margin:0}
-.pasos{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
-.pasos span{font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:9px;background:rgba(255,255,255,.06);color:var(--suave)}
-.pasos span.ok{background:rgba(61,220,151,.15);color:var(--ok)}.pasos span.ahora{background:rgba(69,224,255,.15);color:var(--cian)}
-.pasos span.tu{background:rgba(255,182,72,.18);color:var(--amb)}.pasos span.mal{background:rgba(255,90,110,.16);color:#ff8a9a}
-.acciones{display:flex;gap:8px;flex-wrap:wrap}
-a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:12px;font-weight:800;text-decoration:none;font-size:14.5px;background:linear-gradient(180deg,#5fe7ff,#2bc4e8);color:#04121a}
-.ep h3{margin:0;font-size:16.5px;line-height:1.3}.ep .num{font-size:12.5px;color:var(--suave);font-weight:700;letter-spacing:.3px}
-.grupo{display:flex;align-items:center;gap:8px;margin:22px 4px 6px;color:var(--suave);font-weight:700;font-size:15px}.grupo i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
-.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.3px;padding:2px 7px;border-radius:7px;margin-right:6px;vertical-align:1px}
-.tag.short{background:rgba(255,90,110,.18);color:#ff8a9a}.tag.largo{background:rgba(69,224,255,.16);color:var(--cian)}
-.vid a{color:inherit;text-decoration:none;flex:1}.vid>span{flex:none}
-.filtros{display:flex;gap:8px;margin:4px 0 6px;overflow-x:auto}
-.filtros button{min-height:38px;padding:6px 14px;font-size:14.5px;background:rgba(255,255,255,.06);color:var(--suave);font-weight:600;border:1px solid var(--borde);white-space:nowrap}
-.filtros button.on{background:rgba(69,224,255,.16);color:var(--cian);border-color:rgba(69,224,255,.4)}
-.ojo{width:36px;height:36px;min-height:36px;padding:0;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--suave);border:0;flex:none}
-.ojo svg{width:18px;height:18px}
-.canal h3 a{color:inherit;text-decoration:none}
-.reparto{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:600;border:1px solid var(--borde)}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
-#huga .ojos{animation:parpadeo 5s infinite;transform-origin:60px 50px}
-@keyframes parpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-#huga .mano{transform-origin:94px 68px;animation:levanta 2.6s ease-in-out infinite}
-@keyframes levanta{50%{transform:rotate(-22deg)}}
-#huga .obj{transition:opacity .25s}
-@media(prefers-reduced-motion:reduce){#huga .ojos,#huga .mano{animation:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:clip;padding:env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:auto;padding:0 16px}
+h1,h2,h3,.gordo{font-family:"Bricolage Grotesque",-apple-system,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:28px}h2{font-size:21px;margin:30px 0 12px}h3{font-size:19px}
+p{margin:0}.s{color:var(--suave);font-size:15px}
+header{display:flex;align-items:center;gap:12px;padding:16px 0 18px}
+header>div{flex:1}#huga{width:66px;flex:none;cursor:pointer}
+.redondo{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0;flex:none;box-shadow:var(--sombra)}.redondo svg{width:21px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--sombra);margin-bottom:12px}
+button,a.b{font:inherit;font-weight:650;border:0;border-radius:15px;min-height:50px;padding:0 18px;background:var(--gris);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:active,a.b:active{transform:scale(.98)}
+.pri,a.b.pri{background:var(--accion);color:var(--accion-ink)}.ancho{width:100%}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.par{display:grid;grid-template-columns:1fr 1.15fr;gap:10px}.par button{padding:0 8px;white-space:nowrap}
+.decidir{padding:0;overflow:hidden}
+.decidir .foto{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border-radius:0;background:#000 center/cover}
+.play{position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center}.play svg{width:30px;margin-left:5px;fill:#12141c}
+.decidir .txt{padding:16px}.decidir .par{margin-top:14px}
+.chapa{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--suave)}.chapa i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.fila{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;padding:10px 0;min-height:0;border-radius:0;font-weight:400;justify-content:flex-start;border-top:1px solid var(--linea)}.fila:first-child{border-top:0;padding-top:0}.fila:last-child{padding-bottom:0}
+.fila .m{width:50px;aspect-ratio:9/14;border-radius:10px;background:var(--gris) center/cover;flex:none;display:grid;place-items:center;font-size:20px}
+.fila>span{flex:1}.fila b{display:block;font-weight:650;line-height:1.25}.fila em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.fila em small{display:block;font-weight:400;color:var(--suave);font-size:13px}
+.ultimo{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;width:100%;text-align:left;font-weight:400}
+.ultimo .m{aspect-ratio:9/14;border-radius:15px;background:var(--gris) center/cover}
+.cifra{font-size:44px;display:block;font-variant-numeric:tabular-nums}
+.nota{display:inline-block;border-radius:10px;padding:5px 10px;font-size:15px;font-weight:650;margin-top:8px;background:var(--gris)}.nota.bien{background:var(--okf);color:var(--ok)}
+.calma{display:flex;gap:14px;align-items:center}.tic{width:46px;height:46px;border-radius:50%;background:var(--okf);color:var(--ok);display:grid;place-items:center;flex:none}.tic svg{width:24px}
+.alerta{background:var(--aviso)}.alerta h3{margin-bottom:4px}.alerta button{margin-top:12px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--gris);border-radius:15px;padding:4px;margin:4px 0 16px}.seg button{background:none;min-height:42px;padding:0 4px;font-size:15px;border-radius:12px;color:var(--suave)}.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sombra)}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.pieza{display:block;align-self:start;padding:0;background:none;text-align:left;border-radius:0;min-height:0;font-weight:400}.pieza .m{position:relative;display:block;aspect-ratio:9/14;border-radius:18px;background:var(--gris) center/cover;margin-bottom:8px}.pieza .m u{position:absolute;left:8px;bottom:8px;right:8px;text-decoration:none;background:rgba(10,12,18,.82);color:#fff;border-radius:10px;padding:5px 9px;font-size:14px;font-weight:650;text-align:center}
+.pieza b{display:block;font-weight:650;font-size:16px;line-height:1.22}
+.canal{width:100%;text-align:left;display:block;font-weight:400;padding:16px}.canal .arr{display:flex;align-items:center;gap:12px}.canal .ini{width:46px;height:46px;border-radius:15px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.canal .arr>span:nth-child(2){flex:1}
+.barras{display:flex;align-items:flex-end;gap:5px;height:62px;margin-top:14px}.barras i{flex:1;background:var(--c);border-radius:5px;min-height:4px;opacity:.35}.barras i:last-child{opacity:1}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--linea);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;flex-direction:column;gap:2px;min-height:54px;font-size:13px;color:var(--suave);position:relative}nav button svg{width:26px;height:26px}nav button.on{color:var(--accion)}
+nav u{position:absolute;top:2px;left:calc(50% + 8px);min-width:20px;height:20px;border-radius:10px;background:var(--accion);color:#fff;font-size:12px;line-height:20px;text-align:center;text-decoration:none;padding:0 5px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:620px;max-height:94dvh;border-radius:26px 26px 0 0;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:rgba(8,10,16,.6)}
+.hoja{padding:14px 16px calc(24px + env(safe-area-inset-bottom))}.hoja .cerrar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+video{display:block;width:100%;max-height:62dvh;border-radius:18px;background:#000;margin-bottom:14px}
+textarea,input{font:inherit;width:100%;border:2px solid var(--linea);border-radius:15px;padding:13px;background:var(--card);color:var(--ink)}textarea{min-height:92px;margin:10px 0}
+.paso{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--linea)}.paso:first-child{border:0;padding-top:0}.paso>i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:700}.paso button,.paso a.b{min-height:44px;font-size:15px;padding:0 14px;margin:8px 6px 0 0}
+#aviso{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));margin:auto;max-width:560px;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 18px;font-weight:600;z-index:20;display:none;border:0}
+details summary{cursor:pointer;color:var(--suave);padding:12px 0;font-weight:600}
+.hueco{height:150px;border-radius:22px;background:var(--gris);margin-bottom:12px}
+#huga .mano{transform-origin:94px 68px;animation:levanta 2.6s ease-in-out infinite}@keyframes levanta{50%{transform:rotate(-22deg)}}
+@media(prefers-reduced-motion:reduce){#huga .mano{animation:none}}
 </style>
 </head>
 <body>
-<div id="pop"></div>
 <main>
- <header><div class="nucleo" id="nucleo"><i></i><b></b></div>
-  <div><h1 id="saludo">Jarvis</h1><p id="sub">Conectando…</p></div>
-  <div class="iconos"><button class="ib sec" id="b-recargar" aria-label="Actualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
-  <button class="ib sec" id="b-ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button></div>
- </header>
- <div class="kpis"><div class="kpi"><b id="k-vistas">—</b><span>visitas totales</span></div><div class="kpi"><b id="k-subs">—</b><span>suscriptores</span></div><div class="kpi"><b id="k-cola">—</b><span>Shorts en cola</span></div></div>
-
- <section id="hoy" class="on"><h2>Ahora mismo</h2><div class="card" id="ahora"><p class="vacio">Cargando…</p></div>
-  <h2>Te toca a ti</h2><div class="card" id="tareas-hoy"><p class="vacio">Cargando…</p></div>
-  <h2>Avisos</h2><div class="card" id="avisos"><p class="vacio">Cargando…</p></div>
-  <h2>Publicaciones en Buffer</h2><div class="card" id="proximas"></div></section>
- <section id="videos"><h2>Te toca a ti</h2><div class="card" id="tareas"><p class="vacio">Cargando…</p></div>
-  <div id="lista-videos"><p class="vacio">Cargando vídeos…</p></div>
-  <p class="suave">Los vídeos largos se descargan desde GitHub → Releases: es el .mp4 directo y no caduca. Mejor desde el ordenador.</p></section>
- <section id="canales"><h2>Tus canales</h2>
-  <div class="filtros" id="filtros"><button class="on" data-f="todos">Todos</button><button data-f="short">Shorts</button><button data-f="largo">Vídeos largos</button></div>
-  <div id="lista-canales"></div><div id="ocultos-box"></div><p class="suave" id="act"></p></section>
- <section id="agenda"><h2>Apuntar algo</h2>
-  <div class="card"><form class="form" id="f-evento"><input id="e-titulo" placeholder="Entrega de Estadística, subir Zama…" required>
-   <div class="dos"><input id="e-fecha" type="datetime-local" required><select id="e-tipo"><option value="uni">Uni</option><option value="video">Vídeo</option><option value="aviso">Otro</option></select></div>
-   <button>Guardar en la agenda</button></form></div>
-  <h2>Tu agenda</h2><div class="card" id="lista-eventos"></div></section>
- <section id="torre"><h2>La torre</h2><div id="estado-torre"></div></section>
- <section id="ajustes"><h2>Conexión</h2><div class="card"><p class="suave">Pega tu token de GitHub (permisos de Contents y Actions en root-access). Se guarda solo en este iPhone.</p>
-  <form class="form" id="f-token"><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"><button>Guardar y entrar</button></form></div></section>
-</main>
-
-<svg id="huga" viewBox="0 0 132 124" role="img" aria-label="Huga">
+ <header><svg id="huga" viewBox="0 0 132 124" role="img" aria-label="Huga">
  <defs><clipPath id="cuerpo"><ellipse cx="60" cy="72" rx="42" ry="38"/></clipPath>
   <pattern id="lunares" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#6ec8ff"/><circle cx="4.5" cy="4.5" r="1.7" fill="#fff"/></pattern></defs>
  <ellipse cx="60" cy="116" rx="36" ry="6" fill="#000" opacity=".35"/>
@@ -156,260 +88,172 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:4
  <ellipse cx="36" cy="60" rx="7" ry="4" fill="#ff7f9e" opacity=".7"/><ellipse cx="84" cy="60" rx="7" ry="4" fill="#ff7f9e" opacity=".7"/>
  <path d="M53 60 q7 7 14 0" stroke="#26203a" stroke-width="3" fill="none" stroke-linecap="round"/>
  <path d="M54 36 q6 -14 12 0" fill="#ffb3c7"/><circle cx="60" cy="24" r="5" fill="#45e0ff"/>
-</svg>
-<div id="bocadillo"></div>
-
+</svg><div><h1 id="saludo">Hola, Jordi</h1><p class="s" id="sub">Cargando…</p></div>
+  <button class="redondo" id="b-ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></header>
+ <section id="inicio" class="on"><div class="hueco"></div><div class="hueco"></div></section>
+ <section id="shorts"></section>
+ <section id="canales"></section>
+</main>
 <nav>
- <a href="#hoy" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Hoy</a>
- <a href="#videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Vídeos</a>
- <a href="#canales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Canales</a>
- <a href="#agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
- <a href="#torre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 11h6M12 17h.01"/></svg>Torre</a>
+ <button data-ver="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11l8-7 8 7v8a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19z"/><path d="M10 20.500v-6h4v6"/></svg>Inicio<span id="n-dec"></span></button>
+ <button data-ver="shorts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10.500 9.500v5l4-2.500z" fill="currentColor"/></svg>Shorts</button>
+ <button data-ver="canales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Canales</button>
 </nav>
-
+<dialog id="hoja"><div class="hoja" id="hoja-in"></div></dialog>
+<div id="aviso" role="status"></div>
 <script>
 {
 const REPO = "jfernandezmarch/root-access", API = "https://api.github.com/repos/" + REPO;
-const CANALES = {"root-access":["Root Access","#3ddc97",">_"],"mapa-vivo":["Mapa Vivo","#48a9ff","MV"],"telon-de-acero":["Telón De Acero","#ff5a6e","TA"],
-  "imperium":["Imperium","#f2b134","IM"],"ysi":["Tú En Otra Vida","#b48cff","TV"]};
-const OCULTOS = new Set(["modo-realidad"]);
-const $ = s => document.querySelector(s);
+const CANALES = {"ysi":["Tú En Otra Vida","#7a57f5","TV"],"mapa-vivo":["Mapa Vivo","#1b80d8","MV"],"yac":["No Estoy En Casa","#e86a10","NE"],"root-access":["Root Access","#16905c",">_"],"telon-de-acero":["Telón De Acero","#cf3c4f","TA"],"imperium":["Imperium","#b57d10","IM"]};
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>', TIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.500 4.500L19 7"/></svg>';
+const $ = s => document.querySelector(s), nom = c => CANALES[c]?.[0] || c, col = c => CANALES[c]?.[1] || "#666";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num = n => { n = n || 0; return n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " M" : n >= 1e4 ? Math.round(n / 1e3) + " k" : n.toLocaleString("es-ES"); };
-let token = ""; try { token = localStorage.getItem("jarvis_token") || ""; } catch (e) {}
-let jarvis = {eventos: []}, jarvisSha = null, agenda = null, agendaSha = null, ultimo = null, filtro = "todos", handles = {};
-let ocultosUsr = new Set(); try { ocultosUsr = new Set(JSON.parse(localStorage.getItem("jarvis_ocultos") || "[]")); } catch (e) {}
-const oculto = c => OCULTOS.has(c) || ocultosUsr.has(c);
-let canales2d = new Set(["root-access", "mapa-vivo", "telon-de-acero", "modo-realidad"]);
-const formato = (v, c) => v.formato || (canales2d.has(c || v._c) || /#shorts/i.test(v.titulo) ? "short" : "largo");
-const dur = sg => sg ? (sg >= 3600 ? Math.floor(sg / 3600) + " h " + Math.round(sg % 3600 / 60) + " min" : Math.floor(sg / 60) + ":" + String(sg % 60).padStart(2, "0")) : "";
-const urlVid = v => formato(v) === "short" ? "https://www.youtube.com/shorts/" + v.id : "https://youtu.be/" + v.id;
-const tagVid = v => `<span class="tag ${formato(v)}">${formato(v) === "short" ? "SHORT" : "LARGO"}${v.segundos ? " · " + dur(v.segundos) : ""}</span>`;
-const OJO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-2.6 3.2M6.6 7.6C4.3 9.1 3 12 3 12s4 6 9 6c1.5 0 2.9-.4 4.1-1"/></svg>';
+const num = n => { n = n || 0; return n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " M" : n >= 1e5 ? Math.round(n / 1e3) + " mil" : String(n).replace(/\B(?=(\d{3})+$)/g, "."); };
+const limpio = t => String(t || "").replace(/#shorts/ig, "").trim(), norm = t => limpio(t).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+const guardaL = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }, leeL = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+let token = leeL("jarvis_token"), D = null, seg = "decidir", vista = "inicio", cargando = false;
 
 async function gh(ruta, opc = {}) {
-  const r = await fetch(API + ruta, {...opc, headers: {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", ...(opc.headers || {})}});
+  const r = await fetch(API + ruta, {cache: "no-store", ...opc, headers: {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", ...(opc.headers || {})}});
   if (r.status === 401) throw new Error("token");
-  if (!r.ok && r.status !== 204) throw new Error(ruta + " → " + r.status);
+  if (!r.ok) throw new Error("GitHub " + r.status);
   return r.status === 204 ? null : r.json();
 }
-const b64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ""))));
-const a64 = s => btoa(unescape(encodeURIComponent(s)));
+const b64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, "")))), a64 = s => btoa(unescape(encodeURIComponent(s)));
 async function archivo(p) { const d = await gh("/contents/" + p); return {texto: b64(d.content), sha: d.sha}; }
-async function guardar(p, obj, sha, msg) { const d = await gh("/contents/" + p, {method: "PUT", body: JSON.stringify({message: msg, content: a64(JSON.stringify(obj, null, 1) + "\n"), sha})}); return d.content.sha; }
-const fecha = iso => new Date(iso).toLocaleString("es-ES", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
-const horasHasta = iso => (new Date(iso) - Date.now()) / 36e5;
-function pop(t, x) { $("#pop").innerHTML = `<div class="card"><b style="font-size:17px">${esc(t)}</b><p class="suave">${esc(x)}</p><button class="sec" id="pop-ok">Entendido</button></div>`;
-  $("#pop").style.display = "block"; $("#pop-ok").onclick = () => $("#pop").style.display = "none"; }
-function saludo() { const h = new Date().getHours(); return h < 7 ? "Buenas noches" : h < 14 ? "Buenos días" : h < 21 ? "Buenas tardes" : "Buenas noches"; }
+async function fijo(p, sha) { const k = "j2_" + p, c = leeL(k); if (c) { try { const o = JSON.parse(c); if (o.sha === sha) return o.d; } catch (e) {} } return null; }
+const poner = (p, texto, sha, message) => gh("/contents/" + p, {method: "PUT", body: JSON.stringify({message, content: a64(texto), sha})});
+async function cambiar(p, f, msg) { for (let i = 0; i < 3; i++) { const a = await archivo(p); try { return await poner(p, f(a.texto), a.sha, msg); } catch (e) { if (i === 2 || !/409|422/.test(e.message)) throw e; } } }
 
-const MEDIA = "https://api.github.com/repos/jfernandezmarch/root-access-media/contents/imperium/";
-let EPIS = [];
-const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
-const dias = iso => Math.ceil((new Date(iso) - Date.now()) / 864e5);
-async function guionDe(dir) {   // guion.json cacheado por la huella de la carpeta
-  const k = "jarvis_g_" + dir.name;
-  try { const c = JSON.parse(localStorage.getItem(k) || "null"); if (c && c.sha === dir.sha) return c.d; } catch (e) {}
-  const g = JSON.parse((await archivo("motor3d/proyectos/" + dir.name + "/guion.json")).texto);
-  const d = {canal: g.canal || "imperium", titulo: g.youtube?.titulo || g.titulo, descripcion: g.youtube?.descripcion || "",
-    comentario: g.youtube?.comentario || "", shorts: Object.keys(g.shorts || {}), minutos: Math.round((g.capitulos || []).reduce((a, c) => a + c.escenas.reduce((b, e) => b + e.voz.length, 0), 0) / 770)};
-  try { localStorage.setItem(k, JSON.stringify({sha: dir.sha, d})); } catch (e) {}
-  return d;
-}
-async function cargarVideos(stats, colaTorre) {
-  const dirs = (await gh("/contents/motor3d/proyectos")).filter(d => d.type === "dir" && /^(imperium|ysi)_\d+/.test(d.name));
-  const runs = (await gh("/actions/workflows/imperium.yml/runs?per_page=60")).workflow_runs;
-  const pubs = {};
-  for (const c of ["imperium", "ysi"]) { try { pubs[c] = (await gh("/contents/stories/publicados/" + c)).map(x => x.name); } catch (e) { pubs[c] = []; } }
-  EPIS = await Promise.all(dirs.map(async dir => {
-    const slug = dir.name, g = await guionDe(dir);
-    const mis = runs.filter(r => r.display_title.startsWith("Render " + slug + " · ") && !/· (prueba|muestra)/.test(r.display_title));
-    const ult = mis[0];
-    let art = null;
-    const hecho = mis.find(r => r.status === "completed" && r.conclusion === "success" && /· (todo|largo)/.test(r.display_title));
-    if (hecho) { try { art = (await gh(`/actions/runs/${hecho.id}/artifacts`)).artifacts.find(a => a.name.startsWith("imperium-" + slug + "-")); } catch (e) {} }
-    let rel = null;   // vídeo largo guardado en Releases (no caduca)
-    try { const r = await gh(`/releases/tags/video-${slug}`); const as = r.assets.find(x => x.name.endsWith(".mp4")); if (as) rel = {url: r.html_url, mb: Math.round(as.size / 1048576)}; } catch (e) {}
-    if (rel) art = null;
-    let enMedia = [];
-    try { const r = await fetch(MEDIA + slug, {headers: {Authorization: "Bearer " + token}}); if (r.ok) enMedia = (await r.json()).map(x => x.name).filter(n => /^short_[A-Z]\.mp4$/.test(n)); } catch (e) {}
-    const publicados = (pubs[g.canal] || []).filter(n => n.startsWith(slug + "_short_")).length;
-    const vids = stats.canales?.[g.canal]?.youtube?.videos || [];
-    const enYT = vids.some(v => formato(v, g.canal) === "largo" && norm(v.titulo).includes(norm(g.titulo).slice(0, 22)));
-    const subido = enYT || !!(jarvis.subidos || {})[slug];
-    const posCola = colaTorre.findIndex(x => x.guion === slug);
-    return {slug, n: +(slug.match(/_(\d+)_/) || [, 0])[1], ...g, ult, hecho, art, rel, enMedia, publicados, enYT, subido, posCola};
-  }));
-  EPIS.sort((a, b) => a.canal.localeCompare(b.canal) || b.n - a.n);
-}
-function tareas() {
-  const t = [];
-  for (const e of EPIS) {
-    if (e.rel && !e.subido) t.push(["amb", `Sube a YouTube «${e.titulo}»`, `${CANALES[e.canal]?.[0] || e.canal} · vídeo listo (no caduca)`, e.slug]);
-    if (e.art && !e.subido) {
-      const d = e.art.expired ? -1 : dias(e.art.expires_at);
-      t.push([e.art.expired ? "rojo" : d <= 4 ? "rojo" : "amb", `Sube a YouTube «${e.titulo}»`,
-        e.art.expired ? "El vídeo largo ha caducado en GitHub: hay que volver a renderizarlo" : `${CANALES[e.canal]?.[0] || e.canal} · el vídeo caduca en ${d} día${d === 1 ? "" : "s"}`, e.slug]);
-    }
-  }
-  for (const c of ["imperium", "ysi"]) {
-    if (oculto(c)) continue;
-    const listos = EPIS.filter(e => e.canal === c).reduce((a, e) => a + e.enMedia.length, 0);
-    const pub = EPIS.filter(e => e.canal === c).reduce((a, e) => a + e.publicados, 0);
-    if (listos && !pub) t.push(["amb", `Pon el secreto BUFFER_API_KEY_${c.toUpperCase()} en GitHub`, `${CANALES[c][0]} tiene ${listos} Shorts listos y ninguno sale todavía`, null]);
-  }
-  return t;
-}
-function pintarTareas() {
-  const t = tareas();
-  const html = t.length ? t.map(a => `<div class="aviso"><span class="luz ${a[0]}"></span><div style="flex:1"><b>${esc(a[1])}</b><div class="suave">${esc(a[2])}</div></div>${a[3] ? `<button class="sec mini-b" data-ir="${esc(a[3])}">Ver</button>` : ""}</div>`).join("")
-    : `<div class="aviso"><span class="luz"></span><div><b>Nada pendiente</b><div class="suave">No tienes vídeos por subir. Huga está orgulloso.</div></div></div>`;
-  $("#tareas").innerHTML = html; $("#tareas-hoy").innerHTML = html;
-}
-function pintarVideos(runsT) {
-  const enMarcha = runsT.find(r => r.status === "in_progress");
-  let html = "", grupo = "";
-  for (const e of EPIS) {
-    if (oculto(e.canal)) continue;
-    if (e.canal !== grupo) { grupo = e.canal; html += `<div class="grupo" style="--cc:${CANALES[grupo]?.[1]}"><i></i>${esc(CANALES[grupo]?.[0] || grupo)}</div>`; }
-    const u = e.ult, ahora = u && u.status !== "completed";
-    const pasoRender = ahora ? (u.status === "in_progress" && enMarcha && u.id === enMarcha.id ? ["ahora", "Renderizando…"] : ["ahora", "Esperando a la torre"])
-      : e.posCola >= 0 ? ["ahora", `En cola (n.º ${e.posCola + 1})`]
-      : e.enYT && !e.hecho ? ["ok", "Renderizado"]
-      : e.hecho ? ["ok", "Renderizado " + new Date(e.hecho.updated_at).toLocaleDateString("es-ES", {day: "numeric", month: "short"})]
-      : u && u.conclusion === "failure" ? ["mal", "El render falló"] : ["", "Sin renderizar"];
-    const d = e.art && !e.art.expired ? dias(e.art.expires_at) : null;
-    const pasoLargo = e.rel ? (e.subido ? ["ok", "Vídeo largo descargado"] : ["tu", "Vídeo listo para descargar"]) : !e.art ? (e.enYT ? ["ok", "Vídeo largo"] : e.hecho ? ["mal", "Vídeo largo no encontrado"] : ["", "Vídeo largo"]) : e.art.expired ? ["mal", "Vídeo largo caducado"]
-      : e.subido ? ["ok", "Vídeo largo descargado"] : [d <= 4 ? "mal" : "tu", `Descárgalo · caduca en ${d} d`];
-    const pasoYT = e.subido ? ["ok", e.enYT ? "En YouTube" : "Subido (marcado)"] : (e.art || e.rel) ? ["tu", "Falta subirlo"] : ["", "YouTube"];
-    const nS = e.shorts.length, pasoS = e.publicados >= nS && nS ? ["ok", `Shorts ${e.publicados}/${nS} enviados`]
-      : e.enMedia.length ? ["ahora", `Shorts ${e.publicados}/${nS} enviados (salen 1 al día)`] : ["", `${nS} Shorts`];
-    const pasos = [["ok", "Guion"], pasoRender, pasoLargo, pasoYT, pasoS].map(p => `<span class="${p[0]}">${p[0] === "ok" ? "✓ " : ""}${esc(p[1])}</span>`).join("");
-    const acc = [];
-    if (e.rel) acc.push(`<a class="btn" href="${e.rel.url}" target="_blank" rel="noopener">Descargar vídeo largo (${e.rel.mb} MB)</a>`);
-    else if (e.art && !e.art.expired) acc.push(`<a class="btn" href="https://github.com/${REPO}/actions/runs/${e.hecho.id}/artifacts/${e.art.id}" target="_blank" rel="noopener">Descargar vídeo largo</a>`);
-    if ((e.art || e.rel) && !e.enYT) acc.push(`<button class="sec mini-b" data-copiar="${e.slug}|titulo">Copiar título</button><button class="sec mini-b" data-copiar="${e.slug}|descripcion">Copiar descripción</button><button class="sec mini-b" data-copiar="${e.slug}|comentario">Copiar comentario</button>`);
-    if ((e.art || e.rel) && !e.enYT) acc.push(`<button class="sec mini-b" data-subido="${e.slug}">${e.subido ? "Desmarcar subido" : "Ya lo he subido ✓"}</button>`);
-    if (!e.hecho && !e.rel && !e.enYT && !ahora && e.posCola < 0) acc.push(`<button class="mini-b" data-encolar="${e.slug}">Renderizar en la torre</button>`);
-    html += `<div class="card canal ep" id="ep-${e.slug}" style="--cc:${CANALES[e.canal]?.[1]}"><div class="num">EPISODIO ${e.n} · ~${e.minutos} MIN</div><h3>${esc(e.titulo)}</h3>
-      <div class="pasos">${pasos}</div>${acc.length ? `<div class="acciones">${acc.join("")}</div>` : ""}</div>`;
-  }
-  $("#lista-videos").innerHTML = html || `<p class="vacio">Todavía no hay vídeos 3D.</p>`;
-}
-function pintarAhora(runsT, colaTorre) {
-  const r = runsT.find(x => x.status === "in_progress"), esp = runsT.filter(x => ["queued", "pending", "waiting"].includes(x.status));
-  const nombre = t => { const s = t.replace("Render ", "").split(" · ")[0]; return EPIS.find(e => e.slug === s)?.titulo || s.replace(/_/g, " "); };
-  const sig = [...esp.map(x => nombre(x.display_title)), ...colaTorre.map(x => EPIS.find(e => e.slug === x.guion)?.titulo || x.guion)];
-  const p = agenda?.torre?.pausa_hasta, aplaz = p && horasHasta(p) > 0;
-  $("#ahora").innerHTML = `<div class="aviso"><span class="luz ${r ? (aplaz ? "amb" : "cian") : ""}"></span><div style="flex:1"><b>${r ? (aplaz ? "Torre en pausa: " : "La torre está haciendo: ") + esc(nombre(r.display_title)) : "La torre está libre"}</b>
-    <div class="suave">${r ? "Empezó " + esc(fecha(r.run_started_at || r.created_at)) + (aplaz ? " · aplazada hasta " + esc(fecha(p)) : "") : "No hay nada renderizando ahora mismo"}</div></div></div>
-    <div class="aviso"><span class="luz cian"></span><div><b>Después</b><div class="suave">${sig.length ? sig.map((x, i) => `${i + 1}. ${esc(x)}`).join("<br>") : "Nada en espera"}</div></div></div>`;
-}
+function cuando(d) { d = new Date(d); const h = new Date(); h.setHours(0, 0, 0, 0); const n = Math.floor((d - h) / 864e5), hora = d.toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"});
+  return (n === 0 ? "Hoy" : n === 1 ? "Mañana" : d.toLocaleDateString("es-ES", {weekday: "long", day: "numeric"}).replace(/^./, c => c.toUpperCase())) + ", " + hora; }
+const hace = h => h < 1 ? "hace un momento" : h < 48 ? `hace ${Math.round(h)} h` : `hace ${Math.round(h / 24)} días`;
+function avisa(t, ms = 3800) { const a = $("#aviso"); a.textContent = t; a.style.display = "block"; clearTimeout(avisa.t); avisa.t = setTimeout(() => a.style.display = "none", ms); }
+const mini = v => `https://i.ytimg.com/vi/${v.id}/oar2.jpg'),url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, portada = s => `../imperium/${s}/portada.jpg`, fondo = u => `style="background-image:url('${u}')"`;
+const mediana = a => { a = [...a].sort((x, y) => x - y); return a.length ? a[a.length >> 1] : 0; };
+function nota(v) { const o = (D.stats[v.c]?.videos || []).filter(x => x.id !== v.id && x.horas > 24).map(x => x.vistas), m = mediana(o), r = m ? v.vistas / m : 0;
+  if (!m || o.length < 4) return ["", "Todavía no hay con qué comparar"];
+  if (r >= 1.5) return ["bien", `${r >= 3 ? Math.round(r) : r.toFixed(1).replace(".", ",")} veces más de lo normal`];
+  if (v.horas < 24) return ["", "Es pronto para saberlo"]; return r >= .7 ? ["", "Como siempre"] : ["", "Menos de lo normal"]; }
 
 async function cargar() {
-  $("#saludo").textContent = saludo() + ", Jordi";
-  if (!token) { ver("ajustes"); $("#sub").textContent = "Conecta tu GitHub para empezar"; return; }
-  $("#sub").textContent = "Actualizando…";
+  const h = new Date().getHours(); $("#saludo").textContent = (h < 6 || h > 20 ? "Buenas noches" : h < 14 ? "Buenos días" : "Buenas tardes") + ", Jordi";
+  if (!token) { $("#sub").textContent = "Conecta la app para empezar"; $("#inicio").innerHTML = ""; return ajustes(); }
+  if (cargando) return; cargando = true; if (!D) $("#sub").textContent = "Cargando…";
   try {
-    const [est, log, ag, jv, runsT, runsP, cfg] = await Promise.all([archivo("registro/estadisticas.json"), archivo("registro/cola.log"), archivo("control/agenda.json"),
-      archivo("control/jarvis.json").catch(() => ({texto: '{"eventos":[]}', sha: null})), gh("/actions/workflows/imperium.yml/runs?per_page=6"),
-      gh("/actions/workflows/publicar.yml/runs?per_page=4"), archivo("canal/publicacion.toml")]);
-    let colaTorre = []; try { colaTorre = JSON.parse((await archivo("control/cola_torre.json")).texto).pendientes || []; } catch (e) {}
-    agenda = JSON.parse(ag.texto); agendaSha = ag.sha; jarvis = JSON.parse(jv.texto); jarvisSha = jv.sha;
-    if (Array.isArray(jarvis.ocultos)) { ocultosUsr = new Set(jarvis.ocultos); try { localStorage.setItem("jarvis_ocultos", JSON.stringify(jarvis.ocultos)); } catch (e) {} }
-    const yt = (cfg.texto.split(/^\[youtube\]/m)[1] || "").split(/^\[/m)[0];
-    handles = Object.fromEntries([...yt.matchAll(/^"?([\w-]+)"?\s*=\s*"(@[^"]+)"/gm)].map(m => [m[1], m[2]]));
-    const c2d = ((cfg.texto.match(/^canales\s*=\s*\[([^\]]*)\]/m) || [, ""])[1].match(/"([^"]+)"/g) || []).map(s => s.slice(1, -1)).filter(c => !OCULTOS.has(c));
-    canales2d = new Set([...c2d, "modo-realidad"]);
-    const colas = {};
-    await Promise.all(c2d.map(async c => { try { colas[c] = (await gh("/contents/stories/cola/" + c)).filter(x => x.type === "file" && x.name.endsWith(".json")).length; } catch (e) { colas[c] = null; } }));
-    ultimo = {stats: JSON.parse(est.texto), lineas: log.texto.trim().split("\n"), runsT: runsT.workflow_runs, runsP: runsP.workflow_runs, colas, colaTorre};
-    pintar(ultimo);
-    try { await cargarVideos(ultimo.stats, colaTorre); pintarVideos(ultimo.runsT); pintarTareas(); } catch (e) { $("#lista-videos").innerHTML = `<p class="vacio">No he podido cargar los vídeos: ${esc(e.message)}</p>`; }
-    pintarAhora(ultimo.runsT, colaTorre);
-    $("#sub").textContent = "Actualizado a las " + new Date().toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"});
+    const [est, au, ag, cola, cfg, runs, pubr] = await Promise.all([archivo("registro/estadisticas.json"), archivo("control/auto.json"), archivo("control/agenda.json"), archivo("control/cola_torre.json"), archivo("canal/publicacion.toml"), gh("/actions/workflows/imperium.yml/runs?per_page=5"), gh("/actions/workflows/publicar.yml/runs?per_page=1")]);
+    const agenda = JSON.parse(ag.texto), pausados = new Set(agenda.publicar?.canales_pausados || []), en = JSON.parse(est.texto), auto = JSON.parse(au.texto).videos || {};
+    const c3d = (cfg.texto.match(/^canales_3d\s*=\s*\[([^\]]*)/m) || [, ""])[1], stats = {};
+    for (const [c, d] of Object.entries(en.canales || {})) if (CANALES[c] && d.youtube) stats[c] = {...d.youtube, videos: (d.youtube.videos || []).map(v => ({...v, c, horas: (Date.now() - new Date(v.publicado)) / 36e5})).sort((a, b) => a.horas - b.horas)};
+    const activos = Object.keys(CANALES).filter(c => !pausados.has(c));
+    // lo que está programado: los últimos envíos de cada canal activo
+    const salidas = {}, prog = [];
+    await Promise.all(activos.map(async c => { let L = []; try { L = await gh("/contents/stories/publicados/" + c); } catch (e) { return; }
+      L = L.filter(x => x.name.endsWith("_publicacion.json")).sort((a, b) => b.name.localeCompare(a.name, "es", {numeric: true})).slice(0, 5);
+      await Promise.all(L.map(async x => { let d = await fijo(x.path, x.sha); if (!d) { try { const j = JSON.parse((await archivo(x.path)).texto); d = {t: j.titulo, f: ((j.buffer || []).map(b => (b.match(/→ (\S+Z)/) || [])[1]).filter(Boolean)[0]) || null}; guardaL("j2_" + x.path, JSON.stringify({sha: x.sha, d})); } catch (e) { return; } }
+        const slug = x.name.replace(/_short(_[A-Z])?_publicacion\.json$/, ""); salidas[slug] = d; if (d.f && new Date(d.f) > Date.now()) prog.push({slug, c, t: limpio(d.t), f: d.f, propio: /^(ysi|yac)_/.test(slug)}); })); }));
+    prog.sort((a, b) => a.f.localeCompare(b.f));
+    const corre = runs.workflow_runs.find(r => r.status !== "completed"), haciendo = corre ? corre.display_title.replace("Render ", "").split(" · ")[0] : null, dirs = (await gh("/contents/motor3d/proyectos")).filter(d => auto[d.name]), piezas = [];
+    await Promise.all(dirs.map(async dir => { const s = dir.name; let g = await fijo("g/" + s, dir.sha);
+      if (!g) { const j = JSON.parse((await archivo(`motor3d/proyectos/${s}/guion.json`)).texto); g = {c: j.canal, t: limpio(j.youtube?.titulo || j.titulo), d: j.youtube?.descripcion || "", listo: j.listo === true, com: j.youtube?.comentario || ""}; guardaL("j2_g/" + s, JSON.stringify({sha: dir.sha, d: g})); }
+      const a = auto[s], est = a.descartado ? "fuera" : salidas[s] ? "salida" : g.listo ? "enviando" : a.estado === "hecho" && a.revisado !== false ? "decidir" : a.estado === "fallo" ? "fallo" : "haciendo";
+      piezas.push({slug: s, ...g, est}); }));
+    piezas.sort((a, b) => a.slug.localeCompare(b.slug));
+    const pub = pubr.workflow_runs[0];
+    D = {stats, act: en.actualizado, prog, piezas, pausados, activos, agenda, corre, haciendo, cola: JSON.parse(cola.texto).pendientes || [], falloPub: pub?.conclusion === "failure", yac: c3d.includes('"yac"'), torreParada: corre && Date.now() - new Date(corre.created_at) > 4 * 36e5, pausaTorre: agenda.torre?.pausa_hasta && new Date(agenda.torre.pausa_hasta) > Date.now() ? agenda.torre.pausa_hasta : null};
+    pintar();
   } catch (e) {
-    if (e.message === "token") { pop("Token no válido", "Vuelve a pegar tu token de GitHub."); ver("ajustes"); }
-    $("#sub").textContent = "Sin conexión: " + e.message;
-  }
+    if (e.message === "token") { $("#sub").textContent = "La conexión ha caducado"; ajustes("La clave de GitHub ha caducado o no vale. Pega una nueva."); }
+    else { $("#sub").textContent = "No hay conexión"; if (!D) $("#inicio").innerHTML = `<div class="card alerta"><h3>No puedo cargar los datos</h3><p>Comprueba que tienes internet. (${esc(e.message)})</p><button data-recargar>Volver a probar</button></div>`; }
+  } finally { cargando = false; }
+}
+const porDecidir = () => D.piezas.filter(p => p.est === "decidir" && (p.c !== "yac" || D.yac)), esperanCanal = () => D.piezas.filter(p => p.est === "decidir" && p.c === "yac" && !D.yac);
+const titulo = s => D.piezas.find(p => p.slug === s)?.t || s.replace(/^[a-z]+_\d+_/, "").replace(/_/g, " ");
+
+function pintar() {
+  const dec = porDecidir(), esp = esperanCanal(), al = [];
+  if (D.falloPub) al.push(`<div class="card alerta"><h3>Ayer falló la publicación</h3><p>No tienes que tocar nada todavía. Dile a Claude «mira por qué falló publicar».</p></div>`);
+  if (D.torreParada && !D.pausaTorre) al.push(`<div class="card alerta"><h3>Enciende la torre</h3><p>Hay un vídeo esperando desde ${esc(cuando(D.corre.created_at).toLowerCase())}.</p></div>`);
+  if (!D.yac) al.push(`<div class="card alerta"><h3>Crea el canal No Estoy En Casa</h3><p>${esp.length ? esp.length + (esp.length === 1 ? " Short está terminado" : " Shorts están terminados") + " y no pueden salir hasta que exista." : "Los vídeos de escondites necesitan su canal."} Son 10 minutos.</p><button class="pri ancho" data-guia>Empezar, paso a paso</button></div>`);
+  const n = dec.length + al.length; $("#sub").textContent = n ? (n === 1 ? "Tienes 1 cosa que hacer" : `Tienes ${n} cosas que hacer`) : "No tienes que hacer nada";
+  $("#n-dec").innerHTML = n ? `<u>${n}</u>` : "";
+  const todos = D.activos.flatMap(c => D.stats[c]?.videos || []).sort((a, b) => a.horas - b.horas), hoy = todos.filter(v => v.horas < 24).sort((a, b) => b.vistas - a.vistas), u = hoy[0] || todos[0];
+  let h = al.join("");
+  if (dec.length) h += `<h2 style="margin-top:${al.length ? 30 : 4}px">¿Lo publicamos?</h2>` + dec.slice(0, 1).map(tarjeta).join("") + (dec.length > 1 ? `<button class="ancho" data-ver="shorts" data-seg="decidir">Ver ${dec.length - 1 === 1 ? "el otro que espera" : `los otros ${dec.length - 1} que esperan`}</button>` : "");
+  if (!n) h += `<div class="card calma"><span class="tic">${TIC}</span><div><h3>Todo va solo</h3><p class="s">Cuando haya un vídeo nuevo te lo enseño aquí.</p></div></div>`;
+  if (u) { const [k, t] = nota(u); h += `<h2>${hoy.length ? "El que mejor va hoy" : "El último que ha salido"}</h2><button class="card ultimo" data-yt="${esc(u.id)}"><span class="m" ${fondo(mini(u))}></span><span><span class="chapa" style="--c:${col(u.c)}"><i></i>${esc(nom(u.c))}</span><span class="gordo cifra">${num(u.vistas)}</span><span class="s">visitas · ${hace(u.horas)}</span><br><span class="nota ${k}">${esc(t)}</span></span></button>`; }
+  h += `<h2>Lo próximo</h2><div class="card">${D.prog.length ? D.prog.slice(0, 4).map(filaProg).join("") : `<p class="s">No hay nada programado.</p>`}</div>`;
+  h += `<h2>La torre</h2><div class="card">${torre()}</div>`;
+  $("#inicio").innerHTML = h; pintarShorts(); pintarCanales();
+}
+const tarjeta = p => `<div class="card decidir"><button class="foto" data-short="${p.slug}" aria-label="Ver ${esc(p.t)}" ${fondo(portada(p.slug))}><span class="play">${PLAY}</span></button><div class="txt"><span class="chapa" style="--c:${col(p.c)}"><i></i>${esc(nom(p.c))}</span><h3 style="margin-top:6px">${esc(p.t)}</h3><div class="par"><button data-no="${p.slug}">No me gusta</button><button class="pri" data-si="${p.slug}">Publicar</button></div></div></div>`;
+const filaProg = p => `<button class="fila" ${p.propio ? `data-short="${p.slug}"` : "disabled"}><span class="m" ${p.propio ? fondo(portada(p.slug)) : `style="background:${col(p.c)};color:#fff;font-weight:800"`}>${p.propio ? "" : CANALES[p.c][2]}</span><span><b>${esc(p.t)}</b><span class="s">${esc(nom(p.c))}</span></span><em>${esc(cuando(p.f).split(", ")[0])}<small>${esc(cuando(p.f).split(", ")[1])}</small></em></button>`;
+function torre() { const q = D.cola.map(x => titulo(x.guion));
+  return `<div class="calma"><div><h3>${D.pausaTorre ? "En pausa" : D.haciendo ? "Haciendo un vídeo" : "Libre"}</h3><p class="s">${D.pausaTorre ? "Sigue sola " + esc(cuando(D.pausaTorre).toLowerCase()) : D.haciendo ? esc(titulo(D.haciendo)) + (q.length ? `. Después, ${q.length} más.` : "") : "Empieza sola cuando haya un guion nuevo."}</p></div></div>`; }
+function pintarShorts() {
+  const dec = porDecidir(), hac = D.piezas.filter(p => ["haciendo", "enviando", "fallo"].includes(p.est)), pub = D.activos.flatMap(c => D.stats[c]?.videos || []).filter(v => v.formato !== "largo").sort((a, b) => a.horas - b.horas).slice(0, 24);
+  const vacio = t => `<div class="card"><p class="s">${t}</p></div>`;
+  let h = `<h1 style="margin:4px 0 14px">Shorts</h1><div class="seg"><button data-seg="decidir" class="${seg === "decidir" ? "on" : ""}">Por decidir</button><button data-seg="prog" class="${seg === "prog" ? "on" : ""}">Programados</button><button data-seg="pub" class="${seg === "pub" ? "on" : ""}">Publicados</button></div>`;
+  if (seg === "decidir") { const e = esperanCanal(); h += dec.length ? dec.map(tarjeta).join("") : vacio("No hay ninguno esperando tu respuesta.");
+    if (e.length) h += `<h2>Esperan a que crees el canal</h2><div class="rejilla">${e.map(p => `<button class="pieza" data-short="${p.slug}"><span class="m" ${fondo(portada(p.slug))}></span><b>${esc(p.t)}</b><span class="s">${esc(nom(p.c))}</span></button>`).join("")}</div>`;
+    if (hac.length) h += `<h2>Haciéndose</h2><div class="card">${hac.map(p => `<div class="fila"><span class="m" style="background:${col(p.c)}"></span><span><b>${esc(p.t)}</b><span class="s">${p.est === "fallo" ? "Ha fallado. Díselo a Claude." : p.est === "enviando" ? "Se está programando…" : p.slug === D.haciendo ? "La torre está con él" : "Espera su turno en la torre"}</span></span></div>`).join("")}</div>`; }
+  if (seg === "prog") h += D.prog.length ? `<div class="card">${D.prog.map(filaProg).join("")}</div>` : vacio("No hay nada programado.");
+  if (seg === "pub") h += `<div class="rejilla">${pub.map(v => `<button class="pieza" data-yt="${esc(v.id)}"><span class="m" ${fondo(mini(v))}><u>${num(v.vistas)} visitas</u></span><b>${esc(limpio(v.titulo))}</b><span class="s">${esc(nom(v.c))}, ${hace(v.horas)}</span></button>`).join("")}</div>`;
+  $("#shorts").innerHTML = h;
+}
+function pintarCanales() {
+  const uno = c => { const s = D.stats[c]; if (!s) return ""; const sem = s.videos.filter(v => v.horas < 168).reduce((a, v) => a + v.vistas, 0), b = s.videos.slice(0, 10).reverse(), mx = Math.max(1, ...b.map(v => v.vistas));
+    return `<button class="card canal" style="--c:${col(c)}" data-canal="${c}"><span class="arr"><span class="ini">${esc(CANALES[c][2])}</span><span><h3>${esc(nom(c))}</h3><span class="s">${num(s.suscriptores)} suscriptores</span></span><em style="font-style:normal;text-align:right"><b class="gordo" style="font-size:22px">${num(sem)}</b><br><span class="s">esta semana</span></em></span><span class="barras" aria-label="Visitas de los últimos 10 vídeos">${b.map(v => `<i style="height:${Math.max(6, v.vistas / mx * 100)}%"></i>`).join("")}</span></button>`; };
+  const pau = Object.keys(D.stats).filter(c => D.pausados.has(c));
+  $("#canales").innerHTML = `<h1 style="margin:4px 0 6px">Canales</h1><p class="s" style="margin-bottom:16px">Cada barra es un vídeo. La última, a la derecha, es el más nuevo.</p>${D.activos.map(uno).join("")}${!D.yac ? `<button class="card canal" style="--c:${col("yac")}" data-guia><span class="arr"><span class="ini">NE</span><span><h3>No Estoy En Casa</h3><span class="s">Falta crearlo. Toca para empezar.</span></span></span></button>` : ""}${pau.length ? `<details><summary>${pau.length} canales en pausa</summary>${pau.map(uno).join("")}</details>` : ""}<p class="s" style="margin-top:14px">Datos de YouTube: ${esc(cuando(D.act).toLowerCase())}</p>`;
 }
 
-function pintar({stats, lineas, runsT, runsP, colas, colaTorre = []}) {
-  const canales = Object.entries(stats.canales || {}).filter(([c]) => !oculto(c));
-  colas = Object.fromEntries(Object.entries(colas).filter(([c]) => !oculto(c)));
-  const tot = canales.reduce((a, [, d]) => ({v: a.v + (d.youtube?.vistas_total || 0), s: a.s + (d.youtube?.suscriptores || 0)}), {v: 0, s: 0});
-  $("#k-vistas").textContent = num(tot.v); $("#k-subs").textContent = num(tot.s);
-  $("#k-cola").textContent = Object.values(colas).reduce((a, b) => a + (b || 0), 0);
-  const av = [];
-  const pend = (jarvis.eventos || []).filter(e => !e.hecho).sort((a, b) => a.fecha.localeCompare(b.fecha));
-  for (const e of pend) { const h = horasHasta(e.fecha);
-    if (h < 0) av.push(["rojo", e.titulo, "Atrasado · era " + fecha(e.fecha), e.id]); else if (h < 36) av.push(["amb", e.titulo, fecha(e.fecha), e.id]); }
-  for (const [c, n] of Object.entries(colas)) if (n !== null && n < 2) av.push(["amb", `${CANALES[c]?.[0] || c}: ${n} guion en cola`, "El guionista nocturno lo rellena esta noche."]);
-  const hoy = new Date().toISOString().slice(0, 10);
-  for (const l of lineas.slice(-40)) if (/FALLO|ERROR/.test(l) && l.startsWith(hoy)) av.push(["rojo", "Fallo al publicar", l.slice(19, 150)]);
-  const pf = runsP.find(r => r.conclusion === "failure"); if (pf) av.push(["rojo", "La publicación diaria ha fallado", fecha(pf.created_at)]);
-  const enMarcha = runsT.find(r => r.status !== "completed"); if (enMarcha) av.push(["cian", "La torre está renderizando", enMarcha.display_title.replace("Render ", "")]);
-  const nivel = av.some(a => a[0] === "rojo") ? "var(--rojo)" : av.some(a => a[0] === "amb") ? "var(--amb)" : enMarcha ? "var(--cian)" : "var(--ok)";
-  $("#nucleo").style.setProperty("--c", nivel);
-  $("#avisos").innerHTML = av.length ? av.map(a => `<div class="aviso"><span class="luz ${a[0]}"></span><div style="flex:1"><b>${esc(a[1])}</b><div class="suave">${esc(a[2])}</div></div>${a[3] ? `<button class="sec mini-b" data-hecho="${esc(a[3])}">Hecho</button>` : ""}</div>`).join("")
-    : `<div class="aviso"><span class="luz"></span><div><b>Todo en orden</b><div class="suave">Los Shorts se publican solos. Huga vigila.</div></div></div>`;
-  const urg = av.find(a => a[0] === "rojo" || (a[0] === "amb" && a[3]));
-  if (urg) { let v = ""; try { v = sessionStorage.getItem("jarvis_pop") || ""; } catch (e) {}
-    if (v !== urg[1]) { pop(urg[1], urg[2]); try { sessionStorage.setItem("jarvis_pop", urg[1]); } catch (e) {} } }
-  const prox = lineas.filter(l => l.includes("EN COLA DE BUFFER")).map(l => { const m = l.match(/\[([^\]]+)\] EN COLA DE BUFFER (\S+?):?\s.*?→ (\d{4}-\d\d-\d\dT[\d:.]+Z)/); return m ? [m[1], m[2], m[3]] : null; })
-    .filter(Boolean).filter(p => !oculto(p[0])).slice(-8).reverse();
-  $("#proximas").innerHTML = prox.length ? prox.map(p => `<div class="linea"><span class="hora">${esc(new Date(p[2]).toLocaleString("es-ES", {weekday: "short", hour: "2-digit", minute: "2-digit"}))}</span>
-    <span style="flex:1"><b style="color:${CANALES[p[0]]?.[1] || "var(--ink)"}">${esc(CANALES[p[0]]?.[0] || p[0])}</b><div class="suave">${esc(p[1].replace(/_short(_[A-Z])?(\.json)?$/, (m, l) => l ? " · Short " + l.slice(1) : "").replace(/^imperium_\d+_|^ysi_\d+_|^\d+_/, "").replace(/_/g, " "))}</div></span>
-    <span class="suave">${horasHasta(p[2]) > 0 ? "pendiente" : "publicado"}</span></div>`).join("") : `<p class="vacio">Nada en cola todavía.</p>`;
-  $("#lista-canales").innerHTML = canales.map(([c, d]) => {
-    const [nombre, color, ini] = CANALES[c] || [c, "#45e0ff", c.slice(0, 2).toUpperCase()], y = d.youtube;
-    const cola = colas[c] != null ? `${colas[c]} en cola` : "3D";
-    const tit = handles[c] ? `<a href="https://www.youtube.com/${encodeURI(handles[c])}" target="_blank" rel="noopener">${esc(nombre)}</a>` : esc(nombre);
-    const cab = `<div class="cab"><span class="ico">${esc(ini)}</span><h3>${tit}</h3><span class="pill">${esc(cola)}</span>
-      <button class="ojo" data-ocultar="${esc(c)}" aria-label="Ocultar ${esc(nombre)}">${OJO}</button></div>`;
-    const todos = [...(y?.videos || [])].map(v => ({...v, _c: c})).sort((a, b) => a.horas - b.horas);
-    const vids = filtro === "todos" ? todos : todos.filter(v => formato(v) === filtro);
-    if (!y || !todos.length) return `<div class="card canal" style="--cc:${color}">${cab}<p class="suave">${y ? "Aún sin vídeos públicos." : /404|@/.test(d.youtube_error || "") ? "Aún sin vídeos públicos." : esc(d.youtube_error || "Sin datos todavía.")}</p></div>`;
-    if (filtro !== "todos" && !vids.length) return "";
-    const nS = todos.filter(v => formato(v) === "short").length, nL = todos.length - nS;
-    const semana = todos.filter(v => v.horas < 168).reduce((a, v) => a + v.vistas, 0);
-    const ult = vids.slice(0, 12).reverse(), max = Math.max(1, ...ult.map(v => v.vistas));
-    const mejor = vids.reduce((a, v) => v.vistas > (a?.vistas ?? -1) ? v : a, null);
-    const fila = (v, pre = "") => `<div class="vid"><a href="${urlVid(v)}" target="_blank" rel="noopener">${pre}${tagVid(v)}${esc(v.titulo.replace(/#shorts/i, "").trim())}
-      <div class="suave">hace ${v.horas < 48 ? Math.round(v.horas) + " h" : Math.round(v.horas / 24) + " días"} · ${num(v.megusta)} me gusta</div></a><span><b>${num(v.vistas)}</b> vistas</span></div>`;
-    return `<div class="card canal" style="--cc:${color}">${cab}
-     <div class="mini"><div><b>${num(y.vistas_total)}</b><span>visitas</span></div><div><b>${num(y.suscriptores)}</b><span>suscriptores</span></div><div><b>${num(semana)}</b><span>últimos 7 días</span></div></div>
-     <div class="suave">${nS} Shorts · ${nL} ${nL === 1 ? "vídeo largo" : "vídeos largos"} (últimos subidos)${nL ? " · las barras rayadas son largos" : ""}</div>
-     ${ult.length ? `<div class="barras" aria-label="Visitas de los últimos vídeos">${ult.map(v => `<i style="height:${Math.max(4, v.vistas / max * 100)}%;${formato(v) === "largo" ? "background:repeating-linear-gradient(135deg,var(--cc) 0 5px,rgba(255,255,255,.55) 5px 8px)" : ""}"></i>`).join("")}</div>` : `<p class="suave">Ningún vídeo de este tipo todavía.</p>`}
-     ${mejor ? fila(mejor, "🏆 ") : ""}${vids.slice(0, 3).filter(v => v !== mejor).map(v => fila(v)).join("")}</div>`;
-  }).join("") || `<p class="vacio">Todos los canales están ocultos.</p>`;
-  const ocs = Object.keys(stats.canales || {}).filter(c => ocultosUsr.has(c) && !OCULTOS.has(c));
-  $("#ocultos-box").innerHTML = ocs.length ? `<h2>Ocultos</h2><div class="reparto">${ocs.map(c => `<button class="chip" style="--cc:${CANALES[c]?.[1] || "#45e0ff"}" data-mostrar="${esc(c)}"><i></i>${esc(CANALES[c]?.[0] || c)} · mostrar</button>`).join("")}</div>` : "";
-  $("#act").textContent = "Datos de YouTube del " + fecha(stats.actualizado) + ".";
-  pintarEventos();
-  const p = agenda?.torre?.pausa_hasta, aplazada = p && horasHasta(p) > 0;
-  $("#estado-torre").innerHTML = `<div class="card"><div class="aviso"><span class="luz ${enMarcha ? "cian" : aplazada ? "amb" : ""}"></span><div><b style="font-size:18px">${enMarcha ? "Renderizando" : aplazada ? "Aplazada" : "Libre"}</b>
-    <div class="suave">${enMarcha ? esc(enMarcha.display_title.replace("Render ", "")) + " · desde " + esc(fecha(enMarcha.created_at)) : aplazada ? "hasta " + esc(fecha(p)) : "Lista para el siguiente render"}</div></div></div>
-    <div class="dos" style="margin-top:8px"><button class="sec" data-aplazar="3">Aplazar 3 h</button><button class="sec" data-aplazar="12">Aplazar 12 h</button><button class="sec" data-aplazar="24">Aplazar 1 día</button>
-    <button ${aplazada ? "" : "disabled style='opacity:.4'"} data-aplazar="0">Quitar aplazamiento</button></div>
-    <p class="suave">Aplazar congela Blender en menos de un minuto (sin perder nada) y lo reanuda solo al acabar el plazo. Si un render empezó antes del 1 de diciembre por la tarde, congélalo a mano: Monitor de recursos → blender.exe → Suspender proceso.</p></div>
-    <h2>En cola para la torre</h2><div class="card">${(() => { const esp = runsT.filter(r => r.status === "queued" || r.status === "pending" || r.status === "waiting").map(r => r.display_title.replace("Render ", "") + " · esperando turno");
-      const todos = [...esp, ...colaTorre.map(x => x.guion + " · " + (x.modo || "todo"))];
-      return todos.length ? todos.map((t, i) => `<div class="linea"><span class="hora">${i + 1}.</span><span style="flex:1">${esc(t.replace(/_/g, " "))}</span></div>`).join("") : `<p class="vacio">Nada en cola. Cuando acabe lo actual, la torre queda libre.</p>`; })()}</div>
-    <h2>Últimos renders</h2><div class="card">${runsT.map(r => `<div class="linea"><span class="hora">${esc(new Date(r.created_at).toLocaleDateString("es-ES", {day: "numeric", month: "short"}))}</span><span style="flex:1">${esc(r.display_title.replace("Render ", ""))}</span><span class="suave">${r.status !== "completed" ? "en marcha" : r.conclusion === "success" ? "✓" : esc(r.conclusion)}</span></div>`).join("")}</div>`;
-}
+function abre(h, t) { $("#hoja-in").innerHTML = `<div class="cerrar"><h2 style="margin:0">${esc(t)}</h2><button class="redondo" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>${h}`; if (!$("#hoja").open) $("#hoja").showModal(); $("#hoja").scrollTop = 0; }
+function cierra() { $("#hoja-in").innerHTML = ""; $("#hoja").close(); }
+function verShort(s) { const p = D.piezas.find(x => x.slug === s) || {slug: s, t: titulo(s), c: s.slice(0, 3)}, pr = D.prog.find(x => x.slug === s);
+  abre(`<video src="../imperium/${s}/short_A.mp4" poster="${portada(s)}" controls playsinline autoplay></video><p class="s" style="margin-bottom:14px">${esc(nom(p.c))}${pr ? " · Sale " + esc(cuando(pr.f).toLowerCase()) : ""}</p>${p.est === "decidir" ? (p.c === "yac" && !D.yac ? `<p>Este espera a que crees el canal.</p><button class="pri ancho" style="margin-top:12px" data-guia>Crear el canal</button>` : `<div class="par"><button data-no="${s}">No me gusta</button><button class="pri" data-si="${s}">Publicar</button></div>`) : p.com ? `<p class="s">Cuando salga, fija este comentario:</p><p style="margin:4px 0 10px">${esc(p.com)}</p><button data-copia="${esc(p.com)}">Copiar comentario</button>` : ""}`, p.t); }
+function hueco(c) { const usados = new Set(D.prog.filter(p => p.c === c).map(p => new Date(p.f).toDateString())), d = new Date(); d.setHours(18, 0, 0, 0); if (d < Date.now() + 9e5) d.setDate(d.getDate() + 1); while (usados.has(d.toDateString())) d.setDate(d.getDate() + 1); return d; }
+function confirma(s) { const p = D.piezas.find(x => x.slug === s); abre(`<p>Sale <b>${esc(cuando(hueco(p.c)).toLowerCase())}</b> en ${esc(nom(p.c))}, en público.</p><p class="s" style="margin:8px 0 16px">Para pararlo después, bórralo de la cola de Buffer.</p><button class="pri ancho" data-publica="${s}">Sí, publicar</button>`, `¿Publicar «${p.t}»?`); }
+async function publica(s, b) { const p = D.piezas.find(x => x.slug === s), f = hueco(p.c); b.disabled = true; b.textContent = "Enviando…";
+  try { await cambiar(`motor3d/proyectos/${s}/guion.json`, t => { const n = t.replace(/("listo":\s*)false/, "$1true"); if (n === t && !/"listo":\s*true/.test(t)) throw new Error("no encuentro el guion"); return n; }, `Publicar «${p.t}» (OK de Jordi desde Jarvis)`);
+    await gh("/actions/workflows/publicar.yml/dispatches", {method: "POST", body: JSON.stringify({ref: "main", inputs: {ensayo: "false", canal: p.c}})});
+    p.est = "enviando"; cierra(); pintar(); avisa(`Hecho. Sale ${cuando(f).toLowerCase()}`); setTimeout(cargar, 12e4);
+  } catch (e) { b.disabled = false; b.textContent = "Sí, publicar"; avisa("No se ha podido: " + e.message, 6000); } }
+function rechaza(s) { const p = D.piezas.find(x => x.slug === s); abre(`<label for="porque">¿Qué no te convence? Así el próximo guion sale mejor.</label><textarea id="porque" placeholder="Es lento, no se entiende el final…"></textarea><button class="pri ancho" data-fuera="${s}">No publicarlo</button>`, p.t); }
+async function fuera(s, b) { const m = $("#porque").value.trim().slice(0, 300); b.disabled = true; b.textContent = "Guardando…";
+  try { await cambiar("control/auto.json", t => { const j = JSON.parse(t); Object.assign(j.videos[s], {descartado: true, motivo_jordi: m}); return JSON.stringify(j, null, 1) + "\n"; }, "Jarvis: descartado " + s); D.piezas.find(x => x.slug === s).est = "fuera"; cierra(); pintar(); avisa("Guardado. Ese no sale.");
+  } catch (e) { b.disabled = false; b.textContent = "No publicarlo"; avisa("No se ha podido: " + e.message, 6000); } }
+function verYT(id) { const v = Object.values(D.stats).flatMap(s => s.videos).find(x => x.id === id), [k, t] = nota(v), corto = v.formato !== "largo";
+  abre(`<div class="ultimo" style="margin-bottom:16px"><span class="m" ${fondo(mini(v))}></span><span><span class="gordo cifra">${num(v.vistas)}</span><span class="s">visitas · ${hace(v.horas)}</span><br><span class="nota ${k}">${esc(t)}</span><p style="margin-top:10px">${num(v.megusta)} me gusta<br>${num(v.comentarios)} comentarios</p></span></div><a class="b pri ancho" target="_blank" rel="noopener" href="${corto ? "https://www.youtube.com/shorts/" : "https://youtu.be/"}${esc(id)}">Abrir en YouTube</a><a class="b ancho" style="margin-top:10px" target="_blank" rel="noopener" href="https://studio.youtube.com/video/${esc(id)}/analytics">Ver estadísticas en Studio</a>`, limpio(v.titulo)); }
+function verCanal(c) { const s = D.stats[c], m = [...s.videos].sort((a, b) => b.vistas - a.vistas).slice(0, 3), f = v => `<button class="fila" data-yt="${esc(v.id)}"><span class="m" ${fondo(mini(v))}></span><span><b>${esc(limpio(v.titulo))}</b><span class="s">${hace(v.horas)}</span></span><em>${num(v.vistas)}<small>visitas</small></em></button>`;
+  abre(`<div class="card" style="display:flex;justify-content:space-around;text-align:center"><span><b class="gordo" style="font-size:26px">${num(s.vistas_total)}</b><br><span class="s">visitas en total</span></span><span><b class="gordo" style="font-size:26px">${num(s.suscriptores)}</b><br><span class="s">suscriptores</span></span></div><h2>Los que mejor van</h2><div class="card">${m.map(f).join("")}</div><h2>Los últimos</h2><div class="card">${s.videos.slice(0, 8).map(f).join("")}</div>`, nom(c)); }
 
-function pintarEventos() {
-  const ev = [...(jarvis.eventos || [])].sort((a, b) => a.fecha.localeCompare(b.fecha));
-  $("#lista-eventos").innerHTML = ev.length ? ev.map(e => { const h = horasHasta(e.fecha);
-    return `<div class="aviso"><span class="luz ${e.hecho ? "" : h < 0 ? "rojo" : h < 36 ? "amb" : "cian"}"></span><div style="flex:1"><b style="${e.hecho ? "text-decoration:line-through;opacity:.55" : ""}">${esc(e.titulo)}</b>
-     <div class="suave">${esc(fecha(e.fecha))} · ${esc({uni: "Uni", video: "Vídeo", aviso: "Otro"}[e.tipo] || e.tipo)}</div></div>
-     <button class="sec mini-b" data-hecho="${esc(e.id)}">${e.hecho ? "Deshacer" : "Hecho"}</button><button class="sec mini-b" data-borrar="${esc(e.id)}" aria-label="Borrar">✕</button></div>`; }).join("") : `<p class="vacio">Nada apuntado. Añade tus entregas de la uni o el día que toca subir un vídeo.</p>`;
-}
-async function guardarJarvis(msg) { jarvisSha = await guardar("control/jarvis.json", jarvis, jarvisSha, msg); pintarEventos(); if (ultimo) pintar(ultimo); }
+const DESC = `Tu suegra viene con maleta. Tu jefe llama al timbre. Y tú… no estás en casa. 🤫
+Escondites secretos en 3D, cortados por la mitad para que lo veas todo: dentro del sofá, detrás del armario, debajo de la cocina… y siempre acaban fatal.
+Historias nuevas cada semana. ¿De quién te esconderías tú?
+Historias inventadas: no las pruebes en casa.`, CLAVES = "escondites secretos, escondite, animación 3D, humor, historias graciosas, suegra, comedia, base secreta";
+function guia() { const P = [
+  ["Entra con el correo de Tú En Otra Vida y pulsa «Crear un canal».", `<a class="b pri" target="_blank" rel="noopener" href="https://www.youtube.com/channel_switcher">Abrir YouTube</a>`],
+  ["Pon el nombre y el usuario.", `<button data-copia="No Estoy En Casa">Copiar nombre</button><button data-copia="NoEstoyEnCasa">Copiar usuario</button>`],
+  ["Guarda estas dos imágenes: ábrelas y mantén el dedo encima.", `<a class="b" target="_blank" href="marca/foto_no_estoy_en_casa.png">Foto</a><a class="b" target="_blank" href="marca/portada_no_estoy_en_casa.png">Portada</a>`],
+  ["En YouTube Studio, abre Personalización. Sube la foto y la portada, y pega la descripción.", `<a class="b" target="_blank" rel="noopener" href="https://studio.youtube.com">Abrir Studio</a><button data-copia="${esc(DESC)}">Copiar descripción</button>`],
+  ["En Configuración → Canal, pega las palabras clave.", `<button data-copia="${esc(CLAVES)}">Copiar palabras clave</button>`],
+  ["En el Buffer de Tú En Otra Vida, conecta el canal nuevo.", `<a class="b" target="_blank" rel="noopener" href="https://publish.buffer.com/channels">Abrir Buffer</a>`],
+  ["Escribe «canal creado» a Claude. Él enciende la publicación.", `<button data-copia="canal creado">Copiar mensaje</button>`]];
+  abre(`<div class="card">${P.map((p, i) => `<div class="paso"><i>${i + 1}</i><div><p>${p[0]}</p>${p[1]}</div></div>`).join("")}</div>`, "Crear No Estoy En Casa"); }
+function ajustes(msg) { abre(`${msg ? `<div class="card alerta"><p>${esc(msg)}</p></div>` : ""}${D ? `<div class="card"><h3>¿Necesitas el ordenador?</h3><p class="s" style="margin:4px 0 12px">${D.pausaTorre ? "La torre está en pausa hasta " + esc(cuando(D.pausaTorre).toLowerCase()) + "." : "Pausa los vídeos un rato. No se pierde nada."}</p>${D.pausaTorre ? `<button class="pri ancho" data-pausa="0">Que siga ya</button>` : `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><button data-pausa="3" style="padding:0 4px">3 horas</button><button data-pausa="12" style="padding:0 4px">12 horas</button><button data-pausa="24">1 día</button></div>`}</div>` : ""}
+  <div class="card"><h3>Conexión</h3><p class="s" style="margin:4px 0 12px">${token ? "Conectada. Solo cámbiala si deja de funcionar." : "Pega tu clave de GitHub. Se guarda solo en este móvil."}</p><form id="f-token"><input id="token" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Clave de GitHub"><button class="${token ? "" : "pri"} ancho" style="margin-top:10px">Guardar</button></form></div>`, "Ajustes"); }
+async function pausa(h) { const f = h ? new Date(Date.now() + h * 36e5).toISOString() : null; try { await cambiar("control/agenda.json", t => { const j = JSON.parse(t); j.torre = {pausa_hasta: f, motivo: h ? "Aplazado desde Jarvis" : ""}; return JSON.stringify(j, null, 1) + "\n"; }, "Jarvis: torre " + (h ? "en pausa" : "sigue")); D.pausaTorre = f; pintar(); cierra(); avisa(h ? "Torre en pausa. Sigue sola " + cuando(f).toLowerCase() : "La torre sigue"); } catch (e) { avisa("No se ha podido: " + e.message, 6000); } }
+function ver(v) { vista = v; document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === v)); document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.ver === v)); $("header").style.display = v === "inicio" ? "" : "none"; $("main").style.paddingTop = v === "inicio" ? "" : "18px"; scrollTo(0, 0); }
 
-const FRASES = ["¡Hola! Soy Huga. Vigilo tus canales mientras duermes 💤", "¿Has subido ya el vídeo largo de hoy? 👀", "Un Short al día y la gente vuelve. ¡Sigue así!",
-  "Si la torre está libre, ¡aprovéchala!", "Apunta tus entregas de la uni en Agenda 📚", "Toca mi barriga otra vez y te cuento un secreto…", "El secreto: el gancho va en el primer segundo 🤫"];
+document.addEventListener("click", async ev => { const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.seg) { seg = d.seg; if (D) pintarShorts(); } if (d.ver) return ver(d.ver);
+  if ("cerrar" in d) return cierra(); if ("guia" in d) return guia(); if ("recargar" in d) return cargar();
+  if (d.short) return verShort(d.short); if (d.yt) return verYT(d.yt); if (d.canal) return verCanal(d.canal);
+  if (d.si) return confirma(d.si); if (d.publica) return publica(d.publica, b); if (d.no) return rechaza(d.no); if (d.fuera) return fuera(d.fuera, b); if (d.pausa) return pausa(+d.pausa);
+  if (d.copia) { try { await navigator.clipboard.writeText(d.copia); const o = b.textContent; b.textContent = "Copiado"; setTimeout(() => b.textContent = o, 1500); } catch (e) { avisa("Mantén pulsado para copiar: " + d.copia, 9000); } } });
+document.addEventListener("submit", ev => { if (ev.target.id !== "f-token") return; ev.preventDefault(); const t = $("#token").value.trim(); if (!t) return; token = t; guardaL("jarvis_token", t); cierra(); cargar(); });
+$("#b-ajustes").onclick = () => ajustes(); $("#hoja").addEventListener("click", e => { if (e.target.id === "hoja") cierra(); }); $("#hoja").addEventListener("close", () => $("#hoja-in").innerHTML = "");
 const OBJETOS = [
  ["pesa", '<rect x="-14" y="-2" width="28" height="4" rx="2" fill="#9aa3b8"/><rect x="-18" y="-9" width="6" height="18" rx="2" fill="#3b4258"/><rect x="12" y="-9" width="6" height="18" rx="2" fill="#3b4258"/>', "Entrenando para levantar tus visitas 💪"],
  ["helado", '<path d="M-6 0 L0 16 L6 0 Z" fill="#e0a45a"/><circle cx="0" cy="-3" r="7" fill="#ff9ec4"/><circle cx="-2" cy="-10" r="5" fill="#fff3c4"/>', "Un heladito por cada Short publicado 🍦"],
@@ -419,66 +263,11 @@ const OBJETOS = [
  ["trofeo", '<path d="M-7 -10 H7 V-3 Q7 4 0 4 Q-7 4 -7 -3 Z" fill="#f2b134"/><rect x="-2" y="4" width="4" height="5" fill="#f2b134"/><rect x="-6" y="9" width="12" height="3" rx="1" fill="#c48a1c"/>', "Algún día: placa de los 100.000 🏆"],
  ["claqueta", '<rect x="-10" y="-3" width="20" height="13" rx="2" fill="#26203a"/><path d="M-10 -3 L8 -10 L10 -5 L-8 2 Z" fill="#fff"/>', "¿Toca subir vídeo largo hoy? 🎬"],
 ];
-let oi = Math.floor(Date.now() / 36e5) % OBJETOS.length;
-function ponerObjeto() { const g = $("#huga-obj"); g.style.opacity = 0; setTimeout(() => { g.innerHTML = OBJETOS[oi][1]; g.style.opacity = 1; }, 250); }
-ponerObjeto(); setInterval(() => { oi = (oi + 1) % OBJETOS.length; ponerObjeto(); }, 15000);
-let fi = 0, tBoc;
-$("#huga").addEventListener("click", () => {
-  const pend = (jarvis.eventos || []).filter(e => !e.hecho && horasHasta(e.fecha) < 36);
-  const aviso = fi === 0 && pend.length;
-  if (!aviso && fi % 2) { oi = (oi + 1) % OBJETOS.length; ponerObjeto(); }
-  const txt = aviso ? `Ojo: «${pend[0].titulo}» · ${fecha(pend[0].fecha)}` : fi % 2 ? OBJETOS[oi][2] : FRASES[fi % FRASES.length];
-  fi++; const b = $("#bocadillo"); b.textContent = txt; b.style.display = "block";
-  try { $("#huga").animate([{transform: "scale(1)"}, {transform: "scale(1.15,0.88)"}, {transform: "scale(1)"}], {duration: 380}); } catch (e) {}
-  clearTimeout(tBoc); tBoc = setTimeout(() => b.style.display = "none", 4200);
-});
-
-document.addEventListener("click", async ev => {
-  const t = ev.target.closest("button"); if (!t) return;
-  if (t.dataset.f) { filtro = t.dataset.f; document.querySelectorAll("#filtros button").forEach(b => b.classList.toggle("on", b === t)); if (ultimo) pintar(ultimo); return; }
-  if (t.dataset.ocultar || t.dataset.mostrar) {
-    const c = t.dataset.ocultar || t.dataset.mostrar; t.dataset.ocultar ? ocultosUsr.add(c) : ocultosUsr.delete(c);
-    jarvis.ocultos = [...ocultosUsr]; try { localStorage.setItem("jarvis_ocultos", JSON.stringify(jarvis.ocultos)); } catch (e) {}
-    if (ultimo) pintar(ultimo);
-    try { await guardarJarvis("Jarvis: " + (t.dataset.ocultar ? "ocultar " : "mostrar ") + c); } catch (e) {}
-    return; }
-  if (t.dataset.ir) { ver("videos"); setTimeout(() => document.getElementById("ep-" + t.dataset.ir)?.scrollIntoView({behavior: "smooth", block: "center"}), 60); return; }
-  if (t.dataset.copiar) { const [sl, campo] = t.dataset.copiar.split("|"), e = EPIS.find(x => x.slug === sl);
-    try { await navigator.clipboard.writeText(e[campo]); const o = t.textContent; t.textContent = "¡Copiado!"; setTimeout(() => t.textContent = o, 1500); } catch (er) { pop("No se ha podido copiar", e[campo]); } return; }
-  if (t.dataset.subido) { jarvis.subidos = jarvis.subidos || {}; const sl = t.dataset.subido; jarvis.subidos[sl] = !jarvis.subidos[sl];
-    const e = EPIS.find(x => x.slug === sl); if (e) e.subido = e.enYT || jarvis.subidos[sl];
-    pintarVideos(ultimo.runsT); pintarTareas(); try { await guardarJarvis("Jarvis: " + sl + (jarvis.subidos[sl] ? " subido" : " pendiente")); } catch (er) { pop("No se ha podido guardar", er.message); } return; }
-  if (t.dataset.encolar) { const sl = t.dataset.encolar, e = EPIS.find(x => x.slug === sl);
-    if (!confirm(`¿Renderizar «${e.titulo}» en la torre?\n\nGasta voz de ElevenLabs (unos ${Math.round(e.minutos * 300)} créditos) y unas horas de torre.`)) return;
-    try {
-      const libre = !ultimo.runsT.some(r => r.status !== "completed");
-      if (libre) await gh("/actions/workflows/imperium.yml/dispatches", {method: "POST", body: JSON.stringify({ref: "main", inputs: {guion: sl, modo: "todo", muestras: "24", sin_voz: "false"}})});
-      else { const c = await archivo("control/cola_torre.json"); const j = JSON.parse(c.texto); j.pendientes = [...(j.pendientes || []), {guion: sl, modo: "todo"}];
-        await guardar("control/cola_torre.json", j, c.sha, "Jarvis: a la cola de la torre " + sl); }
-      pop(libre ? "¡En marcha!" : "Añadido a la cola", libre ? "La torre empieza en un minuto." : "Se renderizará cuando la torre acabe lo que tiene delante."); setTimeout(cargar, 4000);
-    } catch (er) { pop("No se ha podido lanzar", er.message); } return; }
-  if (!(t.dataset.hecho || t.dataset.borrar || t.dataset.aplazar)) return;
-  try {
-    if (t.dataset.hecho) { const e = jarvis.eventos.find(x => x.id === t.dataset.hecho); if (e) { e.hecho = !e.hecho; await guardarJarvis("Jarvis: " + (e.hecho ? "hecho " : "pendiente ") + e.titulo); } }
-    if (t.dataset.borrar) { jarvis.eventos = jarvis.eventos.filter(x => x.id !== t.dataset.borrar); await guardarJarvis("Jarvis: borrar evento"); }
-    if (t.dataset.aplazar) { const h = +t.dataset.aplazar;
-      agenda.torre = {pausa_hasta: h ? new Date(Date.now() + h * 36e5).toISOString().replace(/\.\d+Z$/, "Z") : null, motivo: h ? "Aplazado desde Jarvis" : ""};
-      agendaSha = await guardar("control/agenda.json", agenda, agendaSha, "Jarvis: torre " + (h ? "aplazada " + h + " h" : "sin aplazar")); cargar(); }
-  } catch (e) { pop("No se ha podido guardar", e.message); }
-});
-$("#f-evento").addEventListener("submit", async ev => { ev.preventDefault();
-  const e = {id: Date.now().toString(36), fecha: $("#e-fecha").value, titulo: $("#e-titulo").value.trim(), tipo: $("#e-tipo").value, hecho: false};
-  jarvis.eventos = [...(jarvis.eventos || []), e];
-  try { await guardarJarvis("Jarvis: " + e.titulo); $("#f-evento").reset(); } catch (er) { pop("No se ha podido guardar", er.message); } });
-$("#f-token").addEventListener("submit", ev => { ev.preventDefault(); token = $("#token").value.trim();
-  try { localStorage.setItem("jarvis_token", token); } catch (e) {} $("#token").value = ""; ver("hoy"); cargar(); });
-function ver(id) { document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
-  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id)); window.scrollTo({top: 0}); }
-document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); ver(a.getAttribute("href").slice(1)); }));
-$("#b-ajustes").addEventListener("click", () => ver("ajustes"));
-$("#b-recargar").addEventListener("click", cargar);
+let oi = Math.floor(Date.now() / 36e5) % OBJETOS.length; const obj = () => $("#huga-obj").innerHTML = OBJETOS[oi][1]; obj();
+$("#huga").onclick = () => { oi = (oi + 1) % OBJETOS.length; obj(); avisa(OBJETOS[oi][2]); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#hoja").open) cargar(); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-cargar(); setInterval(cargar, 5 * 60e3);
+cargar(); setInterval(() => { if (!document.hidden && !$("#hoja").open) cargar(); }, 5 * 60e3);
 }
 </script>
 </body>
