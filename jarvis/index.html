@@ -36,7 +36,7 @@ button:active,a.b:active{transform:scale(.98)}
 .decidir{padding:0;overflow:hidden}
 .decidir .foto{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border-radius:0;background:#000 center/cover}
 .play{position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center}.play svg{width:30px;margin-left:5px;fill:#12141c}
-.decidir .txt{padding:16px}.decidir .par{margin-top:14px}
+.decidir .foto.ancha{aspect-ratio:16/9}.bts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.decidir .txt{padding:16px}.decidir .par{margin-top:14px}
 .chapa{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--suave)}.chapa i{width:9px;height:9px;border-radius:50%;background:var(--c)}
 .fila{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;padding:10px 0;min-height:0;border-radius:0;font-weight:400;justify-content:flex-start;border-top:1px solid var(--linea)}.fila:first-child{border-top:0;padding-top:0}.fila:last-child{padding-bottom:0}
 .fila .m{width:50px;aspect-ratio:9/14;border-radius:10px;background:var(--gris) center/cover;flex:none;display:grid;place-items:center;font-size:20px}
@@ -141,7 +141,7 @@ async function cargar() {
   if (!token) { $("#sub").textContent = "Conecta la app para empezar"; $("#inicio").innerHTML = ""; return ajustes(); }
   if (cargando) return; cargando = true; if (!D) $("#sub").textContent = "Cargando…";
   try {
-    const [est, au, ag, cola, cfg, runs, pubr] = await Promise.all([archivo("registro/estadisticas.json"), archivo("control/auto.json"), archivo("control/agenda.json"), archivo("control/cola_torre.json"), archivo("canal/publicacion.toml"), gh("/actions/workflows/imperium.yml/runs?per_page=5"), gh("/actions/workflows/publicar.yml/runs?per_page=1")]);
+    const [lar, est, au, ag, cola, cfg, runs, pubr] = await Promise.all([archivo("control/largos_listos.json").then(a => JSON.parse(a.texto)).catch(() => []), archivo("registro/estadisticas.json"), archivo("control/auto.json"), archivo("control/agenda.json"), archivo("control/cola_torre.json"), archivo("canal/publicacion.toml"), gh("/actions/workflows/imperium.yml/runs?per_page=5"), gh("/actions/workflows/publicar.yml/runs?per_page=1")]);
     const agenda = JSON.parse(ag.texto), pausados = new Set(agenda.publicar?.canales_pausados || []), en = JSON.parse(est.texto), auto = JSON.parse(au.texto).videos || {};
     const c3d = (cfg.texto.match(/^canales_3d\s*=\s*\[([^\]]*)/m) || [, ""])[1], stats = {};
     for (const [c, d] of Object.entries(en.canales || {})) if (CANALES[c] && d.youtube) stats[c] = {...d.youtube, videos: (d.youtube.videos || []).map(v => ({...v, c, horas: (Date.now() - new Date(v.publicado)) / 36e5})).sort((a, b) => a.horas - b.horas)};
@@ -160,7 +160,7 @@ async function cargar() {
       piezas.push({slug: s, ...g, est}); }));
     piezas.sort((a, b) => a.slug.localeCompare(b.slug));
     const pub = pubr.workflow_runs[0];
-    D = {stats, act: en.actualizado, prog, piezas, pausados, activos, agenda, corre, haciendo, cola: JSON.parse(cola.texto).pendientes || [], falloPub: pub?.conclusion === "failure", yac: c3d.includes('"yac"'), torreParada: corre && Date.now() - new Date(corre.created_at) > 4 * 36e5, pausaTorre: agenda.torre?.pausa_hasta && new Date(agenda.torre.pausa_hasta) > Date.now() ? agenda.torre.pausa_hasta : null};
+    D = {largos: lar.filter(l => l.estado === "subir"), stats, act: en.actualizado, prog, piezas, pausados, activos, agenda, corre, haciendo, cola: JSON.parse(cola.texto).pendientes || [], falloPub: pub?.conclusion === "failure", yac: c3d.includes('"yac"'), torreParada: corre && Date.now() - new Date(corre.created_at) > 4 * 36e5, pausaTorre: agenda.torre?.pausa_hasta && new Date(agenda.torre.pausa_hasta) > Date.now() ? agenda.torre.pausa_hasta : null};
     pintar();
   } catch (e) {
     if (e.message === "token") { $("#sub").textContent = "La conexión ha caducado"; ajustes("La clave de GitHub ha caducado o no vale. Pega una nueva."); }
@@ -175,6 +175,7 @@ function pintar() {
   if (D.falloPub) al.push(`<div class="card alerta"><h3>Ayer falló la publicación</h3><p>No tienes que tocar nada todavía. Dile a Claude «mira por qué falló publicar».</p></div>`);
   if (D.torreParada && !D.pausaTorre) al.push(`<div class="card alerta"><h3>Enciende la torre</h3><p>Hay un vídeo esperando desde ${esc(cuando(D.corre.created_at).toLowerCase())}.</p></div>`);
   if (!D.yac) al.push(`<div class="card alerta"><h3>Crea el canal No Estoy En Casa</h3><p>${esp.length ? esp.length + (esp.length === 1 ? " Short está terminado" : " Shorts están terminados") + " y no pueden salir hasta que exista." : "Los vídeos de escondites necesitan su canal."} Son 10 minutos.</p><button class="pri ancho" data-guia>Empezar, paso a paso</button></div>`);
+  D.largos.forEach(l => al.push(`<div class="card decidir"><button class="foto ancha" data-largo="${l.slug}" aria-label="Ver ${esc(l.titulo)}" ${fondo("../largos/" + l.slug + ".jpg")}><span class="play">${PLAY}</span></button><div class="txt"><span class="chapa" style="--c:${col(l.canal)}"><i></i>${esc(nom(l.canal))} · vídeo largo de ${esc(l.min)}</span><h3 style="margin-top:6px">${esc(l.titulo)}</h3><button class="pri ancho" style="margin-top:14px" data-largo="${l.slug}">Ver y subir a YouTube</button></div></div>`));
   const n = dec.length + al.length; $("#sub").textContent = n ? (n === 1 ? "Tienes 1 cosa que hacer" : `Tienes ${n} cosas que hacer`) : "No tienes que hacer nada";
   $("#n-dec").innerHTML = n ? `<u>${n}</u>` : "";
   const todos = D.activos.flatMap(c => D.stats[c]?.videos || []).sort((a, b) => a.horas - b.horas), hoy = todos.filter(v => v.horas < 24).sort((a, b) => b.vistas - a.vistas), u = hoy[0] || todos[0];
@@ -219,6 +220,9 @@ async function publica(s, b) { const p = D.piezas.find(x => x.slug === s), f = h
     await gh("/actions/workflows/publicar.yml/dispatches", {method: "POST", body: JSON.stringify({ref: "main", inputs: {ensayo: "false", canal: p.c}})});
     p.est = "enviando"; cierra(); pintar(); avisa(`Hecho. Sale ${cuando(f).toLowerCase()}`); setTimeout(cargar, 12e4);
   } catch (e) { b.disabled = false; b.textContent = "Sí, publicar"; avisa("No se ha podido: " + e.message, 6000); } }
+function verLargo(s) { const l = D.largos.find(x => x.slug === s), P = [["Descarga el vídeo y la miniatura.", `<a class="b" href="${esc(l.video)}">Descargar vídeo</a><a class="b" href="../largos/${l.slug}.jpg" download>Miniatura</a>`], ["En YouTube Studio, con el canal " + nom(l.canal) + ", pulsa Crear y luego Subir vídeo.", `<a class="b" target="_blank" rel="noopener" href="https://studio.youtube.com">Abrir Studio</a>`], ["Pega el título y la descripción, y pon la miniatura.", `<button data-copia="${esc(l.titulo)}">Copiar título</button><button data-copia="${esc(l.descripcion)}">Copiar descripción</button>`], ["Marca que no está creado para niños.", ""], ["Prográmalo para " + l.cuando + ".", ""], ["Cuando salga, pon este comentario y fíjalo.", `<button data-copia="${esc(l.comentario)}">Copiar comentario</button>`]];
+  abre(`<video src="${esc(l.video)}" poster="../largos/${l.slug}.jpg" style="aspect-ratio:16/9;max-height:none" controls playsinline></video><ol class="pasos">${P.map(([t, b]) => `<li><div>${esc(t)}${b ? `<div class="bts">${b}</div>` : ""}</div></li>`).join("")}</ol><button class="pri ancho" data-subido="${l.slug}">Ya lo he subido</button>`, l.titulo); }
+async function subido(s, b) { b.disabled = true; b.textContent = "Guardando…"; try { await cambiar("control/largos_listos.json", t => { const j = JSON.parse(t); j.find(x => x.slug === s).estado = "subido"; return JSON.stringify(j, null, 1) + "\n"; }, "Jarvis: largo subido " + s); D.largos = D.largos.filter(x => x.slug !== s); cierra(); pintar(); avisa("¡Bien! Apuntado como subido."); } catch (e) { b.disabled = false; b.textContent = "Ya lo he subido"; avisa("No se ha podido: " + e.message, 6000); } }
 function rechaza(s) { const p = D.piezas.find(x => x.slug === s); abre(`<label for="porque">¿Qué no te convence? Así el próximo guion sale mejor.</label><textarea id="porque" placeholder="Es lento, no se entiende el final…"></textarea><button class="pri ancho" data-fuera="${s}">No publicarlo</button>`, p.t); }
 async function fuera(s, b) { const m = $("#porque").value.trim().slice(0, 300); b.disabled = true; b.textContent = "Guardando…";
   try { await cambiar("control/auto.json", t => { const j = JSON.parse(t); Object.assign(j.videos[s], {descartado: true, motivo_jordi: m}); return JSON.stringify(j, null, 1) + "\n"; }, "Jarvis: descartado " + s); D.piezas.find(x => x.slug === s).est = "fuera"; cierra(); pintar(); avisa("Guardado. Ese no sale.");
@@ -250,7 +254,7 @@ document.addEventListener("click", async ev => { const b = ev.target.closest("bu
   if (d.seg) { seg = d.seg; if (D) pintarShorts(); } if (d.ver) return ver(d.ver);
   if ("cerrar" in d) return cierra(); if ("guia" in d) return guia(); if ("recargar" in d) return cargar();
   if (d.short) return verShort(d.short); if (d.yt) return verYT(d.yt); if (d.canal) return verCanal(d.canal);
-  if (d.si) return confirma(d.si); if (d.publica) return publica(d.publica, b); if (d.no) return rechaza(d.no); if (d.fuera) return fuera(d.fuera, b); if (d.pausa) return pausa(+d.pausa);
+  if (d.largo) return verLargo(d.largo); if (d.subido) return subido(d.subido, b); if (d.si) return confirma(d.si); if (d.publica) return publica(d.publica, b); if (d.no) return rechaza(d.no); if (d.fuera) return fuera(d.fuera, b); if (d.pausa) return pausa(+d.pausa);
   if (d.copia) { try { await navigator.clipboard.writeText(d.copia); const o = b.textContent; b.textContent = "Copiado"; setTimeout(() => b.textContent = o, 1500); } catch (e) { avisa("Mantén pulsado para copiar: " + d.copia, 9000); } } });
 document.addEventListener("submit", ev => { if (ev.target.id !== "f-token") return; ev.preventDefault(); const t = $("#token").value.trim(); if (!t) return; token = t; guardaL("jarvis_token", t); cierra(); cargar(); });
 $("#b-ajustes").onclick = () => ajustes(); $("#hoja").addEventListener("click", e => { if (e.target.id === "hoja") cierra(); }); $("#hoja").addEventListener("close", () => $("#hoja-in").innerHTML = "");
