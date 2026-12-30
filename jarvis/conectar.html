@@ -19,7 +19,7 @@ function inicio() {
 }
 async function vuelta(q) {
   history.replaceState(null, "", location.pathname);
-  if (q.get("error")) return error(q.get("error") === "access_denied" ? "Has cancelado o Google no te ha dejado pasar. Tiene que ser la MISMA cuenta de Google con la que creaste el cliente." : q.get("error"));
+  if (q.get("error")) return error(q.get("error") === "access_denied" ? "Has cancelado o Google no te ha dejado pasar. Si pone que la app está en pruebas, falta pulsar «Publicar aplicación» en Google Cloud → Público. Si sale «Google no ha verificado esta aplicación», pulsa «Configuración avanzada» y «Ir a…»: es la tuya." : q.get("error"));
   if (!S.ye || q.get("state") !== S.ye) return error("La vuelta de Google no coincide con esta ventana. Empieza otra vez.");
   V.innerHTML = `<div class="c"><p>Un momento…</p></div>`; S.removeItem("ye");
   try {
@@ -32,7 +32,7 @@ async function vuelta(q) {
     const ch = r.items && r.items[0]; if (!ch) return error("Esa cuenta no tiene canal de YouTube. Elige la cuenta del canal.");
     const s = SECRETO[plano(ch.snippet.customUrl)] || SECRETO[plano(ch.snippet.title)];
     if (!s) return error(`Has elegido el canal «${ch.snippet.title}» (${ch.snippet.customUrl || "sin @"}), que no es ninguno de los tres. Vuelve a empezar y elige otro.`);
-    V.innerHTML = `<div class="c"><h2 class="ok">✓ Canal: ${esc(s[0])}</h2><p>Ahora guarda este permiso en GitHub:</p><ol><li>Pulsa <b>Abrir GitHub</b>. Se abre en otra pestaña.<br><a class="b" href="${NUEVO}" target="_blank" rel="noopener">Abrir GitHub</a></li><li>En <b>Name</b> pega esto: <code>${s[1]}</code><br><button class="g" data-c="${s[1]}">Copiar nombre</button></li><li>En <b>Secret</b> pega el permiso.<br><button class="g" data-c="${esc([S.yi, S.yk, t.refresh_token].join("|"))}">Copiar permiso</button></li><li>Pulsa <b>Add secret</b>. Si ya existía, bórralo antes y créalo otra vez.</li></ol></div><div class="c"><h2>¿Quedan canales?</h2><p class="s">Si el otro canal está en la misma cuenta de Google, pulsa «Conectar otro» y ya. Si está en otra cuenta, esa cuenta necesita su propio cliente: borra los dos datos y pega los suyos.</p><button onclick="inicio()">Conectar otro</button><button class="g" id="fin">He terminado</button></div>`;
+    V.innerHTML = `<div class="c"><h2 class="ok">✓ Canal: ${esc(s[0])}</h2><p>Ahora guarda este permiso en GitHub:</p><ol><li>Pulsa <b>Abrir GitHub</b>. Se abre en otra pestaña.<br><a class="b" href="${NUEVO}" target="_blank" rel="noopener">Abrir GitHub</a></li><li>En <b>Name</b> pega esto: <code>${s[1]}</code><br><button class="g" data-c="${s[1]}">Copiar nombre</button></li><li>En <b>Secret</b> pega el permiso.<br><button class="g" data-c="${esc([S.yi, S.yk, t.refresh_token].join("|"))}">Copiar permiso</button></li><li>Pulsa <b>Add secret</b>. Si ya existía, bórralo antes y créalo otra vez.</li></ol></div><div class="c"><h2>¿Quedan canales?</h2><p class="s">Pulsa «Conectar otro» y elige el siguiente canal. Los dos datos de Google son los mismos para los tres, aunque estén en cuentas distintas.</p><button onclick="inicio()">Conectar otro</button><button class="g" id="fin">He terminado</button></div>`;
     document.getElementById("fin").onclick = () => { S.clear(); V.innerHTML = `<div class="c"><h2 class="ok">Listo</h2><p>He borrado los datos de esta ventana. Escribe «hecho» a Claude.</p></div>`; };
   } catch (e) { error("No he podido hablar con Google (" + e.message + "). Vuelve a empezar."); }
 }
