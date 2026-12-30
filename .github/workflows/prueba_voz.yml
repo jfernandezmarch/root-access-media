@@ -1,0 +1,21 @@
+name: Prueba de voz libre
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile
+      - run: |
+          cd pruebas && python voz_qwen.py
+          for n in hombre mujer; do ffmpeg -v error -y -i qwen_$n.wav -af loudnorm=I=-16 -ar 44100 -b:a 160k qwen_$n.mp3; done; rm -f qwen_*.wav
+      - run: |
+          git config user.name prueba; git config user.email actions@users.noreply.github.com
+          git add pruebas && git commit -qm "Prueba de voz libre" && git pull -q --rebase && git push -q
