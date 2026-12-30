@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Conectar YouTube</title>
+<style>:root{--bg:#eef1f6;--card:#fff;--ink:#12141c;--s:#626a7d;--a:#d93a22;--l:#d5dae5;--ok:#0b7a4c}@media(prefers-color-scheme:dark){:root{--bg:#101219;--card:#1b1e29;--ink:#f3f5fa;--s:#a5aec2;--a:#ff6a52;--l:#3a4154;--ok:#4fd79c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:640px;margin:auto;padding:24px 16px 60px}h1{font-size:27px;line-height:1.15;margin:0 0 6px}h2{font-size:19px;margin:0 0 8px}p{margin:0 0 12px}.s{color:var(--s);font-size:15px}.c{background:var(--card);border-radius:18px;padding:18px;margin:16px 0}
+label{display:block;font-weight:650;margin:12px 0 5px}input{width:100%;font:15px ui-monospace,Consolas,monospace;padding:13px;border-radius:11px;border:1px solid var(--l);background:var(--bg);color:var(--ink)}button,a.b{font:inherit;font-weight:650;border:0;border-radius:13px;min-height:48px;padding:0 18px;background:var(--a);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:12px 8px 0 0}@media(prefers-color-scheme:dark){button,a.b{color:#1a0b08}}.g{background:var(--l);color:var(--ink)}code{background:var(--bg);padding:2px 7px;border-radius:7px;word-break:break-all}.mal{border:2px solid var(--a)}.ok{color:var(--ok)}ol{padding-left:22px;margin:0}li{margin-bottom:12px}</style></head>
+<body><main><h1>Conectar YouTube</h1><p class="s">Esto se hace una vez por canal. Las claves no salen de este navegador: tú las pegas en GitHub.</p><div id="v"></div></main>
+<script>
+const V = document.getElementById("v"), YO = location.origin + location.pathname, S = sessionStorage, esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const NUEVO = "https://github.com/jfernandezmarch/root-access/settings/secrets/actions/new";
+const SECRETO = {tuenotravidaes: ["Tú En Otra Vida", "YT_REFRESH_YSI"], noestoyencasa: ["No Estoy En Casa", "YT_REFRESH_YAC"], mapavivo: ["Mapa Vivo", "YT_REFRESH_MAPA_VIVO"]};
+const plano = t => (t || "").normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g, "");
+const copia = (t, b) => navigator.clipboard.writeText(t).then(() => { const a = b.textContent; b.textContent = "Copiado ✓"; setTimeout(() => b.textContent = a, 1800); });
+function error(t) { V.innerHTML = `<div class="c mal"><h2>No ha salido bien</h2><p>${esc(t)}</p><button onclick="inicio()">Volver a empezar</button></div>`; }
+function inicio() {
+  V.innerHTML = `<div class="c"><h2>1. Pega los dos datos de Google</h2><p class="s">Google Cloud → Clientes → tu cliente. Si aún no lo tienes, sigue los pasos que te ha dado Claude.</p><label for="i">ID de cliente</label><input id="i" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com"><label for="k">Secreto del cliente</label><input id="k" type="password" autocomplete="off" placeholder="GOCSPX-…"><button id="go">Elegir canal</button></div><div class="c"><h2>Esta dirección va en Google Cloud</h2><p class="s">En «URI de redireccionamiento autorizados», exactamente así:</p><p><code>${YO}</code></p><button class="g" data-c="${YO}">Copiar dirección</button></div>`;
+  i.value = S.yi || ""; k.value = S.yk || "";
+  go.onclick = () => { const a = i.value.trim(), b = k.value.trim(); if (!/\.apps\.googleusercontent\.com$/.test(a) || b.length < 15) return alert("Revisa los dos datos: el ID acaba en apps.googleusercontent.com y el secreto empieza por GOCSPX-"); S.yi = a; S.yk = b; S.ye = crypto.randomUUID();
+    location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({client_id: a, redirect_uri: YO, response_type: "code", access_type: "offline", prompt: "consent select_account", state: S.ye, scope: "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"}); };
+}
+async function vuelta(q) {
+  history.replaceState(null, "", location.pathname);
+  if (q.get("error")) return error(q.get("error") === "access_denied" ? "Has cancelado o Google no te ha dejado pasar. Si pone que la app está en pruebas, falta pulsar «Publicar app» en Google Cloud." : q.get("error"));
+  if (!S.ye || q.get("state") !== S.ye) return error("La vuelta de Google no coincide con esta ventana. Empieza otra vez.");
+  V.innerHTML = `<div class="c"><p>Un momento…</p></div>`; S.removeItem("ye");
+  try {
+    let r = await fetch("https://oauth2.googleapis.com/token", {method: "POST", body: new URLSearchParams({code: q.get("code"), client_id: S.yi, client_secret: S.yk, redirect_uri: YO, grant_type: "authorization_code"})}), t = await r.json();
+    if (!t.access_token) return error("Google dice: " + (t.error_description || t.error) + ". Revisa el secreto del cliente.");
+    if (!t.refresh_token) return error("Google no ha dado el permiso permanente. Vuelve a empezar.");
+    if (!/youtube\.upload/.test(t.scope) || !/youtube\.readonly/.test(t.scope)) return error("Faltan permisos: en la pantalla de Google hay que marcar TODAS las casillas.");
+    r = await (await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", {headers: {Authorization: "Bearer " + t.access_token}})).json();
+    if (r.error) return error("YouTube dice: " + r.error.message);
+    const ch = r.items && r.items[0]; if (!ch) return error("Esa cuenta no tiene canal de YouTube. Elige la cuenta del canal.");
+    const s = SECRETO[plano(ch.snippet.customUrl)] || SECRETO[plano(ch.snippet.title)];
+    if (!s) return error(`Has elegido el canal «${ch.snippet.title}» (${ch.snippet.customUrl || "sin @"}), que no es ninguno de los tres. Vuelve a empezar y elige otro.`);
+    V.innerHTML = `<div class="c"><h2 class="ok">✓ Canal: ${esc(s[0])}</h2><p>Ahora guarda este permiso en GitHub:</p><ol><li>Pulsa <b>Abrir GitHub</b>. Se abre en otra pestaña.<br><a class="b" href="${NUEVO}" target="_blank" rel="noopener">Abrir GitHub</a></li><li>En <b>Name</b> pega esto: <code>${s[1]}</code><br><button class="g" data-c="${s[1]}">Copiar nombre</button></li><li>En <b>Secret</b> pega el permiso.<br><button class="g" data-c="${esc(t.refresh_token)}">Copiar permiso</button></li><li>Pulsa <b>Add secret</b>.</li></ol></div><div class="c"><h2>¿Es el primer canal?</h2><p>Guarda también estos dos, igual que antes. Solo una vez:</p><ol><li><code>YT_CLIENT_ID</code><br><button class="g" data-c="YT_CLIENT_ID">Copiar nombre</button><button class="g" data-c="${esc(S.yi)}">Copiar valor</button></li><li><code>YT_CLIENT_SECRET</code><br><button class="g" data-c="YT_CLIENT_SECRET">Copiar nombre</button><button class="g" data-c="${esc(S.yk)}">Copiar valor</button></li></ol></div><div class="c"><h2>¿Quedan canales?</h2><button onclick="inicio()">Conectar otro</button><button class="g" id="fin">He terminado</button></div>`;
+    document.getElementById("fin").onclick = () => { S.clear(); V.innerHTML = `<div class="c"><h2 class="ok">Listo</h2><p>He borrado los datos de esta ventana. Escribe «hecho» a Claude.</p></div>`; };
+  } catch (e) { error("No he podido hablar con Google (" + e.message + "). Vuelve a empezar."); }
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) copia(b.dataset.c, b); });
+const q = new URLSearchParams(location.search); q.has("code") || q.has("error") ? vuelta(q) : inicio();
+</script></body></html>
