@@ -1,0 +1,57 @@
+{
+ "id": "nino",
+ "uso": "Personaje: niño travieso",
+ "descripcion": "Voz de personaje de animación: niño de unos 8 años, aguda, traviesa, gritona y muy expresiva. Habla rápido. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "¡Yo no he sido! Bueno, sí. ¡Pero ha sido sin querer! ¿Se lo vas a decir a mamá? ¡No se lo digas a mamá!",
+ "semilla": 304,
+ "medidas": {
+  "tono_hz": 449,
+  "variacion_st": 10.9,
+  "ppm": 185,
+  "silencio_pct": 20,
+  "fallos_pct": 0,
+  "energia_var_db": 12.0
+ },
+ "frases": [
+  {
+   "t": "¡Haz algo!",
+   "parecido": 0.72,
+   "tono_hz": 465,
+   "variacion_st": 13.0,
+   "ppm": 129,
+   "silencio_pct": 24,
+   "fallos_pct": 100,
+   "energia_var_db": 17.9
+  },
+  {
+   "t": "¡Que me caigo, que me caigo!",
+   "parecido": 0.91,
+   "tono_hz": 384,
+   "variacion_st": 10.9,
+   "ppm": 137,
+   "silencio_pct": 24,
+   "fallos_pct": 0,
+   "energia_var_db": 15.3
+  },
+  {
+   "t": "Yo solo quería mi dibujo.",
+   "parecido": 0.93,
+   "tono_hz": 342,
+   "variacion_st": 10.4,
+   "ppm": 178,
+   "silencio_pct": 20,
+   "fallos_pct": 0,
+   "energia_var_db": 16.1
+  },
+  {
+   "t": "¿Y si es el cartero?",
+   "parecido": 0.92,
+   "tono_hz": 386,
+   "variacion_st": 8.9,
+   "ppm": 205,
+   "silencio_pct": 30,
+   "fallos_pct": 0,
+   "energia_var_db": 10.1
+  }
+ ]
+}
