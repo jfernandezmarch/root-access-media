@@ -1,0 +1,116 @@
+{
+ "id": "chico",
+ "base": "cand_1.json",
+ "frases": [
+  {
+   "i": 0,
+   "t": "¡Mi hermano acaba de abrir la puerta a las tres de la mañana, y en mi bloque, lo que entra a las tres ya no se va!",
+   "nota": -13.8,
+   "natural": 2.82,
+   "zeta_pct": null,
+   "tono_hz": 178,
+   "f3_hz": 2679,
+   "variacion_st": 9.2,
+   "ppm": 282,
+   "silencio_pct": 19,
+   "fallos_pct": 7,
+   "energia_var_db": 14.7,
+   "e": {
+    "sil": 5.1,
+    "mov": 23.2,
+    "alto": 4.2,
+    "pico_var": 1.2,
+    "brillo": 0.7,
+    "hz": 184.0
+   }
+  },
+  {
+   "i": 2,
+   "t": "¡Cierro de golpe, pero ya hay un pie dentro, y el pie lleva mis zapatillas! ¡Las que perdí el lunes!",
+   "nota": -37.2,
+   "natural": 2.23,
+   "zeta_pct": 0,
+   "tono_hz": 173,
+   "f3_hz": 2927,
+   "variacion_st": 8.1,
+   "ppm": 249,
+   "silencio_pct": 19,
+   "fallos_pct": 5,
+   "energia_var_db": 12.7,
+   "e": {
+    "sil": 5.46,
+    "mov": 24.5,
+    "alto": 4.1,
+    "pico_var": 2.3,
+    "brillo": -0.5,
+    "hz": 179.0
+   }
+  },
+  {
+   "i": 5,
+   "t": "¡Empujamos los tres, pero la puerta se dobla, así que saltamos por la ventana y subimos corriendo a casa de la vecina!",
+   "nota": -13.4,
+   "natural": 2.54,
+   "zeta_pct": 100,
+   "tono_hz": 166,
+   "f3_hz": 2742,
+   "variacion_st": 9.5,
+   "ppm": 219,
+   "silencio_pct": 22,
+   "fallos_pct": 0,
+   "energia_var_db": 15.0,
+   "e": {
+    "sil": 5.71,
+    "mov": 19.9,
+    "alto": 4.9,
+    "pico_var": 1.5,
+    "brillo": -1.7,
+    "hz": 176.0
+   }
+  },
+  {
+   "i": 9,
+   "t": "¡Y justo entonces aparece mi madre, nos mete a todos en casa y cierra con llave! Salvados, ¿no? ¡Pues no! ¡Porque me suena el móvil, y es mi madre!",
+   "nota": -18.9,
+   "natural": 2.49,
+   "zeta_pct": 100,
+   "tono_hz": 167,
+   "f3_hz": 2830,
+   "variacion_st": 9.2,
+   "ppm": 227,
+   "silencio_pct": 19,
+   "fallos_pct": 0,
+   "energia_var_db": 16.0,
+   "e": {
+    "sil": 4.6,
+    "mov": 26.7,
+    "alto": 4.7,
+    "pico_var": 2.1,
+    "brillo": -0.8,
+    "hz": 175.0
+   }
+  },
+  {
+   "i": 11,
+   "t": "Si mi madre está en el trabajo… ¿quién acaba de cerrar la puerta?",
+   "nota": -12.9,
+   "natural": 2.71,
+   "zeta_pct": 100,
+   "tono_hz": 180,
+   "f3_hz": 2821,
+   "variacion_st": 8.3,
+   "ppm": 264,
+   "silencio_pct": 23,
+   "fallos_pct": 0,
+   "energia_var_db": 13.4,
+   "e": {
+    "sil": 5.18,
+    "mov": 23.7,
+    "alto": 4.3,
+    "pico_var": 2.9,
+    "brillo": 0.2,
+    "hz": 183.0
+   }
+  }
+ ]
+}
