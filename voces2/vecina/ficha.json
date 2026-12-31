@@ -1,0 +1,49 @@
+{
+ "id": "vecina",
+ "descripcion": "A 58-year-old woman, gossipy neighbour, slightly hoarse voice, talking fast in confidence, native speaker of Castilian Spanish from Spain, Madrid accent, natural film acting, real spontaneous emotion, close studio microphone",
+ "ref_texto": "Yo no digo nada, ¿eh? Pero en esa casa entran cinco y salen tres. Todas las noches, a las doce. ¿Y sabes qué es lo peor? Que el cuarto me saluda desde la terraza y me dice: vecina, qué buena cena.",
+ "semilla": 418,
+ "medidas": {
+  "natural": 2.68,
+  "zeta_pct": 100,
+  "tono_hz": 207,
+  "f3_hz": 2986,
+  "variacion_st": 12.9,
+  "ppm": 212,
+  "silencio_pct": 29,
+  "fallos_pct": 2,
+  "energia_var_db": 13.8
+ },
+ "frases": [
+  {
+   "i": 7,
+   "t": "Yo no digo nada, ¿eh? Pero ese señor lleva una semana viviendo en vuestro armario.",
+   "modo": "fiel",
+   "parecido": 0.99,
+   "natural": 3.69,
+   "zeta_pct": null,
+   "tono_hz": 222,
+   "f3_hz": 2893,
+   "variacion_st": 14.3,
+   "ppm": 216,
+   "silencio_pct": 16,
+   "fallos_pct": 7,
+   "energia_var_db": 9.7
+  },
+  {
+   "i": 9,
+   "t": "En el tuyo, cariño.",
+   "modo": "fiel",
+   "parecido": 0.91,
+   "natural": 3.96,
+   "zeta_pct": null,
+   "tono_hz": 184,
+   "f3_hz": 2979,
+   "variacion_st": 14.9,
+   "ppm": 220,
+   "silencio_pct": 20,
+   "fallos_pct": 0,
+   "energia_var_db": 9.5
+  }
+ ]
+}
