@@ -1,0 +1,63 @@
+name: Taller 3 de voces
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy: { fail-fast: false, matrix: { v: [chico, pillo, chica], g: [0, 1, 2] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm torchcodec==0.7.0 soundfile librosa faster-whisper praat-parselmouth scipy
+          git clone -q --depth 1 -b v1.2.0 https://github.com/tarepan/SpeechMOS /tmp/mos
+      - run: python voces3/taller3.py base ${{ matrix.v }} ${{ matrix.g }}
+      - run: |
+          git checkout -q -- voces voces2; git config user.name taller; git config user.email actions@users.noreply.github.com
+          git add voces3 && git commit -qm "Taller 3: ${{ matrix.v }} ${{ matrix.g }}"
+          for i in $(seq 1 12); do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 9 + 2)); done; exit 1
+  narrador:
+    needs: base
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy: { fail-fast: false, matrix: { v: [chico, pillo, chica] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm torchcodec==0.7.0 soundfile librosa faster-whisper praat-parselmouth scipy
+          git clone -q --depth 1 -b v1.2.0 https://github.com/tarepan/SpeechMOS /tmp/mos
+      - run: python voces3/taller3.py frases ${{ matrix.v }}
+      - run: |
+          git checkout -q -- voces voces2; git config user.name taller; git config user.email actions@users.noreply.github.com
+          git add voces3 && git commit -qm "Taller 3: frases ${{ matrix.v }}"
+          for i in $(seq 1 12); do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 9 + 2)); done; exit 1
+  personaje:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy: { fail-fast: false, matrix: { v: [nino, villano, amigo, vecina, madre] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm torchcodec==0.7.0 soundfile librosa faster-whisper praat-parselmouth scipy
+          git clone -q --depth 1 -b v1.2.0 https://github.com/tarepan/SpeechMOS /tmp/mos
+      - run: python voces3/taller3.py frases ${{ matrix.v }}
+      - run: |
+          git checkout -q -- voces voces2; git config user.name taller; git config user.email actions@users.noreply.github.com
+          git add voces3 && git commit -qm "Taller 3: frases ${{ matrix.v }}"
+          for i in $(seq 1 12); do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 9 + 2)); done; exit 1
