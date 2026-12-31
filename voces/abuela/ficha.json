@@ -1,61 +1,66 @@
 {
  "id": "abuela",
  "uso": "Personaje: abuela",
- "descripcion": "Voz de personaje: abuela de unos 80 años, algo ronca y temblorosa, gruñona y muy graciosa. Español de España, acento castellano, dicción clara.",
- "ref_texto": "A las tres no se abre. ¿El cartero? ¿A las tres de la madrugada? Los peores son los educados. ¡Y ponte la chaqueta!",
- "semilla": 307,
+ "descripcion": "Mujer de 72 años, voz grave, rota y con mucha autoridad. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Seca, irónica, no le tiene miedo a nada; dice barbaridades con toda la calma. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "A las tres no se abre. ¿El cartero? ¿A las tres de la madrugada? Mira, hijo, yo he enterrado a cuatro monstruos en ese jardín. ¡Y ponte la chaqueta!",
+ "semilla": 7107,
  "medidas": {
-  "tono_hz": 264,
-  "variacion_st": 11.6,
-  "ppm": 178,
-  "silencio_pct": 29,
+  "tono_hz": 219,
+  "f3_hz": 2454,
+  "variacion_st": 11.0,
+  "ppm": 191,
+  "silencio_pct": 22,
   "fallos_pct": 0,
-  "energia_var_db": 14.2
+  "energia_var_db": 15.0
  },
  "frases": [
   {
    "t": "¿Y tú sin chaqueta?",
-   "parecido": 0.9,
-   "intentos": 2,
-   "tono_hz": 327,
-   "variacion_st": 17.9,
-   "ppm": 192,
-   "silencio_pct": 35,
+   "parecido": 0.94,
+   "intentos": 1,
+   "tono_hz": 274,
+   "f3_hz": 2759,
+   "variacion_st": 7.2,
+   "ppm": 194,
+   "silencio_pct": 21,
    "fallos_pct": 0,
-   "energia_var_db": 17.6
+   "energia_var_db": 14.0
   },
   {
-   "t": "En mis tiempos, los monstruos llamaban antes.",
+   "t": "Los peores son los educados.",
    "parecido": 0.96,
    "intentos": 1,
-   "tono_hz": 272,
-   "variacion_st": 6.7,
-   "ppm": 169,
-   "silencio_pct": 23,
+   "tono_hz": 223,
+   "f3_hz": 2572,
+   "variacion_st": 10.6,
+   "ppm": 164,
+   "silencio_pct": 14,
    "fallos_pct": 0,
-   "energia_var_db": 11.5
+   "energia_var_db": 15.4
   },
   {
    "t": "¡Fuera de mi cocina!",
-   "parecido": 0.77,
+   "parecido": 0.93,
    "intentos": 1,
-   "tono_hz": 321,
-   "variacion_st": 4.2,
-   "ppm": 214,
-   "silencio_pct": 20,
+   "tono_hz": 332,
+   "f3_hz": 2662,
+   "variacion_st": 6.2,
+   "ppm": 192,
+   "silencio_pct": 16,
    "fallos_pct": 0,
-   "energia_var_db": 11.7
+   "energia_var_db": 14.8
   },
   {
-   "t": "Come algo, que estás en los huesos.",
-   "parecido": 0.88,
+   "t": "Come algo, que hoy no se duerme.",
+   "parecido": 0.95,
    "intentos": 1,
-   "tono_hz": 325,
-   "variacion_st": 12.7,
-   "ppm": 195,
-   "silencio_pct": 25,
+   "tono_hz": 256,
+   "f3_hz": 2409,
+   "variacion_st": 7.8,
+   "ppm": 212,
+   "silencio_pct": 7,
    "fallos_pct": 0,
-   "energia_var_db": 12.6
+   "energia_var_db": 14.7
   }
  ]
 }
