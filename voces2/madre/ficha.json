@@ -1,0 +1,49 @@
+{
+ "id": "madre",
+ "descripcion": "A 45-year-old woman with a warm, full, slightly husky voice, a mother with strong character about to lose her patience, native speaker of Castilian Spanish from Spain, Madrid accent, natural film acting, real spontaneous emotion, close studio microphone",
+ "ref_texto": "¿Dónde estabas? No, no me lo cuentes. Mírame a la cara. ¿Has abierto la puerta? Te lo dije cien veces, que no la abrieras. Coge las zapatillas y no hagas ruido, que ya empieza.",
+ "semilla": 418,
+ "medidas": {
+  "natural": 3.55,
+  "zeta_pct": 75,
+  "tono_hz": 207,
+  "f3_hz": 3042,
+  "variacion_st": 14.2,
+  "ppm": 197,
+  "silencio_pct": 37,
+  "fallos_pct": 0,
+  "energia_var_db": 12.8
+ },
+ "frases": [
+  {
+   "i": 10,
+   "t": "¡A casa! ¡Todos! ¡Y al próximo que abra una puerta, lo castigo hasta los cuarenta!",
+   "modo": "fiel",
+   "parecido": 0.98,
+   "natural": 3.84,
+   "zeta_pct": null,
+   "tono_hz": 198,
+   "f3_hz": 3053,
+   "variacion_st": 15.5,
+   "ppm": 192,
+   "silencio_pct": 39,
+   "fallos_pct": 0,
+   "energia_var_db": 13.2
+  },
+  {
+   "i": 12,
+   "t": "Cariño, salgo ahora de trabajar. ¿Habéis cenado?",
+   "modo": "fiel",
+   "parecido": 0.95,
+   "natural": 3.8,
+   "zeta_pct": 0,
+   "tono_hz": 238,
+   "f3_hz": 3023,
+   "variacion_st": 13.4,
+   "ppm": 155,
+   "silencio_pct": 31,
+   "fallos_pct": 0,
+   "energia_var_db": 12.2
+  }
+ ]
+}
