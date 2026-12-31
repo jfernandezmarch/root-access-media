@@ -1,66 +1,66 @@
 {
  "id": "madre",
  "uso": "Personaje: madre",
- "descripcion": "Mujer de 42 años, voz media y con cuerpo. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Madre con carácter que pasa de la calma al grito en un segundo. Español de España, acento castellano, dicción clara.",
- "ref_texto": "¿Dónde estabas? No, no me lo cuentes. Mírame a la cara. ¿Has abierto la puerta? ¡Te dije que no la abrieras! Ven aquí. Coge a tu hermano y no mires atrás.",
- "semilla": 12006,
+ "descripcion": "Mujer de 45 años, voz grave de contralto, con cuerpo y algo ronca. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Madre con carácter, firme, a punto de perder la paciencia, sin gritar. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "¿Dónde estabas? No, no me lo cuentes. Mírame a la cara. ¿Has abierto la puerta? Te dije que no la abrieras. Ven aquí. Coge a tu hermano y no mires atrás.",
+ "semilla": 1706,
  "medidas": {
-  "tono_hz": 308,
-  "f3_hz": 3111,
-  "variacion_st": 12.6,
-  "ppm": 192,
-  "silencio_pct": 22,
+  "tono_hz": 201,
+  "f3_hz": 2649,
+  "variacion_st": 9.7,
+  "ppm": 202,
+  "silencio_pct": 21,
   "fallos_pct": 0,
-  "energia_var_db": 15.0
+  "energia_var_db": 14.4
  },
  "frases": [
   {
    "t": "¡A la mesa!",
-   "parecido": 0.9,
-   "intentos": 3,
-   "tono_hz": 305,
-   "f3_hz": 2761,
-   "variacion_st": 7.7,
-   "ppm": 207,
-   "silencio_pct": 11,
+   "parecido": 0.86,
+   "intentos": 1,
+   "tono_hz": 207,
+   "f3_hz": 2684,
+   "variacion_st": 9.5,
+   "ppm": 247,
+   "silencio_pct": 15,
    "fallos_pct": 0,
-   "energia_var_db": 16.2
+   "energia_var_db": 10.8
   },
   {
    "t": "¿Y esos zapatos de quién son?",
-   "parecido": 0.97,
+   "parecido": 0.91,
    "intentos": 1,
-   "tono_hz": 235,
-   "f3_hz": 3381,
-   "variacion_st": 8.2,
-   "ppm": 235,
-   "silencio_pct": 21,
+   "tono_hz": 218,
+   "f3_hz": 2900,
+   "variacion_st": 9.2,
+   "ppm": 213,
+   "silencio_pct": 17,
    "fallos_pct": 0,
-   "energia_var_db": 12.9
+   "energia_var_db": 15.2
   },
   {
    "t": "Ven aquí, anda. Ya pasó.",
-   "parecido": 0.94,
+   "parecido": 0.91,
    "intentos": 1,
-   "tono_hz": 273,
-   "f3_hz": 3354,
-   "variacion_st": 8.8,
-   "ppm": 160,
-   "silencio_pct": 28,
+   "tono_hz": 191,
+   "f3_hz": 2692,
+   "variacion_st": 11.7,
+   "ppm": 163,
+   "silencio_pct": 20,
    "fallos_pct": 0,
-   "energia_var_db": 15.6
+   "energia_var_db": 16.6
   },
   {
    "t": "Lo sabía. Lo sabía.",
-   "parecido": 0.86,
-   "intentos": 3,
-   "tono_hz": 214,
-   "f3_hz": 3363,
-   "variacion_st": 6.2,
-   "ppm": 163,
-   "silencio_pct": 18,
+   "parecido": 0.88,
+   "intentos": 1,
+   "tono_hz": 239,
+   "f3_hz": 2766,
+   "variacion_st": 7.3,
+   "ppm": 143,
+   "silencio_pct": 15,
    "fallos_pct": 0,
-   "energia_var_db": 14.7
+   "energia_var_db": 15.6
   }
  ]
 }
