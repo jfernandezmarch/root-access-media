@@ -6,7 +6,7 @@ for v in {n, *(w for w, _ in g if w != "N")}: C[v] = {q["i"]: q for q in json.lo
 with tempfile.TemporaryDirectory() as t:
     L = []
     for i, (w, x) in enumerate(g):
-        v = n if w == "N" else w; r = max(.95, min(1.15, PPM[w] / max(1, C[v][i]["ppm"]))); r = 1 if len(x) < 25 else r; f = Path(t) / f"{i:02d}.wav"; br = C[v][i]["e"].get("brillo", -12)
+        v = n if w == "N" else w; r = max(.86, min(1.15, PPM[w] / max(1, C[v][i]["ppm"]))); r = 1 if len(x) < 25 else r; f = Path(t) / f"{i:02d}.wav"; br = C[v][i]["e"].get("brillo", -12)
         eq = f"equalizer=f=3000:t=o:w=1.6:g={-min(6, max(0, (br + 11) * .7)):.1f},equalizer=f=190:t=o:w=1.2:g={min(4, max(0, (br + 11) * .4)):.1f},"      # si sale fina, le da cuerpo
         tel = "highpass=f=350,lowpass=f=3400," if w == "madre" else ""
         S.run(["ffmpeg", "-v", "error", "-y", "-i", D / v / f"{i:02d}.wav", "-af", f"silenceremove=start_periods=1:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse,atempo={r:.3f},highpass=f=75,{eq}{tel}acompressor=threshold=-24dB:ratio=3.5:attack=4:release=70:makeup=3,loudnorm=I=-14:TP=-1.2,aresample=48000,apad=pad_dur={.22 if i in (9, 10) else .04}", "-ac", "1", "-ar", "48000", f], check=True); L.append(f"file '{f}'")
