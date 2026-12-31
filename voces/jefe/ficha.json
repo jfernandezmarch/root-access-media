@@ -15,17 +15,19 @@
  "frases": [
   {
    "t": "¡Alto ahí!",
-   "parecido": 0.75,
-   "tono_hz": 317,
-   "variacion_st": 4.9,
-   "ppm": 138,
+   "parecido": 0.9,
+   "intentos": 2,
+   "tono_hz": 240,
+   "variacion_st": 17.5,
+   "ppm": 143,
    "silencio_pct": 20,
    "fallos_pct": 0,
-   "energia_var_db": 6.1
+   "energia_var_db": 8.2
   },
   {
    "t": "¡Registrad el armario!",
    "parecido": 0.94,
+   "intentos": 1,
    "tono_hz": 223,
    "variacion_st": 8.9,
    "ppm": 131,
@@ -36,6 +38,7 @@
   {
    "t": "Aquí huele a pizza.",
    "parecido": 0.9,
+   "intentos": 1,
    "tono_hz": 289,
    "variacion_st": 9.8,
    "ppm": 203,
@@ -46,6 +49,7 @@
   {
    "t": "Circulen, no hay nada que ver.",
    "parecido": 0.96,
+   "intentos": 1,
    "tono_hz": 200,
    "variacion_st": 9.7,
    "ppm": 245,
