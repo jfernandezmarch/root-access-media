@@ -1,61 +1,66 @@
 {
  "id": "villano",
  "uso": "Personaje: villano tranquilo",
- "descripcion": "Hombre de unos 50 años, voz grave, suave y muy educada, tranquila, que da miedo precisamente porque no se altera. Habla despacio. Español de España, acento castellano, dicción clara.",
- "ref_texto": "Tranquilo, muchacho. Nadie te va a hacer daño. Solo cerramos a las seis. Y son las seis y un minuto.",
+ "descripcion": "Hombre de 45 años, voz media-grave, suave, amable y muy educada. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Da miedo porque nunca se altera y parece que sonríe mientras habla. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "Tranquilo, chaval. Nadie te va a hacer daño. Es solo que cerramos a las seis. Y son las seis… y un minuto. Mañana abrimos a las nueve.",
  "semilla": 4208,
  "medidas": {
-  "tono_hz": 93,
-  "variacion_st": 8.4,
-  "ppm": 187,
-  "silencio_pct": 16,
+  "tono_hz": 115,
+  "f3_hz": 2418,
+  "variacion_st": 9.6,
+  "ppm": 177,
+  "silencio_pct": 14,
   "fallos_pct": 0,
-  "energia_var_db": 15.2
+  "energia_var_db": 13.1
  },
  "frases": [
   {
    "t": "Mañana abrimos a las nueve.",
-   "parecido": 0.97,
+   "parecido": 0.93,
    "intentos": 1,
-   "tono_hz": 98,
-   "variacion_st": 8.4,
-   "ppm": 195,
-   "silencio_pct": 6,
+   "tono_hz": 94,
+   "f3_hz": 2523,
+   "variacion_st": 6.1,
+   "ppm": 211,
+   "silencio_pct": 7,
    "fallos_pct": 20,
-   "energia_var_db": 12.1
+   "energia_var_db": 9.4
   },
   {
-   "t": "Firma aquí.",
-   "parecido": 0.95,
-   "intentos": 2,
-   "tono_hz": 88,
-   "variacion_st": 9.7,
-   "ppm": 167,
-   "silencio_pct": 32,
-   "fallos_pct": 0,
-   "energia_var_db": 17.1
-  },
-  {
-   "t": "Qué curioso. Este sofá… está caliente.",
-   "parecido": 0.97,
+   "t": "Firma aquí, por favor.",
+   "parecido": 0.94,
    "intentos": 1,
-   "tono_hz": 93,
-   "variacion_st": 9.4,
-   "ppm": 133,
-   "silencio_pct": 24,
+   "tono_hz": 94,
+   "f3_hz": 2509,
+   "variacion_st": 7.7,
+   "ppm": 214,
+   "silencio_pct": 20,
    "fallos_pct": 0,
-   "energia_var_db": 15.0
+   "energia_var_db": 12.9
+  },
+  {
+   "t": "Qué curioso. Este sofá está caliente.",
+   "parecido": 0.95,
+   "intentos": 1,
+   "tono_hz": 92,
+   "f3_hz": 2569,
+   "variacion_st": 8.2,
+   "ppm": 155,
+   "silencio_pct": 20,
+   "fallos_pct": 0,
+   "energia_var_db": 15.8
   },
   {
    "t": "Te estaba esperando.",
-   "parecido": 0.94,
+   "parecido": 0.91,
    "intentos": 1,
-   "tono_hz": 80,
-   "variacion_st": 3.5,
-   "ppm": 162,
-   "silencio_pct": 17,
+   "tono_hz": 101,
+   "f3_hz": 2386,
+   "variacion_st": 7.9,
+   "ppm": 198,
+   "silencio_pct": 21,
    "fallos_pct": 0,
-   "energia_var_db": 10.2
+   "energia_var_db": 14.0
   }
  ]
 }
