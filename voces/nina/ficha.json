@@ -16,6 +16,7 @@
   {
    "t": "¡Los colecciona!",
    "parecido": 0.95,
+   "intentos": 1,
    "tono_hz": 371,
    "variacion_st": 6.8,
    "ppm": 117,
@@ -26,6 +27,7 @@
   {
    "t": "Me debes un monstruo.",
    "parecido": 0.92,
+   "intentos": 1,
    "tono_hz": 332,
    "variacion_st": 12.4,
    "ppm": 207,
@@ -35,23 +37,25 @@
   },
   {
    "t": "¡No toques eso!",
-   "parecido": 0.94,
-   "tono_hz": 334,
-   "variacion_st": 7.6,
-   "ppm": 189,
-   "silencio_pct": 37,
-   "fallos_pct": 100,
-   "energia_var_db": 14.7
+   "parecido": 0.9,
+   "intentos": 3,
+   "tono_hz": 415,
+   "variacion_st": 11.2,
+   "ppm": 212,
+   "silencio_pct": 36,
+   "fallos_pct": 67,
+   "energia_var_db": 14.6
   },
   {
    "t": "Se llama Toc Toc.",
-   "parecido": 0.95,
-   "tono_hz": 331,
-   "variacion_st": 5.1,
-   "ppm": 190,
+   "parecido": 0.94,
+   "intentos": 2,
+   "tono_hz": 352,
+   "variacion_st": 11.1,
+   "ppm": 222,
    "silencio_pct": 40,
-   "fallos_pct": 50,
-   "energia_var_db": 15.1
+   "fallos_pct": 0,
+   "energia_var_db": 11.9
   }
  ]
 }
