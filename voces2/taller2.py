@@ -61,7 +61,7 @@ def suave(x, sr, tope=.22):
 MOS = None
 def natural(y):
     global MOS
-    if MOS is None: MOS = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
+    if MOS is None: MOS = torch.hub.load("/tmp/mos", "utmos22_strong", source="local")
     with torch.no_grad(): return round(float(MOS(torch.from_numpy(y).unsqueeze(0), 16000)), 2)
 
 
