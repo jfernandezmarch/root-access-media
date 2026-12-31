@@ -1,0 +1,57 @@
+{
+ "id": "vecina",
+ "uso": "Personaje: vecina cotilla",
+ "descripcion": "Mujer de unos 60 años, voz aguda, cotilla y teatral, que alarga las palabras y se escandaliza de todo. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "¡Ay, hija, lo que te tengo que contar! Que yo no digo nada, ¿eh? Pero esa casa respira. ¡Respira! Lo he visto yo con estos ojos.",
+ "semilla": 4210,
+ "medidas": {
+  "tono_hz": 186,
+  "variacion_st": 10.3,
+  "ppm": 205,
+  "silencio_pct": 18,
+  "fallos_pct": 0,
+  "energia_var_db": 14.1
+ },
+ "frases": [
+  {
+   "t": "¡Ay, qué susto!",
+   "parecido": 0.93,
+   "tono_hz": 193,
+   "variacion_st": 4.3,
+   "ppm": 200,
+   "silencio_pct": 24,
+   "fallos_pct": 0,
+   "energia_var_db": 18.6
+  },
+  {
+   "t": "Yo no digo nada, pero lo digo.",
+   "parecido": 0.94,
+   "tono_hz": 158,
+   "variacion_st": 13.2,
+   "ppm": 286,
+   "silencio_pct": 12,
+   "fallos_pct": 0,
+   "energia_var_db": 9.7
+  },
+  {
+   "t": "¿Está tu madre?",
+   "parecido": 0.85,
+   "tono_hz": 170,
+   "variacion_st": 10.7,
+   "ppm": 228,
+   "silencio_pct": 25,
+   "fallos_pct": 0,
+   "energia_var_db": 10.3
+  },
+  {
+   "t": "¡Eso no lo hacía yo ni loca!",
+   "parecido": 0.9,
+   "tono_hz": 198,
+   "variacion_st": 3.1,
+   "ppm": 269,
+   "silencio_pct": 8,
+   "fallos_pct": 29,
+   "energia_var_db": 12.8
+  }
+ ]
+}
