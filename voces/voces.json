@@ -1,0 +1,125 @@
+{
+ "nota": "Biblioteca de voces propias (Qwen3-TTS Base con la voz diseñada como referencia). Voces inventadas; sin usar en ningún canal hasta que Jordi las apruebe.",
+ "voces": {
+  "chico": {
+   "uso": "Narrador de Shorts de bloques, en primera persona",
+   "ritmo": 1.08,
+   "objetivo_ppm": 215,
+   "ref": "voces/chico/ref.wav",
+   "ref_texto": "En mi pueblo, para salir de casa tienes que esconderte de tu propia sombra. Si te toca, desapareces. ¡Y hoy hace muchísimo sol! Corrí. No miré atrás. ¡Error!",
+   "tono_hz": 156,
+   "variacion_st": 8.4,
+   "parecido_min": 0.95
+  },
+  "listo": {
+   "uso": "Narrador de escondites, en segunda persona",
+   "ritmo": 1.14,
+   "objetivo_ppm": 210,
+   "ref": "voces/listo/ref.wav",
+   "ref_texto": "Tu suegra llama al timbre y te metes dentro del sofá, pero se te ve un pie, así que cortas el forro y te cuelas entre los muelles, pero ella se sienta encima. Y pesa.",
+   "tono_hz": 133,
+   "variacion_st": 12.9,
+   "parecido_min": 0.93
+  },
+  "misterio": {
+   "uso": "Narrador de largos: zombis y monstruos",
+   "ritmo": 1.3,
+   "objetivo_ppm": 175,
+   "ref": "voces/misterio/ref.wav",
+   "ref_texto": "Fuera hay trescientos muertos dando vueltas a una rotonda. Tú estás dentro, en pijama, con dos latas de atún. Y esta noche, alguien ha llamado a la puerta.",
+   "tono_hz": 133,
+   "variacion_st": 13.2,
+   "parecido_min": 0.94
+  },
+  "mapa": {
+   "uso": "Presentador de Mapa Vivo",
+   "ritmo": 1.21,
+   "objetivo_ppm": 210,
+   "ref": "voces/mapa/ref.wav",
+   "ref_texto": "¿Cuántas veces cabe España dentro de Brasil? Escribe tu número ahora, porque casi nadie acierta. ¿Lo tienes? Pues prepárate, que Francia también quiere entrar.",
+   "tono_hz": 161,
+   "variacion_st": 14.2,
+   "parecido_min": 0.93
+  },
+  "nino": {
+   "uso": "Personaje: niño travieso",
+   "ritmo": 1.11,
+   "objetivo_ppm": 205,
+   "ref": "voces/nino/ref.wav",
+   "ref_texto": "¡Yo no he sido! Bueno, sí. ¡Pero ha sido sin querer! ¿Se lo vas a decir a mamá? ¡No se lo digas a mamá!",
+   "tono_hz": 449,
+   "variacion_st": 10.9,
+   "parecido_min": 0.72
+  },
+  "nina": {
+   "uso": "Personaje: niña lista",
+   "ritmo": 1.0,
+   "objetivo_ppm": 225,
+   "ref": "voces/nina/ref.wav",
+   "ref_texto": "Eso está mal hecho. Dame, que lo hago yo. ¿Ves? Si es que no escuchas. ¡Y ahora ponlo todo donde estaba!",
+   "tono_hz": 356,
+   "variacion_st": 13.0,
+   "parecido_min": 0.9
+  },
+  "madre": {
+   "uso": "Personaje: madre",
+   "ritmo": 1.04,
+   "objetivo_ppm": 205,
+   "ref": "voces/madre/ref.wav",
+   "ref_texto": "¿Has mirado bien? ¿Seguro? Como vaya yo y lo encuentre, te vas a enterar. ¡A la mesa! Uno, dos… ¡No me hagas llegar a tres!",
+   "tono_hz": 208,
+   "variacion_st": 12.3,
+   "parecido_min": 0.91
+  },
+  "abuela": {
+   "uso": "Personaje: abuela",
+   "ritmo": 1.07,
+   "objetivo_ppm": 190,
+   "ref": "voces/abuela/ref.wav",
+   "ref_texto": "A las tres no se abre. ¿El cartero? ¿A las tres de la madrugada? Los peores son los educados. ¡Y ponte la chaqueta!",
+   "tono_hz": 264,
+   "variacion_st": 11.6,
+   "parecido_min": 0.77
+  },
+  "villano": {
+   "uso": "Personaje: villano tranquilo",
+   "ritmo": 0.86,
+   "objetivo_ppm": 160,
+   "ref": "voces/villano/ref.wav",
+   "ref_texto": "Tranquilo, muchacho. Nadie te va a hacer daño. Solo cerramos a las seis. Y son las seis y un minuto.",
+   "tono_hz": 93,
+   "variacion_st": 8.4,
+   "parecido_min": 0.94
+  },
+  "jefe": {
+   "uso": "Personaje: policía, profesor o jefe mandón",
+   "ritmo": 1.17,
+   "objetivo_ppm": 190,
+   "ref": "voces/jefe/ref.wav",
+   "ref_texto": "¡Que nadie se mueva! ¡Tú, el de la planta! ¿Desde cuándo las plantas llevan zapatillas? ¡Contesta!",
+   "tono_hz": 127,
+   "variacion_st": 10.9,
+   "parecido_min": 0.9
+  },
+  "vecina": {
+   "uso": "Personaje: vecina cotilla",
+   "ritmo": 1.02,
+   "objetivo_ppm": 210,
+   "ref": "voces/vecina/ref.wav",
+   "ref_texto": "¡Ay, hija, lo que te tengo que contar! Que yo no digo nada, ¿eh? Pero esa casa respira. ¡Respira! Lo he visto yo con estos ojos.",
+   "tono_hz": 186,
+   "variacion_st": 10.3,
+   "parecido_min": 0.85
+  },
+  "gigante": {
+   "uso": "Personaje: monstruo bueno",
+   "ritmo": 0.89,
+   "objetivo_ppm": 125,
+   "ref": "voces/gigante/ref.wav",
+   "ref_texto": "¿Qué hora es? Entonces, aún llegamos. Una noche llamé a todas las puertas. Y a la mía, no llamó nadie.",
+   "tono_hz": 117,
+   "variacion_st": 10.2,
+   "parecido_min": 0.89
+  }
+ }
+}
