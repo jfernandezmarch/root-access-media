@@ -1,0 +1,28 @@
+{
+ "id": "madre",
+ "base": "voces2",
+ "frases": [
+  {
+   "i": 10,
+   "t": "Cariño, salgo ahora de trabajar. ¿Habéis cenado?",
+   "nota": -4.6,
+   "natural": 3.17,
+   "zeta_pct": 0,
+   "tono_hz": 211,
+   "f3_hz": 3068,
+   "variacion_st": 13.2,
+   "ppm": 154,
+   "silencio_pct": 25,
+   "fallos_pct": 0,
+   "energia_var_db": 12.3,
+   "e": {
+    "sil": 4.87,
+    "mov": 29.4,
+    "alto": 4.0,
+    "pico_var": 0.7,
+    "brillo": -16.8,
+    "hz": 229.0
+   }
+  }
+ ]
+}
