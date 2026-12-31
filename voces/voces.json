@@ -1,15 +1,16 @@
 {
- "nota": "Biblioteca de voces propias (Qwen3-TTS Base con la voz diseñada como referencia). Voces inventadas; sin usar en ningún canal hasta que Jordi las apruebe.",
+ "nota": "Biblioteca de voces propias e inventadas (Qwen3-TTS). tono<1 baja tono y timbre al montar; el ritmo sale de objetivo_ppm/ppm medido (ver voces/montar.py). Sin usar en ningún canal hasta que Jordi las apruebe.",
  "voces": {
   "chico": {
    "uso": "Narrador de Shorts de bloques, en primera persona",
-   "ritmo": 1.08,
-   "objetivo_ppm": 215,
+   "objetivo_ppm": 222,
+   "tono": 1.0,
    "ref": "voces/chico/ref.wav",
    "ref_texto": "En mi pueblo, para salir de casa tienes que esconderte de tu propia sombra. Si te toca, desapareces. ¡Y hoy hace muchísimo sol! Corrí. No miré atrás. ¡Error!",
-   "tono_hz": 156,
-   "variacion_st": 8.4,
-   "parecido_min": 0.95
+   "tono_hz": 119,
+   "f3_hz": 2674,
+   "variacion_st": 16.2,
+   "parecido_min": 0.88
   },
   "listo": {
    "uso": "Narrador de escondites, en segunda persona",
@@ -42,84 +43,114 @@
    "parecido_min": 0.93
   },
   "nino": {
-   "uso": "Personaje: niño travieso",
-   "ritmo": 1.11,
-   "objetivo_ppm": 205,
+   "uso": "Personaje: hermano pequeño (13 años)",
+   "objetivo_ppm": 235,
+   "tono": 0.86,
    "ref": "voces/nino/ref.wav",
-   "ref_texto": "¡Yo no he sido! Bueno, sí. ¡Pero ha sido sin querer! ¿Se lo vas a decir a mamá? ¡No se lo digas a mamá!",
-   "tono_hz": 449,
-   "variacion_st": 10.9,
-   "parecido_min": 0.72
+   "ref_texto": "Vale, no te enfades. Que he abierto la puerta. Solo un segundo. ¿Y cómo iba yo a saber que estaba detrás? Haz algo, por favor, que ya está en la escalera.",
+   "tono_hz": 270,
+   "f3_hz": 2975,
+   "variacion_st": 7.3,
+   "parecido_min": 0.75
   },
   "nina": {
-   "uso": "Personaje: niña lista",
-   "ritmo": 1.0,
+   "uso": "Personaje: hermana lista (16 años)",
    "objetivo_ppm": 225,
+   "tono": 1.0,
    "ref": "voces/nina/ref.wav",
-   "ref_texto": "Eso está mal hecho. Dame, que lo hago yo. ¿Ves? Si es que no escuchas. ¡Y ahora ponlo todo donde estaba!",
-   "tono_hz": 356,
-   "variacion_st": 13.0,
+   "ref_texto": "Os lo dije. Tres veces. ¿Y qué hicisteis? Abrir la puerta. Genial. Ahora escuchadme bien, porque no lo voy a repetir… Espera. ¿Quién ha apagado la luz?",
+   "tono_hz": 256,
+   "f3_hz": 3049,
+   "variacion_st": 10.8,
    "parecido_min": 0.9
   },
   "madre": {
    "uso": "Personaje: madre",
-   "ritmo": 1.04,
    "objetivo_ppm": 205,
+   "tono": 1.0,
    "ref": "voces/madre/ref.wav",
-   "ref_texto": "¿Has mirado bien? ¿Seguro? Como vaya yo y lo encuentre, te vas a enterar. ¡A la mesa! Uno, dos… ¡No me hagas llegar a tres!",
-   "tono_hz": 208,
-   "variacion_st": 12.3,
-   "parecido_min": 0.91
+   "ref_texto": "¿Dónde estabas? No, no me lo cuentes. Mírame a la cara. ¿Has abierto la puerta? Te dije que no la abrieras. Ven aquí. Coge a tu hermano y no mires atrás.",
+   "tono_hz": 201,
+   "f3_hz": 2649,
+   "variacion_st": 9.7,
+   "parecido_min": 0.86
   },
   "abuela": {
    "uso": "Personaje: abuela",
-   "ritmo": 1.07,
-   "objetivo_ppm": 190,
+   "objetivo_ppm": 200,
+   "tono": 0.95,
    "ref": "voces/abuela/ref.wav",
-   "ref_texto": "A las tres no se abre. ¿El cartero? ¿A las tres de la madrugada? Los peores son los educados. ¡Y ponte la chaqueta!",
-   "tono_hz": 264,
-   "variacion_st": 11.6,
-   "parecido_min": 0.77
+   "ref_texto": "A las tres no se abre. ¿El cartero? ¿A las tres de la madrugada? Mira, hijo, yo he enterrado a cuatro monstruos en ese jardín. ¡Y ponte la chaqueta!",
+   "tono_hz": 219,
+   "f3_hz": 2454,
+   "variacion_st": 11.0,
+   "parecido_min": 0.93
   },
   "villano": {
    "uso": "Personaje: villano tranquilo",
-   "ritmo": 0.86,
-   "objetivo_ppm": 160,
+   "objetivo_ppm": 145,
+   "tono": 1.0,
    "ref": "voces/villano/ref.wav",
-   "ref_texto": "Tranquilo, muchacho. Nadie te va a hacer daño. Solo cerramos a las seis. Y son las seis y un minuto.",
-   "tono_hz": 93,
-   "variacion_st": 8.4,
-   "parecido_min": 0.94
+   "ref_texto": "Tranquilo, chaval. Nadie te va a hacer daño. Es solo que cerramos a las seis. Y son las seis… y un minuto. Mañana abrimos a las nueve.",
+   "tono_hz": 115,
+   "f3_hz": 2418,
+   "variacion_st": 9.6,
+   "parecido_min": 0.91
   },
   "jefe": {
    "uso": "Personaje: policía, profesor o jefe mandón",
-   "ritmo": 1.17,
-   "objetivo_ppm": 190,
+   "objetivo_ppm": 195,
+   "tono": 1.0,
    "ref": "voces/jefe/ref.wav",
-   "ref_texto": "¡Que nadie se mueva! ¡Tú, el de la planta! ¿Desde cuándo las plantas llevan zapatillas? ¡Contesta!",
-   "tono_hz": 127,
-   "variacion_st": 10.9,
-   "parecido_min": 0.9
+   "ref_texto": "Que nadie se mueva. Tú, el de la planta. ¿Desde cuándo las plantas llevan zapatillas? Contesta. Cerrad las puertas. De aquí no sale nadie.",
+   "tono_hz": 120,
+   "f3_hz": 2697,
+   "variacion_st": 12.7,
+   "parecido_min": 0.91
   },
   "vecina": {
    "uso": "Personaje: vecina cotilla",
-   "ritmo": 1.02,
-   "objetivo_ppm": 210,
+   "objetivo_ppm": 215,
+   "tono": 1.0,
    "ref": "voces/vecina/ref.wav",
-   "ref_texto": "¡Ay, hija, lo que te tengo que contar! Que yo no digo nada, ¿eh? Pero esa casa respira. ¡Respira! Lo he visto yo con estos ojos.",
-   "tono_hz": 186,
-   "variacion_st": 10.3,
-   "parecido_min": 0.85
+   "ref_texto": "Yo no digo nada, ¿eh? Pero en esa casa entran cuatro y salen tres. Todas las noches. ¿Y sabes qué es lo peor? Que el cuarto… me saluda.",
+   "tono_hz": 213,
+   "f3_hz": 2926,
+   "variacion_st": 12.1,
+   "parecido_min": 0.91
   },
   "gigante": {
    "uso": "Personaje: monstruo bueno",
-   "ritmo": 0.89,
-   "objetivo_ppm": 125,
+   "objetivo_ppm": 140,
+   "tono": 1.0,
    "ref": "voces/gigante/ref.wav",
-   "ref_texto": "¿Qué hora es? Entonces, aún llegamos. Una noche llamé a todas las puertas. Y a la mía, no llamó nadie.",
-   "tono_hz": 117,
-   "variacion_st": 10.2,
-   "parecido_min": 0.89
+   "ref_texto": "No te pares. Yo no soy el que tiene que darte miedo. Una noche llamé a todas las puertas de este pueblo. Y a la mía… no llamó nadie.",
+   "tono_hz": 127,
+   "f3_hz": 2703,
+   "variacion_st": 14.2,
+   "parecido_min": 0.9
+  },
+  "chica": {
+   "uso": "Narradora joven, en primera persona, y protagonista",
+   "objetivo_ppm": 220,
+   "tono": 1.0,
+   "ref": "voces/chica/ref.wav",
+   "ref_texto": "En mi colegio hay una norma: si suena la campana y sigues en el pasillo, el pasillo se te queda. Y faltaban diez segundos. Corrí hacia la puerta. Cerrada. ¿Quién la había cerrado?",
+   "tono_hz": 182,
+   "f3_hz": 2478,
+   "variacion_st": 16.6,
+   "parecido_min": 0.87
+  },
+  "amigo": {
+   "uso": "Personaje: mejor amigo (20 años)",
+   "objetivo_ppm": 210,
+   "tono": 0.91,
+   "ref": "voces/amigo/ref.wav",
+   "ref_texto": "Tío, tío, tío. Escúchame. No te gires. Hay uno detrás de ti. ¡Que no te gires! Vale, a la de tres corremos. Uno… ¡Corre, corre!",
+   "tono_hz": 198,
+   "f3_hz": 2829,
+   "variacion_st": 16.8,
+   "parecido_min": 0.85
   }
  }
 }
