@@ -1,0 +1,34 @@
+{
+ "id": "nina",
+ "descripcion": "A 17-year-old girl with a dry, sarcastic, medium voice, confident, native speaker of Castilian Spanish from Spain, Madrid accent, natural film acting, real spontaneous emotion, close studio microphone",
+ "ref_texto": "Os lo dije. Tres veces. ¿Y qué hicisteis? Abrir la puerta. Genial. Ahora hacedme caso, porque no lo voy a decir otra vez. ¿Quién ha apagado la luz de la cocina?",
+ "semilla": 159,
+ "medidas": {
+  "natural": 2.53,
+  "zeta_pct": 100,
+  "tono_hz": 200,
+  "f3_hz": 2640,
+  "variacion_st": 12.7,
+  "ppm": 183,
+  "silencio_pct": 27,
+  "fallos_pct": 0,
+  "energia_var_db": 14.6
+ },
+ "frases": [
+  {
+   "i": 14,
+   "t": "Os lo dije. Esa no es mamá.",
+   "modo": "fiel",
+   "parecido": 0.94,
+   "natural": 3.09,
+   "zeta_pct": null,
+   "tono_hz": 160,
+   "f3_hz": 2686,
+   "variacion_st": 5.9,
+   "ppm": 193,
+   "silencio_pct": 16,
+   "fallos_pct": 0,
+   "energia_var_db": 15.5
+  }
+ ]
+}
