@@ -1,0 +1,49 @@
+{
+ "id": "nino",
+ "descripcion": "A 15-year-old teenage boy whose voice has recently broken, slightly raspy, nervous, native speaker of Castilian Spanish from Spain, Madrid accent, natural film acting, real spontaneous emotion, close studio microphone",
+ "ref_texto": "Vale, no te enfades. Que he abierto la puerta. Solo un segundo. ¿Y cómo iba yo a saber que estaba detrás? Haz algo, que ya está en la cocina.",
+ "semilla": 48,
+ "medidas": {
+  "natural": 2.91,
+  "zeta_pct": 100,
+  "tono_hz": 176,
+  "f3_hz": 2768,
+  "variacion_st": 12.2,
+  "ppm": 232,
+  "silencio_pct": 28,
+  "fallos_pct": 0,
+  "energia_var_db": 14.9
+ },
+ "frases": [
+  {
+   "i": 1,
+   "t": "¡Que era el cartero! ¡Te juro que era el cartero!",
+   "modo": "fiel",
+   "parecido": 0.87,
+   "natural": 2.75,
+   "zeta_pct": null,
+   "tono_hz": 149,
+   "f3_hz": 2608,
+   "variacion_st": 21.0,
+   "ppm": 269,
+   "silencio_pct": 26,
+   "fallos_pct": 0,
+   "energia_var_db": 15.9
+  },
+  {
+   "i": 8,
+   "t": "¿En cuál?",
+   "modo": "fiel",
+   "parecido": 0.83,
+   "natural": 3.41,
+   "zeta_pct": null,
+   "tono_hz": 146,
+   "f3_hz": 2618,
+   "variacion_st": 12.4,
+   "ppm": 176,
+   "silencio_pct": 32,
+   "fallos_pct": 0,
+   "energia_var_db": 16.7
+  }
+ ]
+}
