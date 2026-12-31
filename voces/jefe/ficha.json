@@ -1,66 +1,66 @@
 {
  "id": "jefe",
  "uso": "Personaje: policía, profesor o jefe mandón",
- "descripcion": "Hombre de 48 años, voz potente y seca de mando. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Impone, pierde los nervios enseguida y no admite réplica. Español de España, acento castellano, dicción clara.",
- "ref_texto": "¡Que nadie se mueva! Tú, el de la planta. ¿Desde cuándo las plantas llevan zapatillas? ¡Contesta! Cerrad las puertas. De aquí no sale nadie.",
- "semilla": 7109,
+ "descripcion": "Hombre de 50 años, voz de barítono, muy grave, potente y seca. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Da órdenes con calma tensa, impone sin gritar y no admite réplica. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "Que nadie se mueva. Tú, el de la planta. ¿Desde cuándo las plantas llevan zapatillas? Contesta. Cerrad las puertas. De aquí no sale nadie.",
+ "semilla": 1709,
  "medidas": {
-  "tono_hz": 275,
-  "f3_hz": 3134,
-  "variacion_st": 11.1,
-  "ppm": 174,
-  "silencio_pct": 26,
-  "fallos_pct": 0,
-  "energia_var_db": 16.6
+  "tono_hz": 120,
+  "f3_hz": 2697,
+  "variacion_st": 12.7,
+  "ppm": 170,
+  "silencio_pct": 22,
+  "fallos_pct": 4,
+  "energia_var_db": 14.9
  },
  "frases": [
   {
    "t": "¡Alto ahí!",
-   "parecido": 0.88,
-   "intentos": 2,
-   "tono_hz": 258,
-   "f3_hz": 3084,
-   "variacion_st": 8.2,
-   "ppm": 146,
+   "parecido": 0.91,
+   "intentos": 1,
+   "tono_hz": 116,
+   "f3_hz": 2861,
+   "variacion_st": 7.5,
+   "ppm": 176,
    "silencio_pct": 22,
    "fallos_pct": 0,
-   "energia_var_db": 10.7
+   "energia_var_db": 10.1
   },
   {
    "t": "¡Registrad el armario!",
-   "parecido": 0.89,
+   "parecido": 0.93,
    "intentos": 1,
-   "tono_hz": 278,
-   "f3_hz": 2968,
-   "variacion_st": 11.4,
-   "ppm": 155,
-   "silencio_pct": 16,
+   "tono_hz": 115,
+   "f3_hz": 2656,
+   "variacion_st": 9.7,
+   "ppm": 142,
+   "silencio_pct": 13,
    "fallos_pct": 67,
-   "energia_var_db": 13.4
+   "energia_var_db": 12.9
   },
   {
    "t": "Aquí huele a pizza.",
-   "parecido": 0.94,
+   "parecido": 0.95,
    "intentos": 1,
-   "tono_hz": 248,
-   "f3_hz": 2968,
-   "variacion_st": 8.4,
-   "ppm": 209,
-   "silencio_pct": 23,
+   "tono_hz": 144,
+   "f3_hz": 2762,
+   "variacion_st": 13.4,
+   "ppm": 211,
+   "silencio_pct": 25,
    "fallos_pct": 0,
-   "energia_var_db": 15.0
+   "energia_var_db": 16.9
   },
   {
    "t": "Circulen, no hay nada que ver.",
-   "parecido": 0.93,
-   "intentos": 2,
-   "tono_hz": 284,
-   "f3_hz": 2928,
-   "variacion_st": 12.4,
-   "ppm": 188,
-   "silencio_pct": 22,
+   "parecido": 0.95,
+   "intentos": 1,
+   "tono_hz": 119,
+   "f3_hz": 2560,
+   "variacion_st": 10.5,
+   "ppm": 187,
+   "silencio_pct": 26,
    "fallos_pct": 0,
-   "energia_var_db": 15.1
+   "energia_var_db": 13.5
   }
  ]
 }
