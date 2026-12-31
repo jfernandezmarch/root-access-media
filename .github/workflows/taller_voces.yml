@@ -15,8 +15,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts soundfile librosa faster-whisper "setuptools<81"
-          pip install -q webrtcvad-wheels && pip install -q --no-deps resemblyzer
+          pip install -q qwen-tts soundfile librosa faster-whisper
       - run: python voces/taller.py ${{ matrix.k }}
       - run: |
           for f in voces/*/muestra.wav; do [ -f "$f" ] && ffmpeg -v error -y -i $f -af loudnorm=I=-16 -ar 44100 -b:a 160k ${f%.wav}.mp3 && rm $f; done

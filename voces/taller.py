@@ -57,15 +57,18 @@ def mide(x, sr, texto, wh):
 if __name__ == "__main__":
     from faster_whisper import WhisperModel
     from qwen_tts import Qwen3TTSModel
-    from resemblyzer import VoiceEncoder
-    i = int(sys.argv[1]); idv, uso, (h0, h1), desc, ref, frases = V[i]; d = Path(__file__).parent / idv; d.mkdir(exist_ok=True); torch.set_num_threads(4); wh = WhisperModel("small", device="cpu", compute_type="int8"); enc = VoiceEncoder("cpu", verbose=False)
+    from transformers import AutoFeatureExtractor, WavLMForXVector
+    i = int(sys.argv[1]); idv, uso, (h0, h1), desc, ref, frases = V[i]; d = Path(__file__).parent / idv; d.mkdir(exist_ok=True); torch.set_num_threads(4); wh = WhisperModel("small", device="cpu", compute_type="int8"); fe = AutoFeatureExtractor.from_pretrained("microsoft/wavlm-base-plus-sv"); wl = WavLMForXVector.from_pretrained("microsoft/wavlm-base-plus-sv").eval()
+    def huella(y):
+        with torch.no_grad(): e = wl(**fe(y, sampling_rate=16000, return_tensors="pt")).embeddings[0]
+        return (e / e.norm()).numpy()
     carga = lambda n: Qwen3TTSModel.from_pretrained(f"Qwen/Qwen3-TTS-12Hz-1.7B-{n}", device_map="cpu", dtype=torch.float32)
     m = carga("VoiceDesign"); tomas = []
     for s in (3, 17, 42):
         torch.manual_seed(s * 100 + i); w, sr = m.generate_voice_design(text=ref, language="Spanish", instruct=desc + E); x = np.asarray(w[0], np.float32); k = mide(aprieta(x, sr), sr, ref, wh)
         nota = 3 * k["fallos_pct"] + max(0, h0 - k["tono_hz"], k["tono_hz"] - h1) * .5 - 2.5 * min(k["variacion_st"], 14) - .08 * min(k["ppm"], 230); tomas.append((nota, s, x, k)); print(idv, s, k, round(nota, 1), flush=True)
-    tomas.sort(key=lambda t: t[0]); _, sem, x, k = tomas[0]; del m; gc.collect(); x = x / max(1e-5, np.abs(x).max()) * .9; sf.write(d / "ref.wav", x, sr); base = enc.embed_utterance(librosa.resample(x, orig_sr=sr, target_sr=16000))
+    tomas.sort(key=lambda t: t[0]); _, sem, x, k = tomas[0]; del m; gc.collect(); x = x / max(1e-5, np.abs(x).max()) * .9; sf.write(d / "ref.wav", x, sr); base = huella(librosa.resample(x, orig_sr=sr, target_sr=16000))
     m = carga("Base"); pr = m.create_voice_clone_prompt(ref_audio=(x, sr), ref_text=ref); trozos, fichas = [aprieta(x, sr)], []
     for j, t in enumerate(frases):
-        torch.manual_seed(900 + j); w, sr2 = m.generate_voice_clone(text=t, language="Spanish", voice_clone_prompt=pr); y = np.asarray(w[0], np.float32); y = aprieta(y / max(1e-5, np.abs(y).max()) * .9, sr2); sim = float(np.dot(base, enc.embed_utterance(librosa.resample(y, orig_sr=sr2, target_sr=16000)))); q = mide(y, sr2, t, wh); fichas.append({"t": t, "parecido": round(sim, 2), **q}); print("  ", fichas[-1], flush=True); trozos += [np.zeros(int(.35 * sr2), np.float32), y]
+        torch.manual_seed(900 + j); w, sr2 = m.generate_voice_clone(text=t, language="Spanish", voice_clone_prompt=pr); y = np.asarray(w[0], np.float32); y = aprieta(y / max(1e-5, np.abs(y).max()) * .9, sr2); sim = float(np.dot(base, huella(librosa.resample(y, orig_sr=sr2, target_sr=16000)))); q = mide(y, sr2, t, wh); fichas.append({"t": t, "parecido": round(sim, 2), **q}); print("  ", fichas[-1], flush=True); trozos += [np.zeros(int(.35 * sr2), np.float32), y]
     sf.write(d / "muestra.wav", np.concatenate(trozos), sr); (d / "ficha.json").write_text(json.dumps({"id": idv, "uso": uso, "descripcion": desc + E, "ref_texto": ref, "semilla": sem * 100 + i, "medidas": k, "frases": fichas}, ensure_ascii=False, indent=1), encoding="utf-8")
