@@ -1,0 +1,34 @@
+{
+ "id": "villano",
+ "descripcion": "A 48-year-old man with a soft, deep, very polite voice, calm and smiling, quietly menacing, native speaker of Castilian Spanish from Spain, Madrid accent, natural film acting, real spontaneous emotion, close studio microphone",
+ "ref_texto": "Tranquilo, chaval. Nadie te va a hacer daño. Es solo que cerramos a las seis. Y son las seis y un minuto. Mañana abrimos a las nueve.",
+ "semilla": 122,
+ "medidas": {
+  "natural": 3.4,
+  "zeta_pct": 100,
+  "tono_hz": 141,
+  "f3_hz": 2942,
+  "variacion_st": 9.0,
+  "ppm": 225,
+  "silencio_pct": 15,
+  "fallos_pct": 11,
+  "energia_var_db": 10.9
+ },
+ "frases": [
+  {
+   "i": 4,
+   "t": "Buenas noches. Solo vengo a devolverlas.",
+   "modo": "fiel",
+   "parecido": 0.96,
+   "natural": 3.53,
+   "zeta_pct": null,
+   "tono_hz": 132,
+   "f3_hz": 3022,
+   "variacion_st": 12.4,
+   "ppm": 156,
+   "silencio_pct": 13,
+   "fallos_pct": 0,
+   "energia_var_db": 17.2
+  }
+ ]
+}
