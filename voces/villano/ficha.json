@@ -1,0 +1,57 @@
+{
+ "id": "villano",
+ "uso": "Personaje: villano tranquilo",
+ "descripcion": "Hombre de unos 50 años, voz grave, suave y muy educada, tranquila, que da miedo precisamente porque no se altera. Habla despacio. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "Tranquilo, muchacho. Nadie te va a hacer daño. Solo cerramos a las seis. Y son las seis y un minuto.",
+ "semilla": 4208,
+ "medidas": {
+  "tono_hz": 93,
+  "variacion_st": 8.4,
+  "ppm": 187,
+  "silencio_pct": 16,
+  "fallos_pct": 0,
+  "energia_var_db": 15.2
+ },
+ "frases": [
+  {
+   "t": "Mañana abrimos a las nueve.",
+   "parecido": 0.97,
+   "tono_hz": 98,
+   "variacion_st": 8.4,
+   "ppm": 195,
+   "silencio_pct": 6,
+   "fallos_pct": 20,
+   "energia_var_db": 12.1
+  },
+  {
+   "t": "Firma aquí.",
+   "parecido": 0.86,
+   "tono_hz": 81,
+   "variacion_st": 9.2,
+   "ppm": 185,
+   "silencio_pct": 26,
+   "fallos_pct": 50,
+   "energia_var_db": 18.6
+  },
+  {
+   "t": "Qué curioso. Este sofá… está caliente.",
+   "parecido": 0.97,
+   "tono_hz": 93,
+   "variacion_st": 9.4,
+   "ppm": 133,
+   "silencio_pct": 24,
+   "fallos_pct": 0,
+   "energia_var_db": 15.0
+  },
+  {
+   "t": "Te estaba esperando.",
+   "parecido": 0.94,
+   "tono_hz": 80,
+   "variacion_st": 3.5,
+   "ppm": 162,
+   "silencio_pct": 17,
+   "fallos_pct": 0,
+   "energia_var_db": 10.2
+  }
+ ]
+}
