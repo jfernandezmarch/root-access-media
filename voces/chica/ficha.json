@@ -1,66 +1,66 @@
 {
  "id": "chica",
  "uso": "Narradora joven, en primera persona, y protagonista",
- "descripcion": "Chica de 22 años, voz clara con un punto ronco. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Cuenta lo que le está pasando ahora mismo, con urgencia, rápido y seguido, con muchas subidas y bajadas. Español de España, acento castellano, dicción clara.",
- "ref_texto": "En mi colegio hay una norma: si suena la campana y sigues en el pasillo, el pasillo se te queda. ¡Y faltaban diez segundos! Corrí hacia la puerta. Cerrada. ¿Quién la había cerrado?",
- "semilla": 1713,
+ "descripcion": "Mujer joven de 26 años, voz media tirando a grave, cálida y con un punto ronco. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Cuenta lo que le está pasando ahora mismo, con urgencia, rápido y seguido, con muchas subidas y bajadas, sin chillar. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "En mi colegio hay una norma: si suena la campana y sigues en el pasillo, el pasillo se te queda. Y faltaban diez segundos. Corrí hacia la puerta. Cerrada. ¿Quién la había cerrado?",
+ "semilla": 8813,
  "medidas": {
-  "tono_hz": 310,
-  "f3_hz": 3095,
-  "variacion_st": 10.2,
-  "ppm": 186,
-  "silencio_pct": 26,
+  "tono_hz": 182,
+  "f3_hz": 2478,
+  "variacion_st": 16.6,
+  "ppm": 168,
+  "silencio_pct": 17,
   "fallos_pct": 6,
-  "energia_var_db": 17.0
+  "energia_var_db": 15.6
  },
  "frases": [
   {
    "t": "¡Ábrenos! ¡Aquí casi no hay aire!",
-   "parecido": 0.97,
+   "parecido": 0.87,
    "intentos": 1,
-   "tono_hz": 390,
-   "f3_hz": 2998,
-   "variacion_st": 8.4,
-   "ppm": 172,
-   "silencio_pct": 22,
+   "tono_hz": 283,
+   "f3_hz": 2610,
+   "variacion_st": 10.8,
+   "ppm": 151,
+   "silencio_pct": 17,
    "fallos_pct": 0,
-   "energia_var_db": 14.7
+   "energia_var_db": 12.6
   },
   {
    "t": "Le pegué a la puerta con los dos puños.",
    "parecido": 0.93,
    "intentos": 1,
-   "tono_hz": 303,
-   "f3_hz": 3025,
-   "variacion_st": 5.5,
-   "ppm": 284,
-   "silencio_pct": 25,
+   "tono_hz": 188,
+   "f3_hz": 2526,
+   "variacion_st": 12.8,
+   "ppm": 230,
+   "silencio_pct": 19,
    "fallos_pct": 0,
-   "energia_var_db": 14.6
+   "energia_var_db": 13.6
   },
   {
    "t": "Y entonces lo entendí todo.",
-   "parecido": 0.9,
+   "parecido": 0.91,
    "intentos": 1,
-   "tono_hz": 298,
-   "f3_hz": 2459,
-   "variacion_st": 5.6,
-   "ppm": 190,
-   "silencio_pct": 25,
+   "tono_hz": 206,
+   "f3_hz": 2646,
+   "variacion_st": 8.1,
+   "ppm": 168,
+   "silencio_pct": 13,
    "fallos_pct": 0,
-   "energia_var_db": 12.4
+   "energia_var_db": 12.8
   },
   {
    "t": "No estábamos solos.",
-   "parecido": 0.89,
-   "intentos": 3,
-   "tono_hz": 389,
-   "f3_hz": 2618,
-   "variacion_st": 4.7,
-   "ppm": 148,
-   "silencio_pct": 16,
+   "parecido": 0.9,
+   "intentos": 1,
+   "tono_hz": 248,
+   "f3_hz": 2614,
+   "variacion_st": 5.0,
+   "ppm": 123,
+   "silencio_pct": 12,
    "fallos_pct": 0,
-   "energia_var_db": 19.5
+   "energia_var_db": 18.1
   }
  ]
 }
