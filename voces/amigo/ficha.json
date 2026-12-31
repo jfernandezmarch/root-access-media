@@ -1,0 +1,66 @@
+{
+ "id": "amigo",
+ "uso": "Personaje: mejor amigo (20 años)",
+ "descripcion": "Chico de 20 años, voz masculina natural, cercana y con mucha chispa. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. El mejor amigo que se mete en líos: se ríe, se asusta y chilla sin perder la voz de chico. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "Tío, tío, tío. Escúchame. No te gires. Hay uno detrás de ti. ¡Que no te gires! Vale, a la de tres corremos. Uno… ¡Corre, corre!",
+ "semilla": 4212,
+ "medidas": {
+  "tono_hz": 198,
+  "f3_hz": 2829,
+  "variacion_st": 16.8,
+  "ppm": 159,
+  "silencio_pct": 25,
+  "fallos_pct": 0,
+  "energia_var_db": 13.7
+ },
+ "frases": [
+  {
+   "t": "¡Tío, que esto va en serio!",
+   "parecido": 0.93,
+   "intentos": 1,
+   "tono_hz": 217,
+   "f3_hz": 2806,
+   "variacion_st": 15.5,
+   "ppm": 240,
+   "silencio_pct": 19,
+   "fallos_pct": 0,
+   "energia_var_db": 13.4
+  },
+  {
+   "t": "Te juro que yo la cerré.",
+   "parecido": 0.91,
+   "intentos": 1,
+   "tono_hz": 263,
+   "f3_hz": 2786,
+   "variacion_st": 6.9,
+   "ppm": 298,
+   "silencio_pct": 12,
+   "fallos_pct": 0,
+   "energia_var_db": 14.8
+  },
+  {
+   "t": "No me mires así.",
+   "parecido": 0.87,
+   "intentos": 4,
+   "tono_hz": 308,
+   "f3_hz": 3016,
+   "variacion_st": 5.4,
+   "ppm": 238,
+   "silencio_pct": 11,
+   "fallos_pct": 0,
+   "energia_var_db": 8.4
+  },
+  {
+   "t": "¿Y ahora qué hacemos?",
+   "parecido": 0.85,
+   "intentos": 1,
+   "tono_hz": 321,
+   "f3_hz": 2872,
+   "variacion_st": 8.9,
+   "ppm": 214,
+   "silencio_pct": 13,
+   "fallos_pct": 0,
+   "energia_var_db": 17.9
+  }
+ ]
+}
