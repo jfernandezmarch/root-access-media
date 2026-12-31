@@ -1,5 +1,5 @@
 """Taller 2: VoxCPM2 (Apache 2.0, 48 kHz). Voces INVENTADAS por descripción; no se clona a nadie.
-Elige las tomas por NATURALIDAD (UTMOS, nota de oyentes de 1 a 5), no solo por el tono. python voces2/taller2.py <personaje>|liston"""
+Elige por acento de España (zetas), vida (recorrido del tono) y limpieza. UTMOS solo como suelo: castiga las voces actuadas (ElevenLabs saca 1,9-3,5). python voces2/taller2.py <personaje>|liston"""
 import json, subprocess, sys, time, urllib.request, numpy as np, soundfile as sf, torch, librosa
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1] / "voces")); import taller as T
@@ -94,7 +94,7 @@ if __name__ == "__main__":
     def di(texto, sem, **k):
         torch.manual_seed(sem); x = np.asarray(m.generate(text=texto, cfg_value=k.pop("cfg", 2.0), inference_timesteps=16, max_len=600, retry_badcase_max_times=2, **k), np.float32); return suave(x / max(1e-5, float(np.abs(x).max())) * .9, sr)
     def nota(q, con_tono=True):
-        z = q["zeta_pct"]; return 10 * q["natural"] - 1.2 * max(0, q["fallos_pct"] - 8) + .8 * min(15, q["variacion_st"]) - (0 if z is None else .15 * (100 - z)) - (.25 * max(0, h0 - q["tono_hz"], q["tono_hz"] - h1) if con_tono else 0)
+        z = q["zeta_pct"]; return 4 * min(3.6, q["natural"]) - 1.2 * max(0, q["fallos_pct"] - 8) + 1.2 * min(16, q["variacion_st"]) - (0 if z is None else .25 * (100 - z)) - (.25 * max(0, h0 - q["tono_hz"], q["tono_hz"] - h1) if con_tono else 0)
     tomas = []
     for s in range(8):
         x = di(f"({desc}{SP}{ACT}){ref}", 11 + 37 * s, cfg=2.0 if s % 2 else 2.5); q = ficha(x, sr, ref, wh); tomas.append((nota(q), s, x, q)); print(quien, s, round(nota(q), 1), q, round(time.time() - t0), flush=True)
