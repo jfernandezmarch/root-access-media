@@ -1,61 +1,66 @@
 {
  "id": "chico",
  "uso": "Narrador de Shorts de bloques, en primera persona",
- "descripcion": "Voz masculina de un hombre joven de 24 años, de tono medio-grave, nada infantil ni aguda. Narra con urgencia y emoción, como si le estuviera pasando ahora mismo, sin gritar. Habla rápido y seguido, con subidas y bajadas de tono. Español de España, acento castellano, dicción clara.",
+ "descripcion": "Hombre joven de 25 años, voz natural de chico, medio-grave. Actuación creíble, con emoción de verdad: cuenta lo que le está pasando ahora mismo, rápido y seguido, con muchísimas subidas y bajadas de tono, casi se ríe, casi se asusta. Nunca plano, nunca de locutor. Español de España, acento castellano, dicción clara.",
  "ref_texto": "En mi pueblo, para salir de casa tienes que esconderte de tu propia sombra. Si te toca, desapareces. ¡Y hoy hace muchísimo sol! Corrí. No miré atrás. ¡Error!",
- "semilla": 1700,
+ "semilla": 4200,
  "medidas": {
-  "tono_hz": 156,
-  "variacion_st": 8.4,
-  "ppm": 199,
-  "silencio_pct": 22,
-  "fallos_pct": 0,
-  "energia_var_db": 13.2
+  "tono_hz": 119,
+  "f3_hz": 2674,
+  "variacion_st": 16.2,
+  "ppm": 187,
+  "silencio_pct": 25,
+  "fallos_pct": 4,
+  "energia_var_db": 19.1
  },
  "frases": [
   {
    "t": "¡Corre, corre, que viene!",
-   "parecido": 0.95,
+   "parecido": 0.9,
    "intentos": 1,
-   "tono_hz": 206,
-   "variacion_st": 6.8,
-   "ppm": 209,
-   "silencio_pct": 19,
+   "tono_hz": 308,
+   "f3_hz": 2685,
+   "variacion_st": 7.8,
+   "ppm": 198,
+   "silencio_pct": 16,
    "fallos_pct": 0,
-   "energia_var_db": 11.4
+   "energia_var_db": 12.5
   },
   {
    "t": "Y entonces me di cuenta de una cosa: la puerta llevaba abierta toda la noche.",
    "parecido": 0.97,
    "intentos": 1,
-   "tono_hz": 171,
-   "variacion_st": 5.8,
-   "ppm": 235,
-   "silencio_pct": 17,
+   "tono_hz": 136,
+   "f3_hz": 2729,
+   "variacion_st": 6.9,
+   "ppm": 225,
+   "silencio_pct": 19,
    "fallos_pct": 0,
-   "energia_var_db": 11.9
+   "energia_var_db": 15.1
   },
   {
    "t": "No se lo dije a nadie. Me daba vergüenza.",
-   "parecido": 0.97,
+   "parecido": 0.96,
    "intentos": 1,
-   "tono_hz": 187,
-   "variacion_st": 8.6,
-   "ppm": 274,
-   "silencio_pct": 15,
+   "tono_hz": 172,
+   "f3_hz": 2727,
+   "variacion_st": 9.8,
+   "ppm": 236,
+   "silencio_pct": 12,
    "fallos_pct": 0,
-   "energia_var_db": 13.0
+   "energia_var_db": 15.3
   },
   {
    "t": "¿Pero tú de qué parte estás?",
-   "parecido": 0.96,
+   "parecido": 0.88,
    "intentos": 1,
-   "tono_hz": 235,
-   "variacion_st": 8.0,
-   "ppm": 288,
-   "silencio_pct": 28,
+   "tono_hz": 273,
+   "f3_hz": 2775,
+   "variacion_st": 9.0,
+   "ppm": 300,
+   "silencio_pct": 29,
    "fallos_pct": 0,
-   "energia_var_db": 16.4
+   "energia_var_db": 19.9
   }
  ]
 }
