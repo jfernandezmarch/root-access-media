@@ -1,0 +1,57 @@
+{
+ "id": "nina",
+ "uso": "Personaje: niña lista",
+ "descripcion": "Voz de personaje de animación: niña de unos 7 años, aguda, dulce y mandona, muy segura de sí misma. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "Eso está mal hecho. Dame, que lo hago yo. ¿Ves? Si es que no escuchas. ¡Y ahora ponlo todo donde estaba!",
+ "semilla": 305,
+ "medidas": {
+  "tono_hz": 356,
+  "variacion_st": 13.0,
+  "ppm": 225,
+  "silencio_pct": 32,
+  "fallos_pct": 5,
+  "energia_var_db": 12.0
+ },
+ "frases": [
+  {
+   "t": "¡Los colecciona!",
+   "parecido": 0.95,
+   "tono_hz": 371,
+   "variacion_st": 6.8,
+   "ppm": 117,
+   "silencio_pct": 29,
+   "fallos_pct": 0,
+   "energia_var_db": 15.8
+  },
+  {
+   "t": "Me debes un monstruo.",
+   "parecido": 0.92,
+   "tono_hz": 332,
+   "variacion_st": 12.4,
+   "ppm": 207,
+   "silencio_pct": 23,
+   "fallos_pct": 0,
+   "energia_var_db": 12.6
+  },
+  {
+   "t": "¡No toques eso!",
+   "parecido": 0.94,
+   "tono_hz": 334,
+   "variacion_st": 7.6,
+   "ppm": 189,
+   "silencio_pct": 37,
+   "fallos_pct": 100,
+   "energia_var_db": 14.7
+  },
+  {
+   "t": "Se llama Toc Toc.",
+   "parecido": 0.95,
+   "tono_hz": 331,
+   "variacion_st": 5.1,
+   "ppm": 190,
+   "silencio_pct": 40,
+   "fallos_pct": 50,
+   "energia_var_db": 15.1
+  }
+ ]
+}
