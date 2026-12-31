@@ -1,0 +1,28 @@
+{
+ "id": "villano",
+ "base": "voces2",
+ "frases": [
+  {
+   "i": 3,
+   "t": "Buenas noches. Solo vengo a devolverlas.",
+   "nota": 18.0,
+   "natural": 3.45,
+   "zeta_pct": null,
+   "tono_hz": 147,
+   "f3_hz": 2971,
+   "variacion_st": 12.8,
+   "ppm": 150,
+   "silencio_pct": 14,
+   "fallos_pct": 0,
+   "energia_var_db": 17.4,
+   "e": {
+    "sil": 3.85,
+    "mov": 19.2,
+    "alto": 2.1,
+    "pico_var": 0.3,
+    "brillo": -11.3,
+    "hz": 157.0
+   }
+  }
+ ]
+}
