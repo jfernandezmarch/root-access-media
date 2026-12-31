@@ -1,61 +1,66 @@
 {
  "id": "nino",
- "uso": "Personaje: niño travieso",
- "descripcion": "Voz de personaje de animación: niño de unos 8 años, aguda, traviesa, gritona y muy expresiva. Habla rápido. Español de España, acento castellano, dicción clara.",
- "ref_texto": "¡Yo no he sido! Bueno, sí. ¡Pero ha sido sin querer! ¿Se lo vas a decir a mamá? ¡No se lo digas a mamá!",
- "semilla": 304,
+ "uso": "Personaje: hermano pequeño (13 años)",
+ "descripcion": "Chico adolescente de 14 años con la voz ya cambiando, algo ronca. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Está asustado e intenta disimularlo; habla rápido y atropellado. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "Vale, no te enfades. Que he abierto la puerta. ¡Solo un segundo! ¿Y cómo iba yo a saber que estaba detrás? ¡Haz algo, por favor, que ya está en la escalera!",
+ "semilla": 12004,
  "medidas": {
-  "tono_hz": 449,
-  "variacion_st": 10.9,
-  "ppm": 185,
-  "silencio_pct": 20,
+  "tono_hz": 314,
+  "f3_hz": 3034,
+  "variacion_st": 11.2,
+  "ppm": 219,
+  "silencio_pct": 29,
   "fallos_pct": 0,
-  "energia_var_db": 12.0
+  "energia_var_db": 15.7
  },
  "frases": [
   {
-   "t": "¡Haz algo!",
-   "parecido": 0.72,
+   "t": "¡Que viene, que viene!",
+   "parecido": 0.88,
    "intentos": 1,
-   "tono_hz": 465,
-   "variacion_st": 13.0,
-   "ppm": 129,
-   "silencio_pct": 24,
-   "fallos_pct": 100,
-   "energia_var_db": 17.9
-  },
-  {
-   "t": "¡Que me caigo, que me caigo!",
-   "parecido": 0.91,
-   "intentos": 1,
-   "tono_hz": 384,
-   "variacion_st": 10.9,
-   "ppm": 137,
+   "tono_hz": 412,
+   "f3_hz": 2873,
+   "variacion_st": 10.2,
+   "ppm": 202,
    "silencio_pct": 24,
    "fallos_pct": 0,
-   "energia_var_db": 15.3
+   "energia_var_db": 12.8
   },
   {
-   "t": "Yo solo quería mi dibujo.",
-   "parecido": 0.93,
-   "intentos": 1,
-   "tono_hz": 342,
-   "variacion_st": 10.4,
-   "ppm": 178,
-   "silencio_pct": 20,
-   "fallos_pct": 0,
-   "energia_var_db": 16.1
-  },
-  {
-   "t": "¿Y si es el cartero?",
+   "t": "Ahora nos abre, ¿verdad?",
    "parecido": 0.92,
    "intentos": 1,
-   "tono_hz": 386,
-   "variacion_st": 8.9,
-   "ppm": 205,
-   "silencio_pct": 30,
+   "tono_hz": 407,
+   "f3_hz": 2427,
+   "variacion_st": 12.5,
+   "ppm": 192,
+   "silencio_pct": 13,
    "fallos_pct": 0,
-   "energia_var_db": 10.1
+   "energia_var_db": 11.2
+  },
+  {
+   "t": "Yo no he sido. Bueno, sí.",
+   "parecido": 0.86,
+   "intentos": 2,
+   "tono_hz": 369,
+   "f3_hz": 2965,
+   "variacion_st": 13.2,
+   "ppm": 191,
+   "silencio_pct": 33,
+   "fallos_pct": 0,
+   "energia_var_db": 15.2
+  },
+  {
+   "t": "¿Y si no es el cartero?",
+   "parecido": 0.96,
+   "intentos": 1,
+   "tono_hz": 296,
+   "f3_hz": 2938,
+   "variacion_st": 10.1,
+   "ppm": 275,
+   "silencio_pct": 24,
+   "fallos_pct": 0,
+   "energia_var_db": 10.5
   }
  ]
 }
