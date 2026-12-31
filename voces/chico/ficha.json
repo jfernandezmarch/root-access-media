@@ -1,57 +1,61 @@
 {
  "id": "chico",
  "uso": "Narrador de Shorts de bloques, en primera persona",
- "descripcion": "Chico de unos 18 años, voz clara y brillante, muy expresiva, con urgencia, como si le estuviera pasando ahora mismo. Habla rápido, con subidas y bajadas de tono, sin pausas entre frases. Español de España, acento castellano, dicción clara.",
+ "descripcion": "Voz masculina de un hombre joven de 24 años, de tono medio-grave, nada infantil ni aguda. Narra con urgencia y emoción, como si le estuviera pasando ahora mismo, sin gritar. Habla rápido y seguido, con subidas y bajadas de tono. Español de España, acento castellano, dicción clara.",
  "ref_texto": "En mi pueblo, para salir de casa tienes que esconderte de tu propia sombra. Si te toca, desapareces. ¡Y hoy hace muchísimo sol! Corrí. No miré atrás. ¡Error!",
  "semilla": 1700,
  "medidas": {
-  "tono_hz": 286,
-  "variacion_st": 8.8,
-  "ppm": 182,
-  "silencio_pct": 30,
+  "tono_hz": 156,
+  "variacion_st": 8.4,
+  "ppm": 199,
+  "silencio_pct": 22,
   "fallos_pct": 0,
-  "energia_var_db": 15.5
+  "energia_var_db": 13.2
  },
  "frases": [
   {
    "t": "¡Corre, corre, que viene!",
-   "parecido": 0.91,
-   "tono_hz": 316,
-   "variacion_st": 13.5,
-   "ppm": 197,
-   "silencio_pct": 26,
+   "parecido": 0.95,
+   "intentos": 1,
+   "tono_hz": 206,
+   "variacion_st": 6.8,
+   "ppm": 209,
+   "silencio_pct": 19,
    "fallos_pct": 0,
-   "energia_var_db": 16.1
+   "energia_var_db": 11.4
   },
   {
    "t": "Y entonces me di cuenta de una cosa: la puerta llevaba abierta toda la noche.",
-   "parecido": 0.98,
-   "tono_hz": 327,
-   "variacion_st": 7.6,
-   "ppm": 228,
-   "silencio_pct": 20,
+   "parecido": 0.97,
+   "intentos": 1,
+   "tono_hz": 171,
+   "variacion_st": 5.8,
+   "ppm": 235,
+   "silencio_pct": 17,
    "fallos_pct": 0,
-   "energia_var_db": 13.6
+   "energia_var_db": 11.9
   },
   {
    "t": "No se lo dije a nadie. Me daba vergüenza.",
-   "parecido": 0.95,
-   "tono_hz": 317,
-   "variacion_st": 8.7,
-   "ppm": 258,
-   "silencio_pct": 16,
+   "parecido": 0.97,
+   "intentos": 1,
+   "tono_hz": 187,
+   "variacion_st": 8.6,
+   "ppm": 274,
+   "silencio_pct": 15,
    "fallos_pct": 0,
-   "energia_var_db": 14.8
+   "energia_var_db": 13.0
   },
   {
    "t": "¿Pero tú de qué parte estás?",
-   "parecido": 0.92,
-   "tono_hz": 340,
-   "variacion_st": 4.7,
-   "ppm": 308,
-   "silencio_pct": 32,
+   "parecido": 0.96,
+   "intentos": 1,
+   "tono_hz": 235,
+   "variacion_st": 8.0,
+   "ppm": 288,
+   "silencio_pct": 28,
    "fallos_pct": 0,
-   "energia_var_db": 13.5
+   "energia_var_db": 16.4
   }
  ]
 }
