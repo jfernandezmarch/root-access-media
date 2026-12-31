@@ -1,0 +1,57 @@
+{
+ "id": "misterio",
+ "uso": "Narrador de largos: zombis y monstruos",
+ "descripcion": "Hombre de unos 40 años, voz grave y cercana, de misterio, que atrapa. Ritmo ágil, casi en confidencia, y de golpe sube la intensidad. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "Fuera hay trescientos muertos dando vueltas a una rotonda. Tú estás dentro, en pijama, con dos latas de atún. Y esta noche, alguien ha llamado a la puerta.",
+ "semilla": 302,
+ "medidas": {
+  "tono_hz": 133,
+  "variacion_st": 13.2,
+  "ppm": 105,
+  "silencio_pct": 22,
+  "fallos_pct": 0,
+  "energia_var_db": 13.5
+ },
+ "frases": [
+  {
+   "t": "Día cuarenta y siete. Te queda una lata.",
+   "parecido": 0.98,
+   "tono_hz": 135,
+   "variacion_st": 14.5,
+   "ppm": 115,
+   "silencio_pct": 25,
+   "fallos_pct": 38,
+   "energia_var_db": 14.5
+  },
+  {
+   "t": "No hagas ruido. Está justo encima.",
+   "parecido": 0.97,
+   "tono_hz": 118,
+   "variacion_st": 14.3,
+   "ppm": 113,
+   "silencio_pct": 13,
+   "fallos_pct": 0,
+   "energia_var_db": 14.2
+  },
+  {
+   "t": "¡La puerta! ¡Se ha dejado la puerta abierta!",
+   "parecido": 0.94,
+   "tono_hz": 124,
+   "variacion_st": 14.5,
+   "ppm": 144,
+   "silencio_pct": 26,
+   "fallos_pct": 0,
+   "energia_var_db": 15.3
+  },
+  {
+   "t": "Y ese zombi llevaba tu chaqueta.",
+   "parecido": 0.94,
+   "tono_hz": 152,
+   "variacion_st": 13.9,
+   "ppm": 140,
+   "silencio_pct": 16,
+   "fallos_pct": 17,
+   "energia_var_db": 13.5
+  }
+ ]
+}
