@@ -1,0 +1,167 @@
+[
+ {
+  "voz": "chico",
+  "t": "En mi bloque hay una norma: si llaman a la puerta a las tres de la mañana, no se abre, da igual quién sea y da igual lo que te diga. ¡Y mi hermano acaba de abrir!",
+  "tono_hz": 172,
+  "f3_hz": 2687,
+  "variacion_st": 11.2,
+  "ppm": 287,
+  "silencio_pct": 15,
+  "fallos_pct": 3,
+  "energia_var_db": 13.2
+ },
+ {
+  "voz": "nino",
+  "t": "¡Que era el cartero! ¡Te juro que era el cartero!",
+  "tono_hz": 308,
+  "f3_hz": 2689,
+  "variacion_st": 9.8,
+  "ppm": 276,
+  "silencio_pct": 26,
+  "fallos_pct": 0,
+  "energia_var_db": 17.8
+ },
+ {
+  "voz": "abuela",
+  "t": "¿El cartero? ¿A las tres de la madrugada?",
+  "tono_hz": 247,
+  "f3_hz": 2467,
+  "variacion_st": 9.4,
+  "ppm": 198,
+  "silencio_pct": 19,
+  "fallos_pct": 12,
+  "energia_var_db": 12.7
+ },
+ {
+  "voz": "chico",
+  "t": "Cerré de golpe, pero ya había un pie dentro, y el pie llevaba mis zapatillas. Las que perdí el lunes.",
+  "tono_hz": 133,
+  "f3_hz": 2684,
+  "variacion_st": 11.6,
+  "ppm": 233,
+  "silencio_pct": 19,
+  "fallos_pct": 0,
+  "energia_var_db": 17.6
+ },
+ {
+  "voz": "villano",
+  "t": "Buenas noches. Solo vengo a devolverlas.",
+  "tono_hz": 126,
+  "f3_hz": 2430,
+  "variacion_st": 12.2,
+  "ppm": 135,
+  "silencio_pct": 10,
+  "fallos_pct": 0,
+  "energia_var_db": 16.4
+ },
+ {
+  "voz": "amigo",
+  "t": "¡Tío, tío, tío, que se está metiendo! ¡Empuja!",
+  "tono_hz": 232,
+  "f3_hz": 2758,
+  "variacion_st": 13.4,
+  "ppm": 167,
+  "silencio_pct": 23,
+  "fallos_pct": 0,
+  "energia_var_db": 12.3
+ },
+ {
+  "voz": "chico",
+  "t": "Empujamos los tres, pero la puerta se doblaba, así que salimos por la ventana y subimos corriendo a casa de la vecina.",
+  "tono_hz": 115,
+  "f3_hz": 2713,
+  "variacion_st": 8.5,
+  "ppm": 226,
+  "silencio_pct": 16,
+  "fallos_pct": 0,
+  "energia_var_db": 15.6
+ },
+ {
+  "voz": "vecina",
+  "t": "Yo no digo nada, ¿eh? Pero ese señor lleva una semana viviendo en vuestro armario.",
+  "tono_hz": 213,
+  "f3_hz": 2770,
+  "variacion_st": 10.8,
+  "ppm": 221,
+  "silencio_pct": 11,
+  "fallos_pct": 0,
+  "energia_var_db": 12.6
+ },
+ {
+  "voz": "nino",
+  "t": "¿En cuál?",
+  "tono_hz": 247,
+  "f3_hz": 3238,
+  "variacion_st": 5.0,
+  "ppm": 240,
+  "silencio_pct": 36,
+  "fallos_pct": 0,
+  "energia_var_db": 12.4
+ },
+ {
+  "voz": "vecina",
+  "t": "En el tuyo, cariño.",
+  "tono_hz": 187,
+  "f3_hz": 3005,
+  "variacion_st": 8.6,
+  "ppm": 189,
+  "silencio_pct": 21,
+  "fallos_pct": 0,
+  "energia_var_db": 14.3
+ },
+ {
+  "voz": "madre",
+  "t": "¡A casa! ¡Todos! ¡Y al próximo que abra una puerta, lo castigo hasta los cuarenta!",
+  "tono_hz": 203,
+  "f3_hz": 2618,
+  "variacion_st": 9.5,
+  "ppm": 187,
+  "silencio_pct": 22,
+  "fallos_pct": 7,
+  "energia_var_db": 15.2
+ },
+ {
+  "voz": "chico",
+  "t": "Mi madre entró la primera. Sin mirar. Sin miedo. Y entonces me sonó el móvil.",
+  "tono_hz": 137,
+  "f3_hz": 2678,
+  "variacion_st": 11.9,
+  "ppm": 223,
+  "silencio_pct": 15,
+  "fallos_pct": 0,
+  "energia_var_db": 13.6
+ },
+ {
+  "voz": "madre",
+  "t": "Cariño, salgo ahora de trabajar. ¿Habéis cenado?",
+  "tono_hz": 162,
+  "f3_hz": 2648,
+  "variacion_st": 10.2,
+  "ppm": 164,
+  "silencio_pct": 12,
+  "fallos_pct": 0,
+  "energia_var_db": 13.1
+ },
+ {
+  "voz": "chico",
+  "t": "Miré a la otra. ¡Estaba sonriendo!",
+  "tono_hz": 322,
+  "f3_hz": 2709,
+  "variacion_st": 11.3,
+  "ppm": 194,
+  "silencio_pct": 18,
+  "fallos_pct": 0,
+  "energia_var_db": 12.7
+ },
+ {
+  "voz": "nina",
+  "t": "Os lo dije. Esa no es mamá.",
+  "tono_hz": 248,
+  "f3_hz": 3232,
+  "variacion_st": 11.0,
+  "ppm": 250,
+  "silencio_pct": 15,
+  "fallos_pct": 0,
+  "energia_var_db": 15.9
+ }
+]
