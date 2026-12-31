@@ -7,16 +7,17 @@ D = Path(__file__).parent; SP = ", native speaker of Castilian Spanish from Spai
 ACT = ", natural film acting, real spontaneous emotion, close studio microphone"
 # id: (tono min, tono max, quién es, frase de base)
 P = {
-"chico": (105, 175, "A 25-year-old man with a natural medium-low voice, telling a friend something crazy that just happened, fast and lively", "En mi pueblo, para salir de casa tienes que esconderte de tu propia sombra. Si te toca, desapareces. Y hoy hace muchísimo sol. Corrí hasta la plaza sin mirar atrás, y entonces me acordé: las llaves."),
-"amigo": (110, 190, "A 21-year-old man with a bright, slightly hoarse voice, playful, nervous", "Tío, escúchame, no te gires. Hay alguien detrás de ti. Vale, a la de tres corremos. Yo es que hoy no traía zapatillas para esto, te lo juro."),
+"chico": (105, 175, "A 25-year-old man with a natural medium-low voice, telling a friend something crazy that just happened, fast and lively", "En mi pueblo, para salir de casa tienes que esconderte de tu propia sombra. Si te toca, desapareces. Y hoy hace muchísimo sol. Corrí hasta la plaza sin mirar atrás, y entonces me acordé de una cosa: las llaves. Estaban dentro. Con la sombra."),
+"amigo": (110, 190, "A 21-year-old man with a bright, slightly hoarse voice, playful, nervous", "Tío, escúchame, no te gires. Hay alguien detrás de ti. Vale, a la de tres corremos. Yo es que hoy no traía zapatillas para esto, te lo juro. ¿Qué hacemos? ¿Hacemos algo?"),
 "nino": (150, 260, "A 15-year-old teenage boy whose voice has recently broken, slightly raspy, nervous", "Vale, no te enfades. Que he abierto la puerta. Solo un segundo. ¿Y cómo iba yo a saber que estaba detrás? Haz algo, que ya está en la cocina."),
-"nina": (175, 265, "A 17-year-old girl with a dry, sarcastic, medium voice, confident", "Os lo dije. Tres veces. ¿Y qué hicisteis? Abrir la puerta. Genial. Ahora escuchadme bien, porque no lo voy a repetir. ¿Quién ha apagado la luz?"),
-"madre": (155, 235, "A 45-year-old woman with a warm, full, slightly husky voice, a mother with strong character about to lose her patience", "¿Dónde estabas? No, no me lo cuentes. Mírame a la cara. ¿Has abierto la puerta? Te dije que no la abrieras. Coge a tu hermano y no mires atrás."),
-"abuela": (130, 225, "A 75-year-old woman with a deep, cracked, authoritative voice, dry humour, afraid of nothing", "A las tres no se abre. ¿El cartero? ¿A las tres de la madrugada? Mira, hijo, yo he enterrado a cuatro monstruos en ese jardín. Y ponte la chaqueta."),
-"vecina": (155, 245, "A 58-year-old woman, gossipy neighbour, slightly hoarse voice, talking fast in confidence", "Yo no digo nada, ¿eh? Pero en esa casa entran cuatro y salen tres. Todas las noches. ¿Y sabes qué es lo peor? Que el cuarto me saluda."),
+"nina": (175, 265, "A 17-year-old girl with a dry, sarcastic, medium voice, confident", "Os lo dije. Tres veces. ¿Y qué hicisteis? Abrir la puerta. Genial. Ahora hacedme caso, porque no lo voy a decir otra vez. ¿Quién ha apagado la luz de la cocina?"),
+"madre": (155, 235, "A 45-year-old woman with a warm, full, slightly husky voice, a mother with strong character about to lose her patience", "¿Dónde estabas? No, no me lo cuentes. Mírame a la cara. ¿Has abierto la puerta? Te lo dije cien veces, que no la abrieras. Coge las zapatillas y no hagas ruido, que ya empieza."),
+"abuela": (130, 225, "A 75-year-old woman with a deep, cracked, authoritative voice, dry humour, afraid of nothing", "A las tres no se abre. ¿El cartero? ¿A las tres de la madrugada? Mira, hijo, yo he enterrado a cinco monstruos detrás del pozo, y ninguno hacía tanto ruido como tú. Cierra, y cena."),
+"vecina": (155, 245, "A 58-year-old woman, gossipy neighbour, slightly hoarse voice, talking fast in confidence", "Yo no digo nada, ¿eh? Pero en esa casa entran cinco y salen tres. Todas las noches, a las doce. ¿Y sabes qué es lo peor? Que el cuarto me saluda desde la terraza y me dice: vecina, qué buena cena."),
 "villano": (80, 140, "A 48-year-old man with a soft, deep, very polite voice, calm and smiling, quietly menacing", "Tranquilo, chaval. Nadie te va a hacer daño. Es solo que cerramos a las seis. Y son las seis y un minuto. Mañana abrimos a las nueve."),
-"jefe": (90, 165, "A 50-year-old man with a powerful, dry baritone voice, a policeman giving orders", "Que nadie se mueva. Tú, el de la planta. ¿Desde cuándo las plantas llevan zapatillas? Contesta. Cerrad las puertas. De aquí no sale nadie."),
+"jefe": (90, 165, "A 50-year-old man with a powerful, dry baritone voice, a policeman giving orders", "Que nadie se mueva. Tú, el de la planta. ¿Desde cuándo las plantas llevan zapatillas? Contesta. Cerrad las puertas. De aquí no sale nadie hasta que aparezcan las doce cervezas."),
 }
+ES = {'chico': 'Hombre de 25 años, voz natural medio-grave, cuenta a un amigo algo increíble que le acaba de pasar, rápido y con vida', 'amigo': 'Chico de 21 años, voz alegre y algo ronca, bromista y nervioso', 'nino': 'Adolescente de 15 años con la voz recién cambiada, algo rasposa, nervioso', 'nina': 'Chica de 17 años, voz media, seca y sarcástica, muy segura', 'madre': 'Mujer de 45 años, voz cálida y con cuerpo, algo ronca, madre con carácter a punto de perder la paciencia', 'abuela': 'Mujer de 75 años, voz grave y rota, con autoridad y humor seco', 'vecina': 'Mujer de 58 años, vecina cotilla, voz algo ronca, habla deprisa y en confidencia', 'villano': 'Hombre de 48 años, voz grave, suave y muy educada, tranquilo, da miedo porque sonríe', 'jefe': 'Hombre de 50 años, voz de barítono, potente y seca, policía dando órdenes'}
 EST = {0: "tense, fast, hooking the listener", 1: "panicking, defending himself", 2: "dry disbelief", 3: "out of breath, scared", 4: "polite, calm, smiling, unsettling", 5: "shouting in panic", 6: "breathless, very fast", 7: "gossiping in a low voice, enjoying it", 8: "terrified", 9: "sweetly, with pity", 10: "furious, shouting orders", 11: "quietly, building suspense", 12: "tired, tender, on the phone", 13: "whispering, horrified", 14: "cold, almost whispering"}
 FON = None
 
@@ -96,17 +97,17 @@ if __name__ == "__main__":
     def nota(q, con_tono=True):
         z = q["zeta_pct"]; return 4 * min(3.6, q["natural"]) - 1.2 * max(0, q["fallos_pct"] - 8) + 1.2 * min(16, q["variacion_st"]) - (0 if z is None else .25 * (100 - z)) - (.25 * max(0, h0 - q["tono_hz"], q["tono_hz"] - h1) if con_tono else 0)
     tomas = []
-    for s in range(8):
-        x = di(f"({desc}{SP}{ACT}){ref}", 11 + 37 * s, cfg=2.0 if s % 2 else 2.5); q = ficha(x, sr, ref, wh); tomas.append((nota(q), s, x, q)); print(quien, s, round(nota(q), 1), q, round(time.time() - t0), flush=True)
+    for s in range(12):
+        x = di((f"({desc}{SP}{ACT})" if s % 2 else f"({ES[quien]}, español de España, acento de Madrid, actuación natural de cine)") + ref, 11 + 37 * s, cfg=2.0); q = ficha(x, sr, ref, wh); tomas.append((nota(q), s, x, q)); print(quien, s, round(nota(q), 1), q, round(time.time() - t0), flush=True)
     tomas.sort(key=lambda z: -z[0]); _, s, x, q = tomas[0]; sf.write(d / "ref.wav", x, sr); base = huella(x, sr); R = {"id": quien, "descripcion": desc + SP + ACT, "ref_texto": ref, "semilla": 11 + 37 * s, "medidas": q, "frases": []}
     g = json.loads((D.parent / "voces" / "escenas" / "puerta.json").read_text())["lineas"]
     for i, (v, t) in enumerate(g):
         if v != quien: continue
         op = []
-        for k in range(5):
-            if k < 3: a = di(f"({EST[i]}){t}", 500 + i + 31 * k, reference_wav_path=str(d / "ref.wav"))
+        for k in range(6):
+            if k < 1: a = di(f"({EST[i]}){t}", 500 + i + 31 * k, reference_wav_path=str(d / "ref.wav"))
             else: a = di(t, 500 + i + 31 * k, reference_wav_path=str(d / "ref.wav"), prompt_wav_path=str(d / "ref.wav"), prompt_text=ref)
             if len(a) < .2 * sr: continue
-            p = ficha(a, sr, t, wh); sim = round(float(np.dot(base, huella(a, sr))), 2); n = nota(p, False) - 60 * max(0, .82 - sim); op.append((n, a, {"i": i, "t": t, "modo": "actuada" if k < 3 else "fiel", "parecido": sim, **p})); print("  ", round(n, 1), op[-1][2], round(time.time() - t0), flush=True)
+            p = ficha(a, sr, t, wh); sim = round(float(np.dot(base, huella(a, sr))), 2); n = nota(p, False) - 60 * max(0, .82 - sim); op.append((n, a, {"i": i, "t": t, "modo": "actuada" if k < 1 else "fiel", "parecido": sim, **p})); print("  ", round(n, 1), op[-1][2], round(time.time() - t0), flush=True)
         op.sort(key=lambda z: -z[0]); sf.write(d / f"{i:02d}.wav", op[0][1], sr); R["frases"].append(op[0][2])
     (d / "ficha.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
