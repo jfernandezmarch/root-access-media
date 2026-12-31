@@ -1,0 +1,57 @@
+{
+ "id": "mapa",
+ "uso": "Presentador de Mapa Vivo",
+ "descripcion": "Hombre de unos 30 años, voz viva y con energía de presentador de concurso, sorprendido por cada dato, muy claro. Ritmo rápido. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "¿Cuántas veces cabe España dentro de Brasil? Escribe tu número ahora, porque casi nadie acierta. ¿Lo tienes? Pues prepárate, que Francia también quiere entrar.",
+ "semilla": 1703,
+ "medidas": {
+  "tono_hz": 289,
+  "variacion_st": 11.1,
+  "ppm": 180,
+  "silencio_pct": 27,
+  "fallos_pct": 0,
+  "energia_var_db": 16.5
+ },
+ "frases": [
+  {
+   "t": "¡Dieciséis! ¡Y todavía sobra sitio!",
+   "parecido": 0.86,
+   "tono_hz": 354,
+   "variacion_st": 12.3,
+   "ppm": 144,
+   "silencio_pct": 25,
+   "fallos_pct": 60,
+   "energia_var_db": 20.6
+  },
+  {
+   "t": "Argentina se queda fuera por solo doce kilómetros.",
+   "parecido": 0.95,
+   "tono_hz": 234,
+   "variacion_st": 7.8,
+   "ppm": 175,
+   "silencio_pct": 17,
+   "fallos_pct": 12,
+   "energia_var_db": 18.3
+  },
+  {
+   "t": "Un momento. Falta Portugal.",
+   "parecido": 0.9,
+   "tono_hz": 323,
+   "variacion_st": 13.2,
+   "ppm": 145,
+   "silencio_pct": 30,
+   "fallos_pct": 0,
+   "energia_var_db": 15.4
+  },
+  {
+   "t": "¿Y quién gana? Mira esto.",
+   "parecido": 0.9,
+   "tono_hz": 365,
+   "variacion_st": 10.4,
+   "ppm": 188,
+   "silencio_pct": 26,
+   "fallos_pct": 0,
+   "energia_var_db": 13.2
+  }
+ ]
+}
