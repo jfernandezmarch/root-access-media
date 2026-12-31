@@ -1,0 +1,28 @@
+{
+ "id": "amigo",
+ "base": "voces2",
+ "frases": [
+  {
+   "i": 4,
+   "t": "¡Tío, que se está metiendo! ¡Empuja, empuja!",
+   "nota": 19.1,
+   "natural": 3.57,
+   "zeta_pct": null,
+   "tono_hz": 234,
+   "f3_hz": 2532,
+   "variacion_st": 18.3,
+   "ppm": 169,
+   "silencio_pct": 20,
+   "fallos_pct": 0,
+   "energia_var_db": 13.8,
+   "e": {
+    "sil": 4.51,
+    "mov": 41.5,
+    "alto": 4.0,
+    "pico_var": 0.9,
+    "brillo": -9.2,
+    "hz": 236.0
+   }
+  }
+ ]
+}
