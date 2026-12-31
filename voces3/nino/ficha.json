@@ -1,0 +1,45 @@
+{
+ "id": "nino",
+ "base": "voces2",
+ "frases": [
+  {
+   "i": 1,
+   "t": "¡Que era el cartero! ¡Te juro que era el cartero!",
+   "nota": 13.4,
+   "natural": 2.84,
+   "zeta_pct": null,
+   "tono_hz": 169,
+   "f3_hz": 2579,
+   "variacion_st": 8.1,
+   "ppm": 294,
+   "silencio_pct": 24,
+   "fallos_pct": 0,
+   "energia_var_db": 13.8,
+   "e": {
+    "sil": 4.03,
+    "mov": 25.2,
+    "alto": 4.3,
+    "pico_var": 0.8,
+    "brillo": -7.5,
+    "hz": 164.0
+   }
+  },
+  {
+   "i": 7,
+   "t": "¿En cuál?",
+   "nota": 9.4,
+   "natural": 3.13,
+   "zeta_pct": null,
+   "tono_hz": 1,
+   "f3_hz": 2671,
+   "variacion_st": 0.0,
+   "ppm": 222,
+   "silencio_pct": 30,
+   "fallos_pct": 0,
+   "energia_var_db": 12.5,
+   "e": {
+    "hz": 0
+   }
+  }
+ ]
+}
