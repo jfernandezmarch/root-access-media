@@ -16,6 +16,7 @@
   {
    "t": "Día cuarenta y siete. Te queda una lata.",
    "parecido": 0.98,
+   "intentos": 1,
    "tono_hz": 135,
    "variacion_st": 14.5,
    "ppm": 115,
@@ -26,6 +27,7 @@
   {
    "t": "No hagas ruido. Está justo encima.",
    "parecido": 0.97,
+   "intentos": 1,
    "tono_hz": 118,
    "variacion_st": 14.3,
    "ppm": 113,
@@ -36,6 +38,7 @@
   {
    "t": "¡La puerta! ¡Se ha dejado la puerta abierta!",
    "parecido": 0.94,
+   "intentos": 1,
    "tono_hz": 124,
    "variacion_st": 14.5,
    "ppm": 144,
@@ -46,6 +49,7 @@
   {
    "t": "Y ese zombi llevaba tu chaqueta.",
    "parecido": 0.94,
+   "intentos": 1,
    "tono_hz": 152,
    "variacion_st": 13.9,
    "ppm": 140,
