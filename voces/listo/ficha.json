@@ -16,6 +16,7 @@
   {
    "t": "Funciona. Durante cuatro segundos.",
    "parecido": 0.93,
+   "intentos": 1,
    "tono_hz": 123,
    "variacion_st": 14.1,
    "ppm": 117,
@@ -26,6 +27,7 @@
   {
    "t": "Así que excavas un túnel hasta la cocina, pero la cocina ya está ocupada.",
    "parecido": 0.95,
+   "intentos": 1,
    "tono_hz": 116,
    "variacion_st": 12.8,
    "ppm": 209,
@@ -36,6 +38,7 @@
   {
    "t": "Nadie sospecha de un sofá que respira.",
    "parecido": 0.95,
+   "intentos": 1,
    "tono_hz": 141,
    "variacion_st": 15.4,
    "ppm": 186,
@@ -46,6 +49,7 @@
   {
    "t": "¿Y quién hay debajo de la cama? Tu suegro.",
    "parecido": 0.94,
+   "intentos": 1,
    "tono_hz": 152,
    "variacion_st": 14.3,
    "ppm": 236,
