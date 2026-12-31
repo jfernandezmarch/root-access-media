@@ -1,0 +1,45 @@
+{
+ "id": "vecina",
+ "base": "voces2",
+ "frases": [
+  {
+   "i": 6,
+   "t": "Yo no digo nada, ¿eh? Pero ese señor lleva una semana viviendo en vuestro armario.",
+   "nota": 17.8,
+   "natural": 3.59,
+   "zeta_pct": null,
+   "tono_hz": 206,
+   "f3_hz": 2926,
+   "variacion_st": 13.8,
+   "ppm": 222,
+   "silencio_pct": 15,
+   "fallos_pct": 7,
+   "energia_var_db": 10.7,
+   "e": {
+    "sil": 3.99,
+    "mov": 24.0,
+    "alto": 4.3,
+    "pico_var": 2.4,
+    "brillo": -12.3,
+    "hz": 213.0
+   }
+  },
+  {
+   "i": 8,
+   "t": "En el tuyo, cariño.",
+   "nota": 19.2,
+   "natural": 3.6,
+   "zeta_pct": null,
+   "tono_hz": 218,
+   "f3_hz": 2916,
+   "variacion_st": 18.0,
+   "ppm": 250,
+   "silencio_pct": 19,
+   "fallos_pct": 0,
+   "energia_var_db": 9.6,
+   "e": {
+    "hz": 0
+   }
+  }
+ ]
+}
