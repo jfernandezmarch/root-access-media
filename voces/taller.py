@@ -60,6 +60,7 @@ if __name__ == "__main__":
     from transformers import AutoFeatureExtractor, WavLMForXVector
     i = int(sys.argv[1]); idv, uso, (h0, h1), desc, ref, frases = V[i]; d = Path(__file__).parent / idv; d.mkdir(exist_ok=True); torch.set_num_threads(4); wh = WhisperModel("small", device="cpu", compute_type="int8"); fe = AutoFeatureExtractor.from_pretrained("microsoft/wavlm-base-plus-sv"); wl = WavLMForXVector.from_pretrained("microsoft/wavlm-base-plus-sv").eval()
     def huella(y):
+        y = np.pad(y, (0, max(0, 16000 - len(y))))      # las tomas de menos de 1 s rompían el medidor
         with torch.no_grad(): e = wl(**fe(y, sampling_rate=16000, return_tensors="pt")).embeddings[0]
         return (e / e.norm()).numpy()
     carga = lambda n: Qwen3TTSModel.from_pretrained(f"Qwen/Qwen3-TTS-12Hz-1.7B-{n}", device_map="cpu", dtype=torch.float32)
