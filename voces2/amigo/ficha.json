@@ -1,0 +1,34 @@
+{
+ "id": "amigo",
+ "descripcion": "A 21-year-old man with a bright, slightly hoarse voice, playful, nervous, native speaker of Castilian Spanish from Spain, Madrid accent, natural film acting, real spontaneous emotion, close studio microphone",
+ "ref_texto": "Tío, escúchame, no te gires. Hay alguien detrás de ti. Vale, a la de tres corremos. Yo es que hoy no traía zapatillas para esto, te lo juro. ¿Qué hacemos? ¿Hacemos algo?",
+ "semilla": 344,
+ "medidas": {
+  "natural": 2.77,
+  "zeta_pct": 100,
+  "tono_hz": 198,
+  "f3_hz": 2551,
+  "variacion_st": 19.7,
+  "ppm": 218,
+  "silencio_pct": 22,
+  "fallos_pct": 0,
+  "energia_var_db": 14.8
+ },
+ "frases": [
+  {
+   "i": 5,
+   "t": "¡Tío, tío, tío, que se está metiendo! ¡Empuja!",
+   "modo": "fiel",
+   "parecido": 0.97,
+   "natural": 3.64,
+   "zeta_pct": null,
+   "tono_hz": 144,
+   "f3_hz": 2573,
+   "variacion_st": 19.9,
+   "ppm": 199,
+   "silencio_pct": 26,
+   "fallos_pct": 0,
+   "energia_var_db": 14.0
+  }
+ ]
+}
