@@ -1,61 +1,66 @@
 {
  "id": "nina",
- "uso": "Personaje: niña lista",
- "descripcion": "Voz de personaje de animación: niña de unos 7 años, aguda, dulce y mandona, muy segura de sí misma. Español de España, acento castellano, dicción clara.",
- "ref_texto": "Eso está mal hecho. Dame, que lo hago yo. ¿Ves? Si es que no escuchas. ¡Y ahora ponlo todo donde estaba!",
+ "uso": "Personaje: hermana lista (16 años)",
+ "descripcion": "Chica adolescente de 17 años, voz media, seca y sarcástica. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Muy segura de sí misma, harta de que nadie le haga caso, y de golpe se asusta. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "Os lo dije. Tres veces. ¿Y qué hicisteis? Abrir la puerta. Genial. Ahora escuchadme bien, porque no lo voy a repetir… Espera. ¿Quién ha apagado la luz?",
  "semilla": 305,
  "medidas": {
-  "tono_hz": 356,
-  "variacion_st": 13.0,
-  "ppm": 225,
-  "silencio_pct": 32,
-  "fallos_pct": 5,
-  "energia_var_db": 12.0
+  "tono_hz": 256,
+  "f3_hz": 3049,
+  "variacion_st": 10.8,
+  "ppm": 168,
+  "silencio_pct": 31,
+  "fallos_pct": 0,
+  "energia_var_db": 19.3
  },
  "frases": [
   {
-   "t": "¡Los colecciona!",
-   "parecido": 0.95,
+   "t": "¡No toques eso!",
+   "parecido": 0.96,
+   "intentos": 2,
+   "tono_hz": 400,
+   "f3_hz": 2531,
+   "variacion_st": 15.7,
+   "ppm": 165,
+   "silencio_pct": 37,
+   "fallos_pct": 0,
+   "energia_var_db": 19.1
+  },
+  {
+   "t": "Te lo dije.",
+   "parecido": 0.9,
+   "intentos": 4,
+   "tono_hz": 251,
+   "f3_hz": 3317,
+   "variacion_st": 9.9,
+   "ppm": 261,
+   "silencio_pct": 12,
+   "fallos_pct": 0,
+   "energia_var_db": 14.8
+  },
+  {
+   "t": "Un momento. Esa no es mamá.",
+   "parecido": 0.93,
    "intentos": 1,
-   "tono_hz": 371,
-   "variacion_st": 6.8,
-   "ppm": 117,
-   "silencio_pct": 29,
+   "tono_hz": 249,
+   "f3_hz": 2644,
+   "variacion_st": 9.0,
+   "ppm": 213,
+   "silencio_pct": 20,
    "fallos_pct": 0,
    "energia_var_db": 15.8
   },
   {
-   "t": "Me debes un monstruo.",
+   "t": "¿Y tú de qué lado estás?",
    "parecido": 0.92,
    "intentos": 1,
    "tono_hz": 332,
-   "variacion_st": 12.4,
-   "ppm": 207,
-   "silencio_pct": 23,
+   "f3_hz": 2708,
+   "variacion_st": 10.5,
+   "ppm": 261,
+   "silencio_pct": 28,
    "fallos_pct": 0,
-   "energia_var_db": 12.6
-  },
-  {
-   "t": "¡No toques eso!",
-   "parecido": 0.9,
-   "intentos": 3,
-   "tono_hz": 415,
-   "variacion_st": 11.2,
-   "ppm": 212,
-   "silencio_pct": 36,
-   "fallos_pct": 67,
-   "energia_var_db": 14.6
-  },
-  {
-   "t": "Se llama Toc Toc.",
-   "parecido": 0.94,
-   "intentos": 2,
-   "tono_hz": 352,
-   "variacion_st": 11.1,
-   "ppm": 222,
-   "silencio_pct": 40,
-   "fallos_pct": 0,
-   "energia_var_db": 11.9
+   "energia_var_db": 20.1
   }
  ]
 }
