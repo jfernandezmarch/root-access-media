@@ -1,0 +1,57 @@
+{
+ "id": "gigante",
+ "uso": "Personaje: monstruo bueno",
+ "descripcion": "Voz de personaje: gigante de piedra, voz muy grave, rasposa, lenta y bondadosa. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "¿Qué hora es? Entonces, aún llegamos. Una noche llamé a todas las puertas. Y a la mía, no llamó nadie.",
+ "semilla": 4211,
+ "medidas": {
+  "tono_hz": 117,
+  "variacion_st": 10.2,
+  "ppm": 140,
+  "silencio_pct": 19,
+  "fallos_pct": 0,
+  "energia_var_db": 12.6
+ },
+ "frases": [
+  {
+   "t": "No te pares.",
+   "parecido": 0.92,
+   "tono_hz": 96,
+   "variacion_st": 12.0,
+   "ppm": 186,
+   "silencio_pct": 22,
+   "fallos_pct": 0,
+   "energia_var_db": 10.5
+  },
+  {
+   "t": "Nadie me abrió la puerta.",
+   "parecido": 0.93,
+   "tono_hz": 106,
+   "variacion_st": 4.7,
+   "ppm": 165,
+   "silencio_pct": 19,
+   "fallos_pct": 0,
+   "energia_var_db": 13.0
+  },
+  {
+   "t": "Dormir. Que ya me toca.",
+   "parecido": 0.94,
+   "tono_hz": 99,
+   "variacion_st": 4.7,
+   "ppm": 183,
+   "silencio_pct": 24,
+   "fallos_pct": 0,
+   "energia_var_db": 11.1
+  },
+  {
+   "t": "¡Atrás!",
+   "parecido": 0.89,
+   "tono_hz": 1,
+   "variacion_st": 0.0,
+   "ppm": 92,
+   "silencio_pct": 26,
+   "fallos_pct": 0,
+   "energia_var_db": 10.6
+  }
+ ]
+}
