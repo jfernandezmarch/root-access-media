@@ -1,0 +1,57 @@
+{
+ "id": "abuela",
+ "uso": "Personaje: abuela",
+ "descripcion": "Voz de personaje: abuela de unos 80 años, algo ronca y temblorosa, gruñona y muy graciosa. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "A las tres no se abre. ¿El cartero? ¿A las tres de la madrugada? Los peores son los educados. ¡Y ponte la chaqueta!",
+ "semilla": 307,
+ "medidas": {
+  "tono_hz": 264,
+  "variacion_st": 11.6,
+  "ppm": 178,
+  "silencio_pct": 29,
+  "fallos_pct": 0,
+  "energia_var_db": 14.2
+ },
+ "frases": [
+  {
+   "t": "¿Y tú sin chaqueta?",
+   "parecido": 0.73,
+   "tono_hz": 300,
+   "variacion_st": 12.5,
+   "ppm": 253,
+   "silencio_pct": 34,
+   "fallos_pct": 0,
+   "energia_var_db": 17.3
+  },
+  {
+   "t": "En mis tiempos, los monstruos llamaban antes.",
+   "parecido": 0.96,
+   "tono_hz": 272,
+   "variacion_st": 6.7,
+   "ppm": 169,
+   "silencio_pct": 23,
+   "fallos_pct": 0,
+   "energia_var_db": 11.5
+  },
+  {
+   "t": "¡Fuera de mi cocina!",
+   "parecido": 0.77,
+   "tono_hz": 321,
+   "variacion_st": 4.2,
+   "ppm": 214,
+   "silencio_pct": 20,
+   "fallos_pct": 0,
+   "energia_var_db": 11.7
+  },
+  {
+   "t": "Come algo, que estás en los huesos.",
+   "parecido": 0.88,
+   "tono_hz": 325,
+   "variacion_st": 12.7,
+   "ppm": 195,
+   "silencio_pct": 25,
+   "fallos_pct": 0,
+   "energia_var_db": 12.6
+  }
+ ]
+}
