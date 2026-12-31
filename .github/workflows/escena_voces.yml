@@ -1,0 +1,22 @@
+name: Escena con voces
+on:
+  workflow_dispatch:
+    inputs: { escena: { description: "Nombre de voces/escenas/<nombre>.json", type: string, default: "puerta" } }
+permissions: { contents: write }
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts soundfile librosa faster-whisper praat-parselmouth
+      - run: python voces/escena.py ${{ inputs.escena }}
+      - run: |
+          git config user.name taller; git config user.email actions@users.noreply.github.com
+          git add voces && git commit -qm "Escena ${{ inputs.escena }}"
+          for i in $(seq 1 12); do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 9 + 2)); done; exit 1
