@@ -16,6 +16,7 @@
   {
    "t": "¡Haz algo!",
    "parecido": 0.72,
+   "intentos": 1,
    "tono_hz": 465,
    "variacion_st": 13.0,
    "ppm": 129,
@@ -26,6 +27,7 @@
   {
    "t": "¡Que me caigo, que me caigo!",
    "parecido": 0.91,
+   "intentos": 1,
    "tono_hz": 384,
    "variacion_st": 10.9,
    "ppm": 137,
@@ -36,6 +38,7 @@
   {
    "t": "Yo solo quería mi dibujo.",
    "parecido": 0.93,
+   "intentos": 1,
    "tono_hz": 342,
    "variacion_st": 10.4,
    "ppm": 178,
@@ -46,6 +49,7 @@
   {
    "t": "¿Y si es el cartero?",
    "parecido": 0.92,
+   "intentos": 1,
    "tono_hz": 386,
    "variacion_st": 8.9,
    "ppm": 205,
