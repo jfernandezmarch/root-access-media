@@ -1,0 +1,57 @@
+{
+ "id": "listo",
+ "uso": "Narrador de escondites, en segunda persona",
+ "descripcion": "Hombre de unos 30 años, voz media, ágil y con retranca, de los que cuentan una locura como si fuera lo más normal. Habla seguido, encadenando frases sin parar, con tensión que crece. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "Tu suegra llama al timbre y te metes dentro del sofá, pero se te ve un pie, así que cortas el forro y te cuelas entre los muelles, pero ella se sienta encima. Y pesa.",
+ "semilla": 1701,
+ "medidas": {
+  "tono_hz": 133,
+  "variacion_st": 12.9,
+  "ppm": 184,
+  "silencio_pct": 18,
+  "fallos_pct": 0,
+  "energia_var_db": 13.7
+ },
+ "frases": [
+  {
+   "t": "Funciona. Durante cuatro segundos.",
+   "parecido": 0.93,
+   "tono_hz": 123,
+   "variacion_st": 14.1,
+   "ppm": 117,
+   "silencio_pct": 23,
+   "fallos_pct": 25,
+   "energia_var_db": 15.3
+  },
+  {
+   "t": "Así que excavas un túnel hasta la cocina, pero la cocina ya está ocupada.",
+   "parecido": 0.95,
+   "tono_hz": 116,
+   "variacion_st": 12.8,
+   "ppm": 209,
+   "silencio_pct": 19,
+   "fallos_pct": 0,
+   "energia_var_db": 14.5
+  },
+  {
+   "t": "Nadie sospecha de un sofá que respira.",
+   "parecido": 0.95,
+   "tono_hz": 141,
+   "variacion_st": 15.4,
+   "ppm": 186,
+   "silencio_pct": 19,
+   "fallos_pct": 0,
+   "energia_var_db": 15.5
+  },
+  {
+   "t": "¿Y quién hay debajo de la cama? Tu suegro.",
+   "parecido": 0.94,
+   "tono_hz": 152,
+   "variacion_st": 14.3,
+   "ppm": 236,
+   "silencio_pct": 19,
+   "fallos_pct": 0,
+   "energia_var_db": 13.9
+  }
+ ]
+}
