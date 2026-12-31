@@ -1,0 +1,66 @@
+{
+ "id": "chica",
+ "uso": "Narradora joven, en primera persona, y protagonista",
+ "descripcion": "Chica de 22 años, voz clara con un punto ronco. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Cuenta lo que le está pasando ahora mismo, con urgencia, rápido y seguido, con muchas subidas y bajadas. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "En mi colegio hay una norma: si suena la campana y sigues en el pasillo, el pasillo se te queda. ¡Y faltaban diez segundos! Corrí hacia la puerta. Cerrada. ¿Quién la había cerrado?",
+ "semilla": 1713,
+ "medidas": {
+  "tono_hz": 310,
+  "f3_hz": 3095,
+  "variacion_st": 10.2,
+  "ppm": 186,
+  "silencio_pct": 26,
+  "fallos_pct": 6,
+  "energia_var_db": 17.0
+ },
+ "frases": [
+  {
+   "t": "¡Ábrenos! ¡Aquí casi no hay aire!",
+   "parecido": 0.97,
+   "intentos": 1,
+   "tono_hz": 390,
+   "f3_hz": 2998,
+   "variacion_st": 8.4,
+   "ppm": 172,
+   "silencio_pct": 22,
+   "fallos_pct": 0,
+   "energia_var_db": 14.7
+  },
+  {
+   "t": "Le pegué a la puerta con los dos puños.",
+   "parecido": 0.93,
+   "intentos": 1,
+   "tono_hz": 303,
+   "f3_hz": 3025,
+   "variacion_st": 5.5,
+   "ppm": 284,
+   "silencio_pct": 25,
+   "fallos_pct": 0,
+   "energia_var_db": 14.6
+  },
+  {
+   "t": "Y entonces lo entendí todo.",
+   "parecido": 0.9,
+   "intentos": 1,
+   "tono_hz": 298,
+   "f3_hz": 2459,
+   "variacion_st": 5.6,
+   "ppm": 190,
+   "silencio_pct": 25,
+   "fallos_pct": 0,
+   "energia_var_db": 12.4
+  },
+  {
+   "t": "No estábamos solos.",
+   "parecido": 0.89,
+   "intentos": 3,
+   "tono_hz": 389,
+   "f3_hz": 2618,
+   "variacion_st": 4.7,
+   "ppm": 148,
+   "silencio_pct": 16,
+   "fallos_pct": 0,
+   "energia_var_db": 19.5
+  }
+ ]
+}
