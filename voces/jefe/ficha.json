@@ -1,0 +1,57 @@
+{
+ "id": "jefe",
+ "uso": "Personaje: policía, profesor o jefe mandón",
+ "descripcion": "Hombre de unos 45 años, voz fuerte, seca y autoritaria, de los que mandan a gritos, un poco ridículo. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "¡Que nadie se mueva! ¡Tú, el de la planta! ¿Desde cuándo las plantas llevan zapatillas? ¡Contesta!",
+ "semilla": 4209,
+ "medidas": {
+  "tono_hz": 127,
+  "variacion_st": 10.9,
+  "ppm": 162,
+  "silencio_pct": 23,
+  "fallos_pct": 0,
+  "energia_var_db": 14.1
+ },
+ "frases": [
+  {
+   "t": "¡Alto ahí!",
+   "parecido": 0.75,
+   "tono_hz": 317,
+   "variacion_st": 4.9,
+   "ppm": 138,
+   "silencio_pct": 20,
+   "fallos_pct": 0,
+   "energia_var_db": 6.1
+  },
+  {
+   "t": "¡Registrad el armario!",
+   "parecido": 0.94,
+   "tono_hz": 223,
+   "variacion_st": 8.9,
+   "ppm": 131,
+   "silencio_pct": 14,
+   "fallos_pct": 67,
+   "energia_var_db": 9.7
+  },
+  {
+   "t": "Aquí huele a pizza.",
+   "parecido": 0.9,
+   "tono_hz": 289,
+   "variacion_st": 9.8,
+   "ppm": 203,
+   "silencio_pct": 22,
+   "fallos_pct": 0,
+   "energia_var_db": 10.3
+  },
+  {
+   "t": "Circulen, no hay nada que ver.",
+   "parecido": 0.96,
+   "tono_hz": 200,
+   "variacion_st": 9.7,
+   "ppm": 245,
+   "silencio_pct": 10,
+   "fallos_pct": 0,
+   "energia_var_db": 12.4
+  }
+ ]
+}
