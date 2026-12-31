@@ -1,34 +1,34 @@
 {
  "id": "abuela",
  "descripcion": "A 75-year-old woman with a deep, cracked, authoritative voice, dry humour, afraid of nothing, native speaker of Castilian Spanish from Spain, Madrid accent, natural film acting, real spontaneous emotion, close studio microphone",
- "ref_texto": "A las tres no se abre. ¿El cartero? ¿A las tres de la madrugada? Mira, hijo, yo he enterrado a cuatro monstruos en ese jardín. Y ponte la chaqueta.",
- "semilla": 196,
+ "ref_texto": "A las tres no se abre. ¿El cartero? ¿A las tres de la madrugada? Mira, hijo, yo he enterrado a cinco monstruos detrás del pozo, y ninguno hacía tanto ruido como tú. Cierra, y cena.",
+ "semilla": 85,
  "medidas": {
-  "natural": 3.14,
-  "zeta_pct": null,
-  "tono_hz": 190,
-  "f3_hz": 2953,
-  "variacion_st": 11.9,
+  "natural": 2.83,
+  "zeta_pct": 100,
+  "tono_hz": 146,
+  "f3_hz": 2513,
+  "variacion_st": 9.9,
   "ppm": 204,
-  "silencio_pct": 24,
-  "fallos_pct": 7,
-  "energia_var_db": 12.8
+  "silencio_pct": 27,
+  "fallos_pct": 0,
+  "energia_var_db": 12.1
  },
  "frases": [
   {
    "i": 2,
    "t": "¿El cartero? ¿A las tres de la madrugada?",
-   "modo": "actuada",
-   "parecido": 0.93,
-   "natural": 3.21,
+   "modo": "fiel",
+   "parecido": 0.98,
+   "natural": 2.82,
    "zeta_pct": null,
-   "tono_hz": 170,
-   "f3_hz": 2978,
-   "variacion_st": 15.5,
-   "ppm": 157,
-   "silencio_pct": 21,
+   "tono_hz": 130,
+   "f3_hz": 2467,
+   "variacion_st": 15.9,
+   "ppm": 233,
+   "silencio_pct": 25,
    "fallos_pct": 12,
-   "energia_var_db": 10.9
+   "energia_var_db": 12.2
   }
  ]
 }
