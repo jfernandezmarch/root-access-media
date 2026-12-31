@@ -16,6 +16,7 @@
   {
    "t": "¡Ay, qué susto!",
    "parecido": 0.93,
+   "intentos": 1,
    "tono_hz": 193,
    "variacion_st": 4.3,
    "ppm": 200,
@@ -26,6 +27,7 @@
   {
    "t": "Yo no digo nada, pero lo digo.",
    "parecido": 0.94,
+   "intentos": 1,
    "tono_hz": 158,
    "variacion_st": 13.2,
    "ppm": 286,
@@ -36,6 +38,7 @@
   {
    "t": "¿Está tu madre?",
    "parecido": 0.85,
+   "intentos": 1,
    "tono_hz": 170,
    "variacion_st": 10.7,
    "ppm": 228,
@@ -45,13 +48,14 @@
   },
   {
    "t": "¡Eso no lo hacía yo ni loca!",
-   "parecido": 0.9,
-   "tono_hz": 198,
-   "variacion_st": 3.1,
-   "ppm": 269,
-   "silencio_pct": 8,
-   "fallos_pct": 29,
-   "energia_var_db": 12.8
+   "parecido": 0.89,
+   "intentos": 2,
+   "tono_hz": 206,
+   "variacion_st": 3.7,
+   "ppm": 300,
+   "silencio_pct": 9,
+   "fallos_pct": 0,
+   "energia_var_db": 13.4
   }
  ]
 }
