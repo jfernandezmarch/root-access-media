@@ -1,57 +1,66 @@
 {
  "id": "gigante",
  "uso": "Personaje: monstruo bueno",
- "descripcion": "Voz de personaje: gigante de piedra, voz muy grave, rasposa, lenta y bondadosa. Español de España, acento castellano, dicción clara.",
- "ref_texto": "¿Qué hora es? Entonces, aún llegamos. Una noche llamé a todas las puertas. Y a la mía, no llamó nadie.",
- "semilla": 4211,
+ "descripcion": "Hombre muy corpulento de 60 años, voz muy grave, rasposa y cansada. Actuación natural y creíble de serie de televisión, con emoción de verdad; nada de dibujos animados ni voz infantil fingida. Impone al principio, pero en realidad está triste y es buena persona. Español de España, acento castellano, dicción clara.",
+ "ref_texto": "No te pares. Yo no soy el que tiene que darte miedo. Una noche llamé a todas las puertas de este pueblo. Y a la mía… no llamó nadie.",
+ "semilla": 7111,
  "medidas": {
-  "tono_hz": 117,
-  "variacion_st": 10.2,
-  "ppm": 140,
-  "silencio_pct": 19,
+  "tono_hz": 127,
+  "f3_hz": 2703,
+  "variacion_st": 14.2,
+  "ppm": 137,
+  "silencio_pct": 16,
   "fallos_pct": 0,
-  "energia_var_db": 12.6
+  "energia_var_db": 12.4
  },
  "frases": [
   {
    "t": "No te pares.",
-   "parecido": 0.92,
-   "tono_hz": 96,
-   "variacion_st": 12.0,
-   "ppm": 186,
-   "silencio_pct": 22,
+   "parecido": 0.93,
+   "intentos": 2,
+   "tono_hz": 102,
+   "f3_hz": 2582,
+   "variacion_st": 6.4,
+   "ppm": 140,
+   "silencio_pct": 27,
    "fallos_pct": 0,
    "energia_var_db": 10.5
   },
   {
    "t": "Nadie me abrió la puerta.",
+   "parecido": 0.9,
+   "intentos": 1,
+   "tono_hz": 129,
+   "f3_hz": 2583,
+   "variacion_st": 14.4,
+   "ppm": 174,
+   "silencio_pct": 15,
+   "fallos_pct": 0,
+   "energia_var_db": 9.7
+  },
+  {
+   "t": "¡Detrás de mí! ¡Ya!",
    "parecido": 0.93,
-   "tono_hz": 106,
-   "variacion_st": 4.7,
-   "ppm": 165,
-   "silencio_pct": 19,
+   "intentos": 1,
+   "tono_hz": 174,
+   "f3_hz": 2670,
+   "variacion_st": 14.0,
+   "ppm": 115,
+   "silencio_pct": 17,
    "fallos_pct": 0,
-   "energia_var_db": 13.0
+   "energia_var_db": 12.3
   },
   {
-   "t": "Dormir. Que ya me toca.",
+   "t": "Ahora duerme. Me toca a mí.",
    "parecido": 0.94,
-   "tono_hz": 99,
-   "variacion_st": 4.7,
-   "ppm": 183,
-   "silencio_pct": 24,
+   "intentos": 1,
+   "tono_hz": 176,
+   "f3_hz": 2632,
+   "variacion_st": 16.6,
+   "ppm": 193,
+   "silencio_pct": 20,
    "fallos_pct": 0,
-   "energia_var_db": 11.1
-  },
-  {
-   "t": "¡Atrás!",
-   "parecido": 0.89,
-   "tono_hz": 1,
-   "variacion_st": 0.0,
-   "ppm": 92,
-   "silencio_pct": 26,
-   "fallos_pct": 0,
-   "energia_var_db": 10.6
+   "energia_var_db": 9.5
   }
  ]
 }
