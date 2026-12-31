@@ -15,17 +15,19 @@
  "frases": [
   {
    "t": "¿Y tú sin chaqueta?",
-   "parecido": 0.73,
-   "tono_hz": 300,
-   "variacion_st": 12.5,
-   "ppm": 253,
-   "silencio_pct": 34,
+   "parecido": 0.9,
+   "intentos": 2,
+   "tono_hz": 327,
+   "variacion_st": 17.9,
+   "ppm": 192,
+   "silencio_pct": 35,
    "fallos_pct": 0,
-   "energia_var_db": 17.3
+   "energia_var_db": 17.6
   },
   {
    "t": "En mis tiempos, los monstruos llamaban antes.",
    "parecido": 0.96,
+   "intentos": 1,
    "tono_hz": 272,
    "variacion_st": 6.7,
    "ppm": 169,
@@ -36,6 +38,7 @@
   {
    "t": "¡Fuera de mi cocina!",
    "parecido": 0.77,
+   "intentos": 1,
    "tono_hz": 321,
    "variacion_st": 4.2,
    "ppm": 214,
@@ -46,6 +49,7 @@
   {
    "t": "Come algo, que estás en los huesos.",
    "parecido": 0.88,
+   "intentos": 1,
    "tono_hz": 325,
    "variacion_st": 12.7,
    "ppm": 195,
