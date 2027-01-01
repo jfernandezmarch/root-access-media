@@ -15,9 +15,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
       - run: python3 peliculas/unir.py "$SLUG" ${{ inputs.ensayo && '--ensayo' || '' }}
-      - if: ${{ inputs.ensayo }}
-        uses: actions/upload-artifact@v4
-        with: { name: pelicula, path: "out_pelicula/${{ inputs.slug }}.mp4", retention-days: 2 }
+      - if: ${{ inputs.ensayo }}      # se mira en la release «ensayos» (los artefactos no se pueden bajar desde las tareas)
+        run: |
+          gh release view ensayos -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ensayos -R "$GITHUB_REPOSITORY" --prerelease -t "Ensayos" -n "Pruebas de montaje."
+          gh release upload ensayos "out_pelicula/$SLUG.mp4" -R "$GITHUB_REPOSITORY" --clobber
       - if: ${{ !inputs.ensayo }}
         run: |
           gh release upload largos "out_pelicula/$SLUG.mp4" -R "$GITHUB_REPOSITORY" --clobber
