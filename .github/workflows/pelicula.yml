@@ -1,0 +1,25 @@
+# Une episodios ya hechos en una película (peliculas/<slug>.json) y la deja en la release «largos». No publica nada en YouTube.
+name: Película
+on:
+  workflow_dispatch:
+    inputs:
+      slug: { description: "peliculas/<slug>.json", type: string, required: true }
+      ensayo: { description: "Solo 12 s de cada parte y sin guardarla en «largos»", type: boolean, default: false }
+permissions: { contents: write }
+jobs:
+  unir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env: { SLUG: "${{ inputs.slug }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+      - run: python3 peliculas/unir.py "$SLUG" ${{ inputs.ensayo && '--ensayo' || '' }}
+      - if: ${{ inputs.ensayo }}
+        uses: actions/upload-artifact@v4
+        with: { name: pelicula, path: "out_pelicula/${{ inputs.slug }}.mp4", retention-days: 2 }
+      - if: ${{ !inputs.ensayo }}
+        run: |
+          gh release upload largos "out_pelicula/$SLUG.mp4" -R "$GITHUB_REPOSITORY" --clobber
+          cp out_pelicula/resumen.json "peliculas/${SLUG}_resumen.json"; git config user.name pelicula; git config user.email actions@users.noreply.github.com
+          git add peliculas; git commit -qm "Película $SLUG"; for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
