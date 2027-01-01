@@ -20,7 +20,7 @@ def unir(plan, out, carpeta=None, ensayo=False):
         tot = dur(f); a, b = float(p.get("desde", 0)), min(tot, float(p.get("hasta", tot))); b = min(b, a + 12) if ensayo else b; n = b - a
         if n < 1: raise SystemExit(f"Parte {i} ({p['video']}): de {a} a {b} no queda nada; dura {tot:.1f} s")
         q = out / f"_{i:02d}.mp4"; fu = .2      # fundido corto: que no se note el corte
-        S.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-i", f, "-t", f"{n}", "-vf", f"scale=1920:1080,fps=30,setsar=1,fade=in:0:d={fu},fade=out:st={n - fu:.3f}:d={fu}", "-af", f"aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,afade=in:d=.05,afade=out:st={n - .1:.3f}:d=.1", "-ac", "2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-video_track_timescale", "30000", q], check=True)
+        S.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-i", f, "-t", f"{n}", "-vf", f"scale=1920:1080,fps=30,setsar=1,fade=in:0:d={fu},fade=out:st={n - fu:.3f}:d={fu}", "-af", f"aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,afade=in:st=0:d=0.05,afade=out:st={n - .1:.3f}:d=0.1", "-ac", "2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-video_track_timescale", "30000", q], check=True)
         if p.get("capitulo"): caps.append((t, p["capitulo"]))
         t += dur(q); L.append(f"file '{q.resolve()}'")
     (out / "l.txt").write_text("\n".join(L)); fin = out / f"{plan['slug']}.mp4"; S.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", out / "l.txt", "-c", "copy", "-movflags", "+faststart", fin], check=True); d = dur(fin)
