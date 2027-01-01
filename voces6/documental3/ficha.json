@@ -1,0 +1,78 @@
+{
+ "voz": "documental",
+ "descripcion": "A 42-year-old man with a low, clear, warm voice, narrating a true story, calm, curious and engaged, with natural varied melody and firm sentence endings",
+ "base": {
+  "natural": 2.65,
+  "zeta_pct": 83,
+  "tono_hz": 119,
+  "f3_hz": 2634,
+  "variacion_st": 6.6,
+  "ppm": 203,
+  "silencio_pct": 27,
+  "fallos_pct": 6,
+  "energia_var_db": 15.5
+ },
+ "frases": [
+  {
+   "nota": -2.9,
+   "natural": 2.98,
+   "zeta_pct": 33,
+   "tono_hz": 118,
+   "f3_hz": 2668,
+   "variacion_st": 6.7,
+   "ppm": 200,
+   "silencio_pct": 30,
+   "fallos_pct": 0,
+   "energia_var_db": 17.0
+  },
+  {
+   "nota": -11.6,
+   "natural": 3.03,
+   "zeta_pct": 25,
+   "tono_hz": 127,
+   "f3_hz": 2662,
+   "variacion_st": 8.0,
+   "ppm": 196,
+   "silencio_pct": 29,
+   "fallos_pct": 10,
+   "energia_var_db": 16.0
+  },
+  {
+   "nota": -6.5,
+   "natural": 3.03,
+   "zeta_pct": 20,
+   "tono_hz": 117,
+   "f3_hz": 2719,
+   "variacion_st": 6.9,
+   "ppm": 226,
+   "silencio_pct": 28,
+   "fallos_pct": 0,
+   "energia_var_db": 15.9
+  },
+  {
+   "nota": 6.6,
+   "natural": 3.07,
+   "zeta_pct": 100,
+   "tono_hz": 123,
+   "f3_hz": 2585,
+   "variacion_st": 10.0,
+   "ppm": 220,
+   "silencio_pct": 31,
+   "fallos_pct": 0,
+   "energia_var_db": 17.1
+  },
+  {
+   "nota": -9.8,
+   "natural": 2.75,
+   "zeta_pct": 0,
+   "tono_hz": 121,
+   "f3_hz": 2682,
+   "variacion_st": 7.6,
+   "ppm": 223,
+   "silencio_pct": 30,
+   "fallos_pct": 0,
+   "energia_var_db": 15.9
+  }
+ ],
+ "segundos_de_calculo_por_segundo_de_voz": 29.6
+}
