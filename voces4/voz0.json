@@ -1,0 +1,78 @@
+{
+ "base": "base_gamer_2.wav",
+ "estilo": "gamer",
+ "parrafos": [
+  {
+   "nota": -55.4,
+   "natural": 1.92,
+   "zeta_pct": 100,
+   "tono_hz": 358,
+   "f3_hz": 2664,
+   "variacion_st": 17.6,
+   "ppm": 236,
+   "silencio_pct": 15,
+   "fallos_pct": 0,
+   "energia_var_db": 16.4,
+   "lejos": 5.92,
+   "p": {
+    "sil": 4.65,
+    "mov": 14.5,
+    "alto": 11.0,
+    "pico_var": 5.0,
+    "brillo": -8.9,
+    "hz": 210.0,
+    "caida": 3.0,
+    "recorrido": 4.4,
+    "callado": 12
+   }
+  },
+  {
+   "nota": -63.0,
+   "natural": 2.06,
+   "zeta_pct": 100,
+   "tono_hz": 459,
+   "f3_hz": 2685,
+   "variacion_st": 13.4,
+   "ppm": 214,
+   "silencio_pct": 14,
+   "fallos_pct": 0,
+   "energia_var_db": 15.7,
+   "lejos": 6.71,
+   "p": {
+    "sil": 4.92,
+    "mov": 22.2,
+    "alto": 5.9,
+    "pico_var": 3.6,
+    "brillo": -9.3,
+    "hz": 169.0,
+    "caida": 8.7,
+    "recorrido": 9.4,
+    "callado": 12
+   }
+  },
+  {
+   "nota": -57.1,
+   "natural": 1.85,
+   "zeta_pct": 100,
+   "tono_hz": 373,
+   "f3_hz": 2709,
+   "variacion_st": 19.3,
+   "ppm": 240,
+   "silencio_pct": 11,
+   "fallos_pct": 0,
+   "energia_var_db": 15.6,
+   "lejos": 6.08,
+   "p": {
+    "sil": 5.26,
+    "mov": 26.1,
+    "alto": 7.1,
+    "pico_var": 4.5,
+    "brillo": -8.3,
+    "hz": 170.0,
+    "caida": 6.1,
+    "recorrido": 9.4,
+    "callado": 8
+   }
+  }
+ ]
+}
