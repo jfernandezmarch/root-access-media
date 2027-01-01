@@ -1,0 +1,78 @@
+{
+ "voz": "velada",
+ "descripcion": "A 50-year-old man with a deep, warm voice, telling a story by the fire at night, calm and intimate but with natural, varied melody, as if talking to one person",
+ "base": {
+  "natural": 3.18,
+  "zeta_pct": 50,
+  "tono_hz": 112,
+  "f3_hz": 2356,
+  "variacion_st": 8.0,
+  "ppm": 202,
+  "silencio_pct": 27,
+  "fallos_pct": 6,
+  "energia_var_db": 17.1
+ },
+ "frases": [
+  {
+   "nota": -0.5,
+   "natural": 3.3,
+   "zeta_pct": 33,
+   "tono_hz": 112,
+   "f3_hz": 2361,
+   "variacion_st": 8.2,
+   "ppm": 206,
+   "silencio_pct": 31,
+   "fallos_pct": 0,
+   "energia_var_db": 16.9
+  },
+  {
+   "nota": 3.8,
+   "natural": 3.52,
+   "zeta_pct": 100,
+   "tono_hz": 110,
+   "f3_hz": 2338,
+   "variacion_st": 7.7,
+   "ppm": 190,
+   "silencio_pct": 34,
+   "fallos_pct": 10,
+   "energia_var_db": 16.2
+  },
+  {
+   "nota": -1.2,
+   "natural": 3.12,
+   "zeta_pct": 60,
+   "tono_hz": 116,
+   "f3_hz": 2356,
+   "variacion_st": 7.1,
+   "ppm": 239,
+   "silencio_pct": 26,
+   "fallos_pct": 0,
+   "energia_var_db": 16.9
+  },
+  {
+   "nota": 10.2,
+   "natural": 3.59,
+   "zeta_pct": 100,
+   "tono_hz": 106,
+   "f3_hz": 2299,
+   "variacion_st": 10.5,
+   "ppm": 212,
+   "silencio_pct": 30,
+   "fallos_pct": 0,
+   "energia_var_db": 17.6
+  },
+  {
+   "nota": 2.1,
+   "natural": 3.26,
+   "zeta_pct": 75,
+   "tono_hz": 123,
+   "f3_hz": 2324,
+   "variacion_st": 7.9,
+   "ppm": 218,
+   "silencio_pct": 26,
+   "fallos_pct": 0,
+   "energia_var_db": 17.0
+  }
+ ],
+ "segundos_de_calculo_por_segundo_de_voz": 14.2
+}
