@@ -1,0 +1,78 @@
+{
+ "voz": "mujer",
+ "descripcion": "A 45-year-old woman with a low, warm, velvety voice, telling a bedtime story slowly and quietly, calm, intimate, unhurried, long gentle pauses",
+ "base": {
+  "natural": 3.65,
+  "zeta_pct": 17,
+  "tono_hz": 189,
+  "f3_hz": 3092,
+  "variacion_st": 8.3,
+  "ppm": 131,
+  "silencio_pct": 47,
+  "fallos_pct": 0,
+  "energia_var_db": 16.6
+ },
+ "frases": [
+  {
+   "nota": -2.3,
+   "natural": 3.6,
+   "zeta_pct": 0,
+   "tono_hz": 180,
+   "f3_hz": 3131,
+   "variacion_st": 7.3,
+   "ppm": 154,
+   "silencio_pct": 45,
+   "fallos_pct": 0,
+   "energia_var_db": 15.7
+  },
+  {
+   "nota": -4.1,
+   "natural": 3.67,
+   "zeta_pct": 25,
+   "tono_hz": 197,
+   "f3_hz": 3144,
+   "variacion_st": 6.4,
+   "ppm": 145,
+   "silencio_pct": 45,
+   "fallos_pct": 10,
+   "energia_var_db": 12.9
+  },
+  {
+   "nota": -2.7,
+   "natural": 3.51,
+   "zeta_pct": 0,
+   "tono_hz": 178,
+   "f3_hz": 3121,
+   "variacion_st": 5.7,
+   "ppm": 153,
+   "silencio_pct": 48,
+   "fallos_pct": 0,
+   "energia_var_db": 14.7
+  },
+  {
+   "nota": 6.7,
+   "natural": 3.6,
+   "zeta_pct": 50,
+   "tono_hz": 172,
+   "f3_hz": 3051,
+   "variacion_st": 5.9,
+   "ppm": 166,
+   "silencio_pct": 46,
+   "fallos_pct": 3,
+   "energia_var_db": 13.6
+  },
+  {
+   "nota": -3.1,
+   "natural": 3.61,
+   "zeta_pct": 0,
+   "tono_hz": 202,
+   "f3_hz": 3135,
+   "variacion_st": 6.9,
+   "ppm": 164,
+   "silencio_pct": 41,
+   "fallos_pct": 0,
+   "energia_var_db": 11.4
+  }
+ ],
+ "segundos_de_calculo_por_segundo_de_voz": 19.5
+}
