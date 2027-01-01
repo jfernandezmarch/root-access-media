@@ -1,0 +1,78 @@
+{
+ "voz": "hombre",
+ "descripcion": "A 50-year-old man with a deep, warm, soft voice, telling a bedtime story slowly and quietly, calm, intimate, unhurried, long gentle pauses",
+ "base": {
+  "natural": 3.64,
+  "zeta_pct": 33,
+  "tono_hz": 92,
+  "f3_hz": 2571,
+  "variacion_st": 12.9,
+  "ppm": 121,
+  "silencio_pct": 48,
+  "fallos_pct": 6,
+  "energia_var_db": 12.6
+ },
+ "frases": [
+  {
+   "nota": -1.5,
+   "natural": 3.8,
+   "zeta_pct": 0,
+   "tono_hz": 102,
+   "f3_hz": 2586,
+   "variacion_st": 6.3,
+   "ppm": 156,
+   "silencio_pct": 39,
+   "fallos_pct": 0,
+   "energia_var_db": 12.3
+  },
+  {
+   "nota": -3.5,
+   "natural": 3.85,
+   "zeta_pct": 25,
+   "tono_hz": 100,
+   "f3_hz": 2579,
+   "variacion_st": 5.6,
+   "ppm": 142,
+   "silencio_pct": 35,
+   "fallos_pct": 10,
+   "energia_var_db": 12.4
+  },
+  {
+   "nota": -2.4,
+   "natural": 3.75,
+   "zeta_pct": 0,
+   "tono_hz": 105,
+   "f3_hz": 2607,
+   "variacion_st": 6.0,
+   "ppm": 164,
+   "silencio_pct": 34,
+   "fallos_pct": 0,
+   "energia_var_db": 13.7
+  },
+  {
+   "nota": 11.5,
+   "natural": 3.72,
+   "zeta_pct": 100,
+   "tono_hz": 102,
+   "f3_hz": 2546,
+   "variacion_st": 5.6,
+   "ppm": 182,
+   "silencio_pct": 34,
+   "fallos_pct": 8,
+   "energia_var_db": 11.9
+  },
+  {
+   "nota": -3.1,
+   "natural": 3.74,
+   "zeta_pct": 0,
+   "tono_hz": 110,
+   "f3_hz": 2554,
+   "variacion_st": 7.5,
+   "ppm": 173,
+   "silencio_pct": 33,
+   "fallos_pct": 0,
+   "energia_var_db": 13.1
+  }
+ ],
+ "segundos_de_calculo_por_segundo_de_voz": 14.9
+}
