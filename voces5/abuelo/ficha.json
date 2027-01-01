@@ -1,0 +1,78 @@
+{
+ "voz": "abuelo",
+ "descripcion": "A 72-year-old grandfather with a gentle, slightly raspy low voice, telling a story by the fireplace, slow, tender, almost whispering",
+ "base": {
+  "natural": 2.83,
+  "zeta_pct": 17,
+  "tono_hz": 128,
+  "f3_hz": 2507,
+  "variacion_st": 11.8,
+  "ppm": 140,
+  "silencio_pct": 30,
+  "fallos_pct": 3,
+  "energia_var_db": 13.0
+ },
+ "frases": [
+  {
+   "nota": -1.0,
+   "natural": 2.71,
+   "zeta_pct": 33,
+   "tono_hz": 130,
+   "f3_hz": 2595,
+   "variacion_st": 12.1,
+   "ppm": 164,
+   "silencio_pct": 18,
+   "fallos_pct": 0,
+   "energia_var_db": 13.0
+  },
+  {
+   "nota": -15.8,
+   "natural": 2.33,
+   "zeta_pct": 0,
+   "tono_hz": 130,
+   "f3_hz": 2692,
+   "variacion_st": 12.1,
+   "ppm": 149,
+   "silencio_pct": 11,
+   "fallos_pct": 10,
+   "energia_var_db": 9.7
+  },
+  {
+   "nota": -3.9,
+   "natural": 2.81,
+   "zeta_pct": 20,
+   "tono_hz": 131,
+   "f3_hz": 2833,
+   "variacion_st": 12.0,
+   "ppm": 175,
+   "silencio_pct": 15,
+   "fallos_pct": 0,
+   "energia_var_db": 10.4
+  },
+  {
+   "nota": 3.3,
+   "natural": 2.89,
+   "zeta_pct": 50,
+   "tono_hz": 122,
+   "f3_hz": 2564,
+   "variacion_st": 12.2,
+   "ppm": 165,
+   "silencio_pct": 13,
+   "fallos_pct": 0,
+   "energia_var_db": 10.6
+  },
+  {
+   "nota": -8.3,
+   "natural": 2.6,
+   "zeta_pct": 0,
+   "tono_hz": 120,
+   "f3_hz": 2682,
+   "variacion_st": 12.2,
+   "ppm": 166,
+   "silencio_pct": 14,
+   "fallos_pct": 0,
+   "energia_var_db": 10.6
+  }
+ ],
+ "segundos_de_calculo_por_segundo_de_voz": 29.9
+}
