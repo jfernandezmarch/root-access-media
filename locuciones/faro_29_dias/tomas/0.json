@@ -1,0 +1,58 @@
+[
+ {
+  "f": "0_fiel0",
+  "nota": 10.2,
+  "toma": 6,
+  "natural": 2.83,
+  "zeta_pct": 100,
+  "tono_hz": 143,
+  "f3_hz": 2707,
+  "variacion_st": 6.5,
+  "ppm": 197,
+  "silencio_pct": 18,
+  "fallos_pct": 4,
+  "energia_var_db": 10.8
+ },
+ {
+  "f": "0_estilo0",
+  "nota": 11.2,
+  "toma": 5,
+  "natural": 2.81,
+  "zeta_pct": 100,
+  "tono_hz": 137,
+  "f3_hz": 2695,
+  "variacion_st": 8.0,
+  "ppm": 181,
+  "silencio_pct": 17,
+  "fallos_pct": 4,
+  "energia_var_db": 12.2
+ },
+ {
+  "f": "0_estilo1",
+  "nota": 11.1,
+  "toma": 2,
+  "natural": 2.8,
+  "zeta_pct": 100,
+  "tono_hz": 139,
+  "f3_hz": 2663,
+  "variacion_st": 6.9,
+  "ppm": 153,
+  "silencio_pct": 25,
+  "fallos_pct": 4,
+  "energia_var_db": 12.1
+ },
+ {
+  "f": "0_estilo2",
+  "nota": 10.3,
+  "toma": 0,
+  "natural": 2.94,
+  "zeta_pct": 100,
+  "tono_hz": 155,
+  "f3_hz": 2594,
+  "variacion_st": 8.2,
+  "ppm": 165,
+  "silencio_pct": 20,
+  "fallos_pct": 4,
+  "energia_var_db": 11.6
+ }
+]
