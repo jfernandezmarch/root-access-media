@@ -25,9 +25,13 @@ for i, t in enumerate(T):
     F = json.loads((D / slug / "tomas" / f"{i}.json").read_text()); f = next(p for p in F if p["f"] == fija[str(i)]) if str(i) in fija else max((p for p in F if "estilo" in p["f"]), key=lambda p: p["nota"] - .25 * max(0, 9 - p["variacion_st"]) - .3 * max(0, p["variacion_st"] - 14))
     x, sr = sf.read(D / slug / "tomas" / f"{f['f']}.wav", dtype="float32"); kk = min(1.55, max(1.0, 11 / f["variacion_st"])); y = melodia(x, sr, kk, HZ / f["tono_hz"], lo=75, hi=300, final=.55); te = min(1.10, max(.86, RIT / f["ppm"]))
     sf.write("/tmp/_a.wav", y, sr); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "/tmp/_a.wav", "-af", f"atempo={te:.3f}", "-ar", "44100", "/tmp/_b.wav"], check=True); y, sr = sf.read("/tmp/_b.wav", dtype="float32"); S, dur = silencios(y, sr)
-    a0 = S[0][1] if S and S[0][0] == 0 else 0; z0 = S[-1][0] if S and abs(S[-1][1] - dur) < .05 else dur; In = [s for s in S if s[0] > a0 + .05 and s[1] < z0 - .05 and s[1] - s[0] >= .12]; g = grupos[i]; tot = sum(map(len, g)); ac = 0; cortes = []; ult = a0
-    for e in g[:-1]:
-        ac += len(e); esp = a0 + (z0 - a0) * ac / tot; c = max((s for s in In if s[0] > ult + .25), key=lambda s: 1.6 * min(.7, s[1] - s[0]) - abs((s[0] + s[1]) / 2 - esp) * .55); cortes.append(c); ult = c[1]
+    a0 = S[0][1] if S and S[0][0] == 0 else 0; z0 = S[-1][0] if S and abs(S[-1][1] - dur) < .05 else dur; In = [s for s in S if s[0] > a0 + .05 and s[1] < z0 - .05 and s[1] - s[0] >= .12]; g = grupos[i]; tot = sum(map(len, g)); cortes = []
+    if len(g) > 1:                              # mejor reparto: cada escena a un ritmo parecido, cortando en silencios largos
+        from itertools import combinations
+        voz = lambda u, w: (w - u) - sum(max(0, min(w, q[1]) - max(u, q[0])) for q in S)            # segundos hablados
+        cps = tot / max(.1, voz(a0, z0)); In = sorted(sorted(In, key=lambda s: s[0] - s[1])[:14])
+        def coste(cs): b = [(a0, a0), *cs, (z0, z0)]; return sum((voz(b[j][1], b[j + 1][0]) * cps / len(g[j]) - 1) ** 2 for j in range(len(g))) * 3 - sum(min(.7, c[1] - c[0]) for c in cs)
+        cortes = list(min(combinations(In, len(g) - 1), key=coste))
     ini = [a0] + [c[1] for c in cortes]; fin = [c[0] for c in cortes] + [z0]
     for j, e in enumerate(g):
         b = y[int(max(0, ini[j] - .03) * sr):int((fin[j] + .09) * sr)].copy(); n = int(.012 * sr); b[:n] *= np.linspace(0, 1, n); m = int(.07 * sr); b[-m:] *= np.linspace(1, 0, m); b = b / (np.sqrt((b[np.abs(b) > .02] ** 2).mean()) + 1e-6) * .13; b = np.tanh(b * 1.15) / 1.15

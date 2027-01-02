@@ -1,0 +1,17 @@
+name: Alinear locución
+on: { workflow_dispatch: { inputs: { slug: { required: true } } } }
+permissions: { contents: write }
+jobs:
+  alinear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q faster-whisper && python locuciones/alinear.py ${{ inputs.slug }}
+      - run: |
+          git config user.name taller; git config user.email actions@users.noreply.github.com
+          git add locuciones && git commit -qm "Alinear ${{ inputs.slug }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 4; done; exit 1
