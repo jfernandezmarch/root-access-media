@@ -1,0 +1,23 @@
+name: Locución voz D
+on: { workflow_dispatch: { inputs: { slug: { required: true }, lineas: { required: true, description: "JSON, p. ej. [0,1,2]" } } } }
+permissions: { contents: write }
+jobs:
+  narrador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy: { fail-fast: false, matrix: { l: "${{ fromJSON(inputs.lineas) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm torchcodec==0.7.0 soundfile librosa faster-whisper praat-parselmouth scipy
+          git clone -q --depth 1 -b v1.2.0 https://github.com/tarepan/SpeechMOS /tmp/mos
+      - run: python locuciones/leer.py ${{ inputs.slug }} ${{ matrix.l }}
+      - run: |
+          git checkout -q -- voces voces2; git config user.name taller; git config user.email actions@users.noreply.github.com
+          git add locuciones && git commit -qm "Locución ${{ inputs.slug }} ${{ matrix.l }}"
+          for i in $(seq 1 12); do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 9 + 2)); done; exit 1
